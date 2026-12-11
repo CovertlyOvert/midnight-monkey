@@ -1,0 +1,43 @@
+# Confidence scoring configuration.
+# All weights must sum to 1.0. Thresholds control publish/review/store routing.
+
+thresholds:
+  auto_publish: 75     # score >= this → published immediately
+  review_queue: 50     # score >= this (and < auto_publish) → review queue
+  # score < review_queue → stored, not published
+
+weights:
+  source_tier: 0.35
+  corroboration: 0.25
+  extraction_method: 0.20
+  recency: 0.10
+  validators: 0.10
+
+source_tiers:
+  A: 1.0   # government (CISA, NCSC), MITRE, vendor threat-intel teams, project's own repo/release
+  B: 0.7   # reputable researcher blogs, major news with named primary source
+  C: 0.4   # aggregators, social media
+  D: 0.2   # unknown
+
+corroboration_scores:
+  0: 0.0   # single source
+  1: 0.3   # two independent sources
+  2: 0.7   # three independent sources
+  3: 1.0   # four or more
+
+extraction_method_scores:
+  regex_verbatim: 1.0          # found by deterministic regex, present verbatim in source
+  llm_verbatim_2model: 0.7     # confirmed by two LLM passes
+  llm_verbatim_1model: 0.4     # confirmed by one LLM pass
+
+half_life_days:
+  ipv4: 30
+  ipv6: 30
+  domain: 90
+  url: 60
+  sha256: 365
+  md5: 365
+  sha1: 365
+  package: 365
+  fingerprint: 180
+  default: 90

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ fw.name }} — aif{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="/frameworks">Frameworks</a> / {{ fw.name }}</div>
+  <div class="fw-title-row">
+    <h1>{{ fw.name }}</h1>
+    <span class="status-badge status-{{ fw.status }}">{{ fw.status }}</span>
+    <span class="family-badge">{{ fw.family.replace('_', ' ') }}</span>
+  </div>
+  {% if fw.upstream_repo %}
+  <p class="repo-url">
+    Upstream: <a href="{{ fw.upstream_repo }}" target="_blank" rel="noopener noreferrer">{{ fw.upstream_repo }}</a>
+  </p>
+  {% endif %}
+  {% if fw.notes %}
+  <p class="fw-notes">{{ fw.notes }}</p>
+  {% endif %}
+</div>
+
+<div class="detail-grid">
+  <section class="detail-card">
+    <h2>Indicators</h2>
+    <div class="indicator-stats">
+      <div class="stat-item">
+        <span class="stat-num">{{ published_count }}</span>
+        <span class="stat-desc">published</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">{{ total_count }}</span>
+        <span class="stat-desc">total tracked</span>
+      </div>
+    </div>
+
+    <h3>Confidence Distribution (published)</h3>
+    <div class="conf-dist">
+      <div class="conf-row">
+        <span class="conf-label high">High (&ge;75)</span>
+        <div class="conf-bar-wrap">
+          {% if published_count > 0 %}
+          <div class="conf-bar high" style="width: {{ (conf_dist.high / published_count * 100)|round|int }}%"></div>
+          {% endif %}
+        </div>
+        <span class="conf-count">{{ conf_dist.high }}</span>
+      </div>
+      <div class="conf-row">
+        <span class="conf-label medium">Medium (50–74)</span>
+        <div class="conf-bar-wrap">
+          {% if published_count > 0 %}
+          <div class="conf-bar medium" style="width: {{ (conf_dist.medium / published_count * 100)|round|int }}%"></div>
+          {% endif %}
+        </div>
+        <span class="conf-count">{{ conf_dist.medium }}</span>
+      </div>
+      <div class="conf-row">
+        <span class="conf-label low">Low (&lt;50)</span>
+        <div class="conf-bar-wrap">
+          {% if published_count > 0 %}
+          <div class="conf-bar low" style="width: {{ (conf_dist.low / published_count * 100)|round|int }}%"></div>
+          {% endif %}
+        </div>
+        <span class="conf-count">{{ conf_dist.low }}</span>
+      </div>
+    </div>
+    <p class="gated-note">
+      Raw indicator values (IPs, domains, hashes, fingerprints) require an
+      <a href="/access">API key</a>.
+    </p>
+  </section>
+
+  <section class="detail-card">
+    <h2>MITRE Technique Mappings</h2>
+    {% if ttps %}
+    <table class="ttp-table">
+      <thead>
+        <tr><th>Matrix</th><th>Technique ID</th><th>Confidence</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for ttp in ttps %}
+        <tr>
+          <td><span class="matrix-badge {{ ttp.matrix }}">{{ ttp.matrix.upper() }}</span></td>
+          <td>
+            {% if ttp.matrix == 'attack' %}
+            <a href="https://attack.mitre.org/techniques/{{ ttp.technique_id }}/" target="_blank" rel="noopener">{{ ttp.technique_id }}</a>
+            {% elif ttp.matrix == 'atlas' %}
+            <a href="https://atlas.mitre.org/techniques/{{ ttp.technique_id }}/" target="_blank" rel="noopener">{{ ttp.technique_id }}</a>
+            {% else %}
+            {{ ttp.technique_id }}
+            {% endif %}
+          </td>
+          <td>{{ ttp.confidence or '—' }}</td>
+          <td>{{ ttp.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No confirmed TTP mappings yet.</p>
+    {% endif %}
+  </section>
+</div>
+
+<div class="api-cta">
+  <p>Get the full indicator feed for {{ fw.name }} via the API:</p>
+  <pre><code>curl -H "Authorization: Bearer &lt;key&gt;" \
+     "/feeds/iocs.json?min_confidence=50"</code></pre>
+  <a href="/access" class="btn-secondary">Request API Access</a>
+</div>
+{% endblock %}

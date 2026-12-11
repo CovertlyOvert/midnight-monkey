@@ -1,0 +1,114 @@
+# Seed list of AI adversary frameworks.
+# Each entry must be verified by the collector before indicators are published.
+# family: agentic_offense | ai_system_attack
+# status: active | archived | withdrawn | candidate
+
+frameworks:
+  # ── Agentic Offense ───────────────────────────────────────────────────────
+  - slug: cairn
+    name: Cairn
+    family: agentic_offense
+    upstream_repo: "https://github.com/cairn-labs/cairn"
+    status: candidate
+    notes: >
+      Named in vendor and government reporting as used by attackers.
+      Referenced in Okta, CISA secondary coverage, and Unit 42 reporting.
+
+  - slug: artex
+    name: ARTEX
+    family: agentic_offense
+    upstream_repo: "https://github.com/artex-project/artex"
+    status: candidate
+    notes: >
+      Formerly referenced as "RTX" in earlier internal discussion.
+      Reportedly forked 12,000+ times before developer withdrawal.
+      Forks persist; collector must track fork lineage, not just upstream.
+
+  - slug: strix
+    name: Strix
+    family: agentic_offense
+    upstream_repo: null
+    status: candidate
+    notes: >
+      Discovery agent in at least one reported attack stack (Gambit, via CSA research note).
+      Many forks and mirrors under other accounts. Fork integrity checking is important.
+
+  - slug: pentagi
+    name: PentAGI
+    family: agentic_offense
+    upstream_repo: "https://github.com/vxcontrol/pentagi"
+    status: candidate
+    notes: >
+      Named in vendor reporting. Autonomous pentesting agent.
+
+  - slug: hexstrike-ai
+    name: HexStrike-AI
+    family: agentic_offense
+    upstream_repo: null
+    status: candidate
+    notes: >
+      Named in Unit 42 and Google reporting as used by attackers.
+
+  - slug: cyberstrike-ai
+    name: CyberStrikeAI
+    family: agentic_offense
+    upstream_repo: null
+    status: candidate
+    notes: >
+      Named alongside HexStrike-AI in vendor reporting.
+
+  - slug: pentest-code
+    name: PentestCode
+    family: agentic_offense
+    upstream_repo: null
+    status: candidate
+    notes: Autonomous code-based pentesting framework. Under verification.
+
+  - slug: redamon
+    name: RedAmon
+    family: agentic_offense
+    upstream_repo: null
+    status: candidate
+    notes: Agentic red-team framework. Under verification.
+
+  - slug: ptai
+    name: pentest-ai (ptai)
+    family: agentic_offense
+    upstream_repo: null
+    status: candidate
+    notes: CLI tool for AI-assisted penetration testing. Under verification.
+
+  # ── AI System Attack ───────────────────────────────────────────────────────
+  - slug: garak
+    name: garak
+    family: ai_system_attack
+    upstream_repo: "https://github.com/NVIDIA/garak"
+    status: active
+    notes: >
+      LLM vulnerability scanner by NVIDIA. Legitimate open-source red-team tool
+      for testing LLM robustness. Probe-based architecture.
+
+  - slug: pyrit
+    name: PyRIT
+    family: ai_system_attack
+    upstream_repo: "https://github.com/Azure/PyRIT"
+    status: active
+    notes: >
+      Python Risk Identification Toolkit for GenAI by Microsoft/Azure.
+      Legitimate open-source adversarial probing framework.
+
+  - slug: promptfoo
+    name: promptfoo
+    family: ai_system_attack
+    upstream_repo: "https://github.com/promptfoo/promptfoo"
+    status: active
+    notes: >
+      LLM testing and red-teaming framework. Jailbreak and prompt injection testing.
+
+  - slug: dreadnode-sdk
+    name: Dreadnode SDK
+    family: ai_system_attack
+    upstream_repo: "https://github.com/dreadnode/sdk"
+    status: candidate
+    notes: >
+      Adversarial AI security SDK. Maps to MITRE ATLAS techniques.

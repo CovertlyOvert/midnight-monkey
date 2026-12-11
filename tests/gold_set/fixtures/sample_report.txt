@@ -1,0 +1,32 @@
+Unit 42 Threat Research: Agentic AI Framework Activity — Sample Report
+
+TLDR: Unit 42 researchers observed a threat actor deploying an AI-based autonomous
+pentesting agent consistent with the Cairn framework against a financial sector target
+in Q3 2024. The agent performed reconnaissance, vulnerability scanning, and attempted
+privilege escalation using a sequence of LLM-guided API calls.
+
+Indicators of Compromise:
+
+The attack originated from IP address 203.0.113.99 and later pivoted through
+198.51.100.47. Callback traffic was observed to c2.cairn-panel.example.net
+on TCP port 8443.
+
+A file with SHA-256 hash
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+was dropped in a staging directory.
+
+The agent used the following default Cairn HTTP header fingerprint:
+  User-Agent: Cairn-Agent/2.1 (agentic-pentest)
+
+MITRE ATT&CK Mapping:
+- T1059 — Command and Scripting Interpreter (LLM-issued shell commands)
+- T1046 — Network Service Discovery (automated port scanning phase)
+- T1078 — Valid Accounts (credential stuffing via LLM-generated wordlists)
+
+MITRE ATLAS Mapping:
+- AML.T0043 — Craft Adversarial Data (LLM used to generate evasion payloads)
+
+Targeted Sector: Financial services
+
+Note: 192.168.1.1 was an internal pivot — not an external IOC.
+The domain github.com/cairn-labs is the legitimate project page, not a C2.

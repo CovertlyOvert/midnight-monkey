@@ -1,0 +1,249 @@
+"""Extraction pipeline: orchestrates deterministic → LLM → grounding → scoring → routing."""
+
+import logging
+from datetime import UTC, datetime
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from aif.collectors.mitre_loader import get_mitre_loader
+from aif.extraction.deterministic import ExtractedIndicator, extract_indicators
+from aif.extraction.llm_extractor import extract_with_llm
+from aif.models.db import Evidence, Framework, Indicator, ReviewQueue, TTPMapping
+from aif.scoring.scorer import Scorer, IndicatorForScoring
+
+logger = logging.getLogger(__name__)
+
+
+class ExtractionPipeline:
+    def __init__(self, db: AsyncSession):
+        self.db = db
+        self.scorer = Scorer()
+        self.mitre = get_mitre_loader()
+
+    async def process_document(
+        self,
+        document_id: int,
+        source_text: str,
+        source_url: str,
+        source_tier: str,
+        framework: Framework | None = None,
+    ) -> dict:
+        """Full pipeline for one document. Returns stats."""
+        stats = {
+            "document_id": document_id,
+            "extracted": 0,
+            "grounded": 0,
+            "published": 0,
+            "queued": 0,
+            "rejected": 0,
+            "hallucination_rejects": 0,
+            "ttps_found": 0,
+        }
+
+        # Step 1: Deterministic extraction
+        raw_indicators = extract_indicators(source_text)
+        stats["extracted"] = len(raw_indicators)
+
+        grounded = [i for i in raw_indicators if i.grounded and i.validators_passed]
+        stats["grounded"] = len(grounded)
+
+        if not grounded:
+            return stats
+
+        # Step 2: LLM extraction (TTP mapping + classification)
+        llm_result = None
+        if self.mitre.attack_technique_ids:  # only if MITRE is loaded
+            llm_result = await extract_with_llm(
+                source_text=source_text,
+                source_url=source_url,
+                indicator_values=[i.value for i in grounded],
+                valid_attack_ids=self.mitre.attack_technique_ids,
+                valid_atlas_ids=self.mitre.atlas_technique_ids,
+            )
+
+        # Step 3: Build classification map from LLM results
+        class_map: dict[str, str] = {}  # value → class
+        quote_map: dict[str, str] = {}  # value → evidence_quote
+        if llm_result:
+            for cls in llm_result.classifications:
+                class_map[cls.value] = cls.class_
+                if cls.evidence_quote:
+                    quote_map[cls.value] = cls.evidence_quote
+
+        # Step 4: Score and route each indicator
+        now = datetime.now(UTC)
+        for ind in grounded:
+            # Determine extraction mode
+            extraction_mode = "regex_verbatim"
+            if llm_result and ind.value in class_map:
+                extraction_mode = "llm_verbatim_1model"
+
+            ifs = IndicatorForScoring(
+                grounded=True,
+                best_source_tier=source_tier,
+                independent_sources=1,  # single document; corroboration added later
+                extraction_mode=extraction_mode,
+                last_seen=now,
+                type=ind.type,
+                validators_passed=ind.validators_passed,
+            )
+            score = self.scorer.score(ifs)
+
+            # Determine class (use LLM if available, else default by type)
+            ind_class = class_map.get(ind.value, ind.class_)
+
+            # Upsert indicator
+            db_ind = await self._upsert_indicator(
+                framework_id=framework.id if framework else None,
+                ind=ind,
+                class_=ind_class,
+                confidence=score,
+                extraction_mode=extraction_mode,
+                now=now,
+            )
+
+            # Save evidence
+            quote = quote_map.get(ind.value)
+            await self._save_evidence(
+                subject_table="indicators",
+                subject_id=db_ind.id,
+                document_id=document_id,
+                quote=quote,
+                model=llm_result.model if llm_result else None,
+            )
+
+            # Route based on score
+            if score >= 75:
+                db_ind.status = "published"
+                stats["published"] += 1
+            elif score >= 50:
+                db_ind.status = "candidate"
+                await self._enqueue_review(
+                    subject_table="indicators",
+                    subject_id=db_ind.id,
+                    reason=f"score={score} (50-74: review required)",
+                )
+                stats["queued"] += 1
+            else:
+                db_ind.status = "candidate"
+                stats["rejected"] += 1
+
+        # Step 5: Store TTP mappings
+        if llm_result and framework:
+            for ttp in llm_result.ttp_mappings:
+                db_ttp = await self._upsert_ttp(framework.id, ttp.matrix, ttp.technique_id, ttp.confidence)
+                await self._save_evidence(
+                    subject_table="ttp_mappings",
+                    subject_id=db_ttp.id,
+                    document_id=document_id,
+                    quote=ttp.evidence_quote,
+                    model=llm_result.model,
+                )
+                # Auto-publish TTP mappings from high-tier sources
+                if ttp.confidence >= 75:
+                    db_ttp.status = "published"
+                else:
+                    await self._enqueue_review("ttp_mappings", db_ttp.id, f"ttp confidence={ttp.confidence}")
+            stats["ttps_found"] = len(llm_result.ttp_mappings)
+
+        await self.db.flush()
+        return stats
+
+    async def _upsert_indicator(
+        self,
+        framework_id: int | None,
+        ind: ExtractedIndicator,
+        class_: str,
+        confidence: int,
+        extraction_mode: str,
+        now: datetime,
+    ) -> Indicator:
+        result = await self.db.execute(
+            select(Indicator).where(
+                Indicator.type == ind.type,
+                Indicator.value_norm == ind.value_norm,
+                Indicator.framework_id == framework_id,
+            )
+        )
+        existing = result.scalar_one_or_none()
+        if existing:
+            existing.last_seen = now
+            existing.confidence = max(existing.confidence or 0, confidence)
+            return existing
+
+        new_ind = Indicator(
+            class_=class_,
+            type=ind.type,
+            value=ind.value,
+            value_norm=ind.value_norm,
+            framework_id=framework_id,
+            first_seen=now,
+            last_seen=now,
+            confidence=confidence,
+            status="candidate",
+            extraction_mode=extraction_mode,
+            grounded=True,
+        )
+        self.db.add(new_ind)
+        await self.db.flush()
+        return new_ind
+
+    async def _upsert_ttp(
+        self, framework_id: int, matrix: str, technique_id: str, confidence: int
+    ) -> TTPMapping:
+        result = await self.db.execute(
+            select(TTPMapping).where(
+                TTPMapping.framework_id == framework_id,
+                TTPMapping.matrix == matrix,
+                TTPMapping.technique_id == technique_id,
+            )
+        )
+        existing = result.scalar_one_or_none()
+        if existing:
+            existing.confidence = max(existing.confidence or 0, confidence)
+            return existing
+
+        new_ttp = TTPMapping(
+            framework_id=framework_id,
+            matrix=matrix,
+            technique_id=technique_id,
+            confidence=confidence,
+            status="candidate",
+        )
+        self.db.add(new_ttp)
+        await self.db.flush()
+        return new_ttp
+
+    async def _save_evidence(
+        self,
+        subject_table: str,
+        subject_id: int,
+        document_id: int,
+        quote: str | None,
+        model: str | None,
+    ) -> None:
+        ev = Evidence(
+            subject_table=subject_table,
+            subject_id=subject_id,
+            document_id=document_id,
+            quote=quote,
+            model=model,
+        )
+        self.db.add(ev)
+
+    async def _enqueue_review(self, subject_table: str, subject_id: int, reason: str) -> None:
+        # Only enqueue if not already queued
+        result = await self.db.execute(
+            select(ReviewQueue).where(
+                ReviewQueue.subject_table == subject_table,
+                ReviewQueue.subject_id == subject_id,
+                ReviewQueue.decision.is_(None),
+            )
+        )
+        if result.scalar_one_or_none() is None:
+            self.db.add(ReviewQueue(
+                subject_table=subject_table,
+                subject_id=subject_id,
+                reason=reason,
+            ))

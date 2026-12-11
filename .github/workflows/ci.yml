@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aif
+          POSTGRES_PASSWORD: aif_test
+          POSTGRES_DB: aif_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://aif:aif_test@localhost:5432/aif_test
+      ANTHROPIC_API_KEY: ""   # LLM tests skipped when key absent
+      GITHUB_TOKEN: ""
+      SECRET_KEY: test-secret-key-not-for-production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+
+      - name: Set up Python
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv pip install --system -e ".[dev]" aiosqlite
+
+      - name: Run Alembic migrations
+        run: alembic upgrade head
+
+      - name: Lint with ruff
+        run: ruff check aif/ tests/
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short -x
+
+      - name: Gold set evaluation
+        run: pytest tests/gold_set/ -v --tb=short
+
+  lint:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv pip install --system -e ".[dev]"
+      - run: mypy aif/ --ignore-missing-imports --no-strict-optional

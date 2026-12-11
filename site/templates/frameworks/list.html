@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Frameworks — aif{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Tracked Frameworks</h1>
+  <p>Framework-level data is public. Raw indicator values (IPs, domains, hashes) require an <a href="/access">API key</a>.</p>
+</div>
+
+<div class="family-section">
+  <h2>Agentic Offense</h2>
+  <p class="family-desc">Autonomous or semi-autonomous AI agents used to attack ordinary targets (web apps, networks, infrastructure).</p>
+  <div class="framework-grid">
+    {% for item in frameworks if item.fw.family == 'agentic_offense' %}
+    <a href="/frameworks/{{ item.fw.slug }}" class="framework-card">
+      <div class="card-header">
+        <span class="fw-name">{{ item.fw.name }}</span>
+        <span class="status-badge status-{{ item.fw.status }}">{{ item.fw.status }}</span>
+      </div>
+      <div class="card-meta">
+        <span>{{ item.published_count }} indicators</span>
+        {% if item.fw.upstream_repo %}
+        <span class="repo-link">has repo</span>
+        {% endif %}
+      </div>
+    </a>
+    {% else %}
+    <p class="empty">No agentic offense frameworks tracked yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="family-section">
+  <h2>AI System Attack</h2>
+  <p class="family-desc">Tooling that attacks AI/LLM systems (jailbreak, prompt injection, model extraction, poisoning).</p>
+  <div class="framework-grid">
+    {% for item in frameworks if item.fw.family == 'ai_system_attack' %}
+    <a href="/frameworks/{{ item.fw.slug }}" class="framework-card">
+      <div class="card-header">
+        <span class="fw-name">{{ item.fw.name }}</span>
+        <span class="status-badge status-{{ item.fw.status }}">{{ item.fw.status }}</span>
+      </div>
+      <div class="card-meta">
+        <span>{{ item.published_count }} indicators</span>
+      </div>
+    </a>
+    {% else %}
+    <p class="empty">No AI system attack tools tracked yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

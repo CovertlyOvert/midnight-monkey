@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Adversary Intel Feed{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="brand">aif <span class="tag">alpha</span></a>
+      <div class="nav-links">
+        <a href="/frameworks">Frameworks</a>
+        <a href="/access" class="btn-nav">Get API Access</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>
+        <a href="https://github.com/aif-project/aif" target="_blank" rel="noopener">aif</a>
+        &mdash; open source, Apache 2.0
+      </span>
+      <span>
+        Raw indicator values require an
+        <a href="/access">API key</a>.
+        Public pages show framework-level data only.
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

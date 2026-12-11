@@ -1,0 +1,52 @@
+# Feed sources for the RSS collector.
+# tier: A=government/MITRE/vendor-TI, B=researcher blogs, C=aggregators, D=unknown
+# poll_minutes: how often to check for new content
+
+sources:
+  - name: "CISA Advisories"
+    url: "https://www.cisa.gov/news-events/cybersecurity-advisories/feed"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+
+  - name: "Unit 42 (Palo Alto)"
+    url: "https://unit42.paloaltonetworks.com/feed/"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+
+  - name: "Google TAG / Threat Intelligence"
+    url: "https://blog.google/threat-analysis-group/rss/"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+
+  - name: "Okta Security Blog"
+    url: "https://sec.okta.com/feed"
+    tier: A
+    kind: rss
+    poll_minutes: 720
+
+  - name: "CSA (Cloud Security Alliance)"
+    url: "https://cloudsecurityalliance.org/feed"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "Recorded Future Blog"
+    url: "https://www.recordedfuture.com/blog/feed"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "Microsoft Security Blog"
+    url: "https://www.microsoft.com/en-us/security/blog/feed/"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+
+  - name: "Mandiant (Google Cloud)"
+    url: "https://cloud.google.com/blog/topics/threat-intelligence/rss/"
+    tier: A
+    kind: rss
+    poll_minutes: 360

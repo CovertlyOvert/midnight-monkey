@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Get API Access — aif{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Get API Access</h1>
+  <p>API keys grant access to raw indicator values, STIX bundles, CSV/JSON feeds, and TAXII collections.</p>
+</div>
+
+<div class="access-content">
+  <section class="access-card">
+    <h2>What's behind the key?</h2>
+    <ul>
+      <li>STIX 2.1 bundles (<code>/feeds/stix/latest.json</code>)</li>
+      <li>CSV and JSON indicator exports</li>
+      <li>Filter by confidence score (<code>?min_confidence=75</code>)</li>
+      <li>Incremental sync (<code>?since=2024-01-01T00:00:00Z</code>)</li>
+      <li>TAXII 2.1 (Phase 2)</li>
+      <li>Webhook, Slack, email push (Phase 2)</li>
+    </ul>
+    <p>
+      The <strong>public site</strong> (this page and framework details) shows framework-level data:
+      TTPs, targeted sectors, indicator counts, and confidence distribution.
+      <strong>Raw values</strong> (IPs, domains, hashes, fingerprints, evidence quotes) are feed-only.
+    </p>
+  </section>
+
+  <section class="access-card">
+    <h2>Request a key</h2>
+    <p>
+      aif is <strong>free and open source</strong> (Apache 2.0).
+      Keys are issued manually while the project is in alpha.
+    </p>
+    <p>
+      Open a GitHub issue on
+      <a href="https://github.com/aif-project/aif/issues" target="_blank" rel="noopener">
+        github.com/aif-project/aif
+      </a>
+      with the title <strong>"API key request: [your name / org]"</strong>.
+    </p>
+    <p>
+      Or self-host: deploy aif and issue your own keys with
+      <code>aif issue-key --name "me" --scopes feed:read</code>.
+    </p>
+  </section>
+
+  <section class="access-card">
+    <h2>Key scopes</h2>
+    <table class="scope-table">
+      <thead><tr><th>Scope</th><th>Access</th></tr></thead>
+      <tbody>
+        <tr><td><code>feed:read</code></td><td>STIX, CSV, JSON feeds (default)</td></tr>
+        <tr><td><code>taxii:read</code></td><td>TAXII 2.1 collections</td></tr>
+        <tr><td><code>subscribe</code></td><td>Webhook / Slack / email subscriptions</td></tr>
+        <tr><td><code>admin</code></td><td>Key management, review queue</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

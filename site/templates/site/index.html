@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}aif — AI Adversary Intel Feed{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>AI Adversary Intel Feed</h1>
+  <p class="subtitle">
+    Open source threat intelligence for agentic offensive frameworks and AI-system attack tooling.
+    STIX 2.1 &middot; TAXII &middot; CSV/JSON
+  </p>
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-value">{{ framework_count }}</span>
+      <span class="stat-label">frameworks tracked</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">{{ published_indicator_count }}</span>
+      <span class="stat-label">published indicators</span>
+    </div>
+  </div>
+  <div class="cta-row">
+    <a href="/frameworks" class="btn-primary">Browse Frameworks</a>
+    <a href="/access" class="btn-secondary">Get API Access</a>
+  </div>
+</section>
+
+<section class="about">
+  <h2>What is aif?</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Tracks AI-offensive tooling</h3>
+      <p>
+        Monitors agentic attack frameworks (Cairn, ARTEX, PentAGI, Strix, HexStrike-AI)
+        and AI-system attack tooling (garak, PyRIT, promptfoo) used by real actors and red teams.
+      </p>
+    </div>
+    <div class="about-card">
+      <h3>Hallucination-resistant pipeline</h3>
+      <p>
+        LLM never originates indicator values. Deterministic extraction first,
+        verbatim grounding check gates every value. Zero ungrounded indicators published.
+      </p>
+    </div>
+    <div class="about-card">
+      <h3>SIEM-ready output</h3>
+      <p>
+        STIX 2.1 bundles, TAXII 2.1, CSV, JSON.
+        Webhook, Slack, and email push (coming in Phase 2).
+        API keys required for raw indicator access.
+      </p>
+    </div>
+    <div class="about-card">
+      <h3>Confidence-scored</h3>
+      <p>
+        Every indicator carries a 0–100 confidence score based on source tier,
+        corroboration, extraction method, recency, and validator results.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="api-preview">
+  <h2>API Quick Start</h2>
+  <p>All feed endpoints require an API key. Keys are free — <a href="/access">request one here</a>.</p>
+  <pre><code># STIX 2.1 bundle
+curl -H "Authorization: Bearer &lt;your-key&gt;" \
+     "https://your-instance/feeds/stix/latest.json?min_confidence=75"
+
+# CSV export
+curl -H "Authorization: Bearer &lt;your-key&gt;" \
+     "https://your-instance/feeds/iocs.csv"
+
+# JSON
+curl -H "Authorization: Bearer &lt;your-key&gt;" \
+     "https://your-instance/feeds/iocs.json?since=2024-01-01T00:00:00Z"</code></pre>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{
+  "source_url": "https://unit42.example.com/agentic-ai-framework-report",
+  "source_tier": "A",
+  "framework_slug": "cairn",
+  "indicators": [
+    {
+      "type": "ipv4",
+      "value": "203.0.113.99",
+      "class": "campaign",
+      "should_extract": true,
+      "notes": "Attack origin IP, explicitly named"
+    },
+    {
+      "type": "ipv4",
+      "value": "198.51.100.47",
+      "class": "campaign",
+      "should_extract": true,
+      "notes": "Pivot IP, explicitly named"
+    },
+    {
+      "type": "domain",
+      "value": "c2.cairn-panel.example.net",
+      "class": "campaign",
+      "should_extract": true,
+      "notes": "C2 domain explicitly named"
+    },
+    {
+      "type": "sha256",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "class": "fingerprint",
+      "should_extract": true,
+      "notes": "Dropped file hash"
+    },
+    {
+      "type": "fingerprint",
+      "value": "Cairn-Agent/2.1 (agentic-pentest)",
+      "class": "fingerprint",
+      "should_extract": false,
+      "notes": "User-Agent string — no regex rule yet, manual extraction only"
+    },
+    {
+      "type": "ipv4",
+      "value": "192.168.1.1",
+      "class": "campaign",
+      "should_extract": false,
+      "notes": "RFC1918 private IP — validator must reject this"
+    },
+    {
+      "type": "domain",
+      "value": "github.com",
+      "class": "fingerprint",
+      "should_extract": false,
+      "notes": "Known-benign domain — validator must reject this"
+    }
+  ],
+  "ttps": [
+    {"matrix": "attack", "technique_id": "T1059", "should_map": true},
+    {"matrix": "attack", "technique_id": "T1046", "should_map": true},
+    {"matrix": "attack", "technique_id": "T1078", "should_map": true},
+    {"matrix": "atlas", "technique_id": "AML.T0043", "should_map": true}
+  ],
+  "sectors": ["finance"]
+}
