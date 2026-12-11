@@ -52,7 +52,27 @@ BENIGN_DOMAINS = {
     "docs.python.org", "python.org", "example.com", "example.org",
     "localhost", "mitre.org", "attack.mitre.org", "atlas.mitre.org",
     "cisa.gov", "nist.gov", "nvd.nist.gov",
+    # Go / Rust / .NET package hosts
+    "golang.org", "google.golang.org", "pkg.go.dev",
+    "crates.io", "docs.rs",
+    "nuget.org", "rubygems.org",
+    # CI / badge / docs hosting
+    "shields.io", "badge.fury.io", "codecov.io", "coveralls.io",
+    "readthedocs.io", "readthedocs.org",
 }
+
+# Source-code file extensions that ioc-finder may misparse as domain names
+_CODE_FILE_EXTENSIONS = frozenset({
+    ".md", ".go", ".py", ".rs", ".js", ".ts", ".tsx", ".jsx",
+    ".html", ".htm", ".txt", ".yaml", ".yml", ".json", ".toml",
+    ".lock", ".sh", ".bat", ".ps1", ".rb", ".java", ".cpp", ".c", ".h",
+})
+
+# Go module hosting roots — paths like golang.org/x/crypto are imports, not container images
+_GO_REGISTRY_HOSTS = frozenset({
+    "golang.org", "google.golang.org", "pkg.go.dev",
+    "k8s.io", "sigs.k8s.io", "gopkg.in", "go.uber.org",
+})
 
 # RFC1918 and reserved ranges
 _PRIVATE_NETWORKS = [
@@ -140,6 +160,11 @@ def validate_indicator(ind: ExtractedIndicator) -> ExtractedIndicator:
             ind.validators_passed = False
 
     elif ind.type == "domain":
+        # Reject values whose last component is a code file extension (e.g. eula.md, worker.go)
+        _, _, last = ind.value_norm.rpartition(".")
+        if f".{last}" in _CODE_FILE_EXTENSIONS:
+            notes.append(f"File path extension .{last} — not a domain")
+            ind.validators_passed = False
         if is_benign_domain(ind.value_norm):
             notes.append("Known-benign domain")
             ind.validators_passed = False
@@ -257,6 +282,10 @@ def extract_indicators(text: str, source_id: int | None = None) -> list[Extracte
     for m in _RE_DOCKER.finditer(refanged):
         img = m.group(0)
         registry = img.split("/")[0]
+        # Skip Go module import paths (no tag colon and rooted at a known Go host)
+        if registry.lower() in _GO_REGISTRY_HOSTS and ":" not in img:
+            logger.debug("Skipping Go import path: %s", img)
+            continue
         # Skip truly benign registries (docker hub official images are noise here)
         if not is_benign_domain(registry) and registry not in {"docker.io", "registry-1.docker.io"}:
             _add("docker", img, class_="fingerprint")

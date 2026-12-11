@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from midnight_monkey.collectors.mitre_loader import get_mitre_loader
 from midnight_monkey.extraction.deterministic import ExtractedIndicator, extract_indicators
-from midnight_monkey.extraction.llm_extractor import extract_with_llm
+from midnight_monkey.extraction.llm_extractor import extract_with_llm, quality_filter_with_llm
 from midnight_monkey.models.db import Evidence, Framework, Indicator, RawDocument, ReviewQueue, TTPMapping
 from midnight_monkey.scoring.scorer import Scorer, IndicatorForScoring
 
@@ -34,6 +34,7 @@ class ExtractionPipeline:
             "document_id": document_id,
             "extracted": 0,
             "grounded": 0,
+            "quality_gate_discards": 0,
             "published": 0,
             "queued": 0,
             "rejected": 0,
@@ -48,6 +49,20 @@ class ExtractionPipeline:
 
         grounded = [i for i in raw_indicators if i.grounded and i.validators_passed]
         stats["grounded"] = len(grounded)
+
+        if not grounded:
+            return stats
+
+        # Step 1.5: Haiku quality gate — filter false positives before the main LLM call
+        kept = await quality_filter_with_llm(
+            source_text=source_text,
+            source_url=source_url,
+            indicator_items=[(i.type, i.value) for i in grounded],
+        )
+        if kept is not None:
+            before = len(grounded)
+            grounded = [i for i in grounded if i.value in kept]
+            stats["quality_gate_discards"] = before - len(grounded)
 
         if not grounded:
             return stats
