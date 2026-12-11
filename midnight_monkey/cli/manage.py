@@ -280,6 +280,18 @@ async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int
     new_count = 0
     pipeline = ExtractionPipeline(db)
 
+    # Build framework keyword index for RSS attribution (load once, reuse per doc)
+    all_fw_result = await db.execute(select(Framework))
+    all_frameworks = all_fw_result.scalars().all()
+    # (pattern_lower, framework) sorted longest-first so more specific names win
+    fw_patterns: list[tuple[str, Framework]] = []
+    for fw in all_frameworks:
+        fw_patterns.append((fw.name.lower(), fw))
+        slug_phrase = fw.slug.replace("-", " ")
+        if slug_phrase != fw.name.lower():
+            fw_patterns.append((slug_phrase, fw))
+    fw_patterns.sort(key=lambda x: len(x[0]), reverse=True)
+
     for doc in docs:
         # Dedup by content hash
         result = await db.execute(
@@ -301,10 +313,27 @@ async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int
         meta = doc.get("meta", {})
         if meta.get("kind") == "github_repo":
             full_name = meta.get("full_name", "")
-            fw_result = await db.execute(
+            gh_fw_result = await db.execute(
                 select(Framework).where(Framework.upstream_repo.contains(full_name.split("/")[-1]))
             )
-            framework = fw_result.scalar_one_or_none()
+            framework = gh_fw_result.scalar_one_or_none()
+        elif meta.get("kind") == "rss_entry" and fw_patterns:
+            # Keyword-match article text against tracked framework names.
+            # Attribute only when exactly one framework is mentioned to avoid false
+            # positives from comparison articles that discuss multiple tools.
+            haystack = (doc.get("text_body", "") or "").lower()
+            matched_ids: list[int] = []
+            matched_fw: list[Framework] = []
+            for pattern, fw in fw_patterns:
+                if fw.id not in matched_ids and pattern in haystack:
+                    matched_ids.append(fw.id)
+                    matched_fw.append(fw)
+            if len(matched_fw) == 1:
+                framework = matched_fw[0]
+                logger.debug(
+                    "RSS attribution: doc → framework %s (%s)",
+                    framework.name, meta.get("title", "")[:60],
+                )
 
         # Run extraction
         if doc.get("text_body"):

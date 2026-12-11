@@ -213,39 +213,217 @@
   </div>
 </section>
 
-{# ── API quick start ─────────────────────────────────────────────────────── #}
+{# ── Technique heatmap ───────────────────────────────────────────────────── #}
+{# Fixture data — real TTP aggregates served once /ttp endpoint exists #}
+<section class="heatmap-section">
+  <div class="heatmap-header">
+    <h2>Technique heatmap</h2>
+    <span class="sub">cell number = frameworks using the technique (sample)</span>
+  </div>
+  <div class="heatmap-grid">
+
+    {# ATT&CK columns – orange family #}
+    {% macro attack_cell(tid, name, n) %}
+    {% set a = {6:'66',5:'52',4:'3d',3:'2b',2:'1f',1:'14'}.get(n,'14') %}
+    <div class="heatmap-cell" style="background:#f2874c{{ a }};border:1px solid #f2874c66">
+      <div class="heatmap-cell-id"><span>{{ tid }}</span><span>{{ n }}</span></div>
+      <div class="heatmap-cell-name">{{ name }}</div>
+    </div>
+    {% endmacro %}
+
+    <div class="heatmap-col">
+      <h3 class="attack">Reconnaissance</h3>
+      {{ attack_cell('T1595', 'Active Scanning', 6) }}
+      {{ attack_cell('T1592', 'Gather Victim Host Info', 4) }}
+      {{ attack_cell('T1589', 'Gather Victim Identity Info', 2) }}
+    </div>
+
+    <div class="heatmap-col">
+      <h3 class="attack">Resource Dev</h3>
+      {{ attack_cell('T1588', 'Obtain Capabilities', 5) }}
+      {{ attack_cell('T1587', 'Develop Capabilities', 3) }}
+    </div>
+
+    <div class="heatmap-col">
+      <h3 class="attack">Initial Access</h3>
+      {{ attack_cell('T1190', 'Exploit Public-Facing App', 6) }}
+      {{ attack_cell('T1078', 'Valid Accounts', 3) }}
+      {{ attack_cell('T1566', 'Phishing', 1) }}
+    </div>
+
+    <div class="heatmap-col">
+      <h3 class="attack">Execution</h3>
+      {{ attack_cell('T1059', 'Command and Scripting', 5) }}
+      {{ attack_cell('T1203', 'Exploitation for Client Exec', 2) }}
+    </div>
+
+    <div class="heatmap-col">
+      <h3 class="attack">Credential Access</h3>
+      {{ attack_cell('T1110', 'Brute Force', 4) }}
+      {{ attack_cell('T1552', 'Unsecured Credentials', 3) }}
+      {{ attack_cell('T1003', 'OS Credential Dumping', 2) }}
+    </div>
+
+    <div class="heatmap-col">
+      <h3 class="attack">Discovery</h3>
+      {{ attack_cell('T1046', 'Network Service Discovery', 6) }}
+      {{ attack_cell('T1083', 'File and Directory Discovery', 3) }}
+      {{ attack_cell('T1018', 'Remote System Discovery', 2) }}
+    </div>
+
+    {# ATLAS column – purple family #}
+    {% macro atlas_cell(tid, name, n) %}
+    {% set a = {6:'66',5:'52',4:'3d',3:'2b',2:'1f',1:'14'}.get(n,'14') %}
+    <div class="heatmap-cell" style="background:#b09bee{{ a }};border:1px solid #b09bee66">
+      <div class="heatmap-cell-id"><span>{{ tid }}</span><span>{{ n }}</span></div>
+      <div class="heatmap-cell-name">{{ name }}</div>
+    </div>
+    {% endmacro %}
+
+    <div class="heatmap-col">
+      <h3 class="atlas">ATLAS &middot; LLM</h3>
+      {{ atlas_cell('AML.T0051', 'LLM Prompt Injection', 6) }}
+      {{ atlas_cell('AML.T0054', 'LLM Jailbreak', 6) }}
+      {{ atlas_cell('AML.T0057', 'LLM Data Leakage', 4) }}
+      {{ atlas_cell('AML.T0056', 'Extract System Prompt', 3) }}
+    </div>
+
+  </div>
+</section>
+
+{# ── API Quick Start ──────────────────────────────────────────────────────── #}
 <section class="code-tabs-section">
-  <h2>API quick start</h2>
-  <p>All feed endpoints require an API key. Keys are free — <a href="/access">request one here</a>.</p>
-  <div class="code-tabs">
-    <div class="code-tab active" onclick="switchTab(this,'stix')">STIX 2.1</div>
-    <div class="code-tab" onclick="switchTab(this,'csv')">CSV</div>
-    <div class="code-tab" onclick="switchTab(this,'json')">JSON</div>
+  <h2>API Quick Start</h2>
+  <div class="code-panel" style="margin-top:14px">
+    <div class="code-panel-header">
+      <div class="title">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l3 3l-3 3"></path><path d="M13 15l3 0"></path><path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12"></path></svg>
+        <span>GET /feeds/stix/latest.json</span>
+      </div>
+      <div style="display:flex">
+        <button type="button" class="code-tab active" onclick="switchTab(this,'stix')" aria-pressed="true">STIX</button>
+        <button type="button" class="code-tab" onclick="switchTab(this,'csv')" aria-pressed="false">CSV</button>
+        <button type="button" class="code-tab" onclick="switchTab(this,'json')" aria-pressed="false">JSON</button>
+      </div>
+    </div>
+    <div id="tab-stix" class="code-pane active">
+      <pre><span class="cm"># STIX 2.1 bundle, latest published indicators</span>
+<span class="kw">curl</span> -s -H <span class="st">"Authorization: Bearer $MM_API_KEY"</span> \
+  https://$MM_HOST/feeds/stix/latest.json -o mm-bundle.json
+
+<span class="cm"># count indicator objects</span>
+jq '[.objects[] | select(.type=="indicator")] | length' mm-bundle.json
+<span class="cursor" aria-hidden="true"></span></pre>
+    </div>
+    <div id="tab-csv" class="code-pane">
+      <pre><span class="cm"># CSV export — importable directly into most SIEMs</span>
+<span class="kw">curl</span> -H <span class="st">"Authorization: Bearer $MM_API_KEY"</span> \
+  https://$MM_HOST/feeds/iocs.csv -o mm-iocs.csv</pre>
+    </div>
+    <div id="tab-json" class="code-pane">
+      <pre><span class="cm"># JSON feed — filter by date and framework</span>
+<span class="kw">curl</span> -H <span class="st">"Authorization: Bearer $MM_API_KEY"</span> \
+  "https://$MM_HOST/feeds/iocs.json?since=2025-01-01T00:00:00Z"</pre>
+    </div>
   </div>
-  <div id="tab-stix" class="code-pane active">
-    <pre><span class="cm"># Full STIX 2.1 bundle — min_confidence=75 filters noise</span>
-<span class="kw">curl</span> <span class="st">-H</span> <span class="hl">"Authorization: Bearer $MM_API_KEY"</span> \
-     <span class="st">"https://mm.toormai.com/feeds/stix/latest.json?min_confidence=75"</span>
-<span class="cursor"></span></pre>
+</section>
+
+{# ── How it works ─────────────────────────────────────────────────────────── #}
+<section class="hiw-section">
+  <div class="hiw-heading">
+    <h2>How it works</h2>
+    <span class="sub">follow one indicator through the pipeline</span>
   </div>
-  <div id="tab-csv" class="code-pane">
-    <pre><span class="cm"># CSV export — importable directly into most SIEMs</span>
-<span class="kw">curl</span> <span class="st">-H</span> <span class="hl">"Authorization: Bearer $MM_API_KEY"</span> \
-     <span class="st">"https://mm.toormai.com/feeds/iocs.csv"</span> \
-     <span class="st">-o</span> mm-iocs.csv</pre>
-  </div>
-  <div id="tab-json" class="code-pane">
-    <pre><span class="cm"># JSON feed — filter by date and framework</span>
-<span class="kw">curl</span> <span class="st">-H</span> <span class="hl">"Authorization: Bearer $MM_API_KEY"</span> \
-     <span class="st">"https://mm.toormai.com/feeds/iocs.json?since=2025-01-01T00:00:00Z"</span></pre>
-  </div>
+  <ol class="hiw-steps">
+
+    <li class="hiw-step">
+      <div class="hiw-step-top">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M4 4a16 16 0 0 1 16 16"></path><path d="M4 11a9 9 0 0 1 9 9"></path></svg>
+        <span class="hiw-step-num">01</span>
+      </div>
+      <h3>Source collection</h3>
+      <div class="hiw-step-code">
+        <span style="color:#aab2ba">advisory.md</span><br>
+        &ldquo;the agent beacons to <span style="background:#48bff533">c2.example[.]net</span> after&hellip;&rdquo;
+      </div>
+    </li>
+
+    <li class="hiw-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"></path></svg>
+    </li>
+
+    <li class="hiw-step">
+      <div class="hiw-step-top">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"></path><path d="M10 13l-1 2l1 2"></path><path d="M14 13l1 2l-1 2"></path></svg>
+        <span class="hiw-step-num">02</span>
+      </div>
+      <h3>Deterministic extraction</h3>
+      <div class="hiw-step-code">
+        <span style="color:#aab2ba">type&nbsp;&nbsp;</span>domain<br>
+        <span style="color:#aab2ba">value </span><span style="color:#84d6ff">c2.example[.]net</span><br>
+        <span style="color:#aab2ba">by&nbsp;&nbsp;&nbsp;&nbsp;</span>regex
+      </div>
+    </li>
+
+    <li class="hiw-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"></path></svg>
+    </li>
+
+    <li class="hiw-step">
+      <div class="hiw-step-top">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8"></path><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8"></path><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5"></path><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0"></path><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5"></path><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10"></path></svg>
+        <span class="hiw-step-num">03</span>
+      </div>
+      <h3>LLM grounding check</h3>
+      <div class="hiw-step-code">
+        <span style="color:#aab2ba">in_source&nbsp;&nbsp;</span><span style="color:#6cd092">true</span><br>
+        <span style="color:#aab2ba">context&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#6cd092">c2</span><br>
+        <span style="color:#aab2ba">new_values </span>0
+      </div>
+    </li>
+
+    <li class="hiw-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"></path></svg>
+    </li>
+
+    <li class="hiw-step">
+      <div class="hiw-step-top">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M13.41 10.59l2.59 -2.59"></path><path d="M7 12a5 5 0 0 1 5 -5"></path></svg>
+        <span class="hiw-step-num">04</span>
+      </div>
+      <h3>Confidence scoring</h3>
+      <div class="hiw-step-code">
+        <span style="font-size:26px;line-height:32px;color:#f2874c">86</span> <span style="color:#aab2ba">/ 100</span>
+        <span aria-hidden="true" style="display:block;height:8px;margin-top:8px;background:#262f38"><span style="display:block;width:86%;height:8px;background:#6cd092"></span></span>
+        <span style="color:#aab2ba">band: high</span>
+      </div>
+    </li>
+
+    <li class="hiw-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"></path></svg>
+    </li>
+
+    <li class="hiw-step">
+      <div class="hiw-step-top">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"></path><path d="M12 12l8 -4.5"></path><path d="M12 12l0 9"></path><path d="M12 12l-8 -4.5"></path><path d="M16 5.25l-8 4.5"></path></svg>
+        <span class="hiw-step-num">05</span>
+      </div>
+      <h3>STIX 2.1 publish</h3>
+      <div class="hiw-step-code">
+        <span style="color:#aab2ba">&quot;type&quot;: </span>&quot;indicator&quot;<br>
+        <span style="color:#aab2ba">&quot;pattern&quot;: </span><span style="color:#84d6ff">&quot;[domain-name:value = 'c2.example.net']&quot;</span>
+      </div>
+    </li>
+
+  </ol>
 </section>
 
 <script>
 function switchTab(el, id) {
-  document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.code-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed','false'); });
   document.querySelectorAll('.code-pane').forEach(p => p.classList.remove('active'));
   el.classList.add('active');
+  el.setAttribute('aria-pressed','true');
   document.getElementById('tab-' + id).classList.add('active');
 }
 

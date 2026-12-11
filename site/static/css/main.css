@@ -581,17 +581,19 @@ footer {
   border-bottom: 1px solid #262f38;
 }
 .code-tab {
-  padding: 8px 16px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #aab2ba;
-  cursor: pointer;
+  height: 38px;
+  padding: 0 14px;
+  background: transparent;
+  border: 0;
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  color: #aab2ba;
   font-family: 'IBM Plex Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  cursor: pointer;
   user-select: none;
+  line-height: 1;
 }
-.code-tab.active { color: #48bff5; border-bottom-color: #48bff5; }
+.code-tab.active { color: #ebeff4; border-bottom-color: #48bff5; }
 
 .code-pane { display: none; }
 .code-pane.active { display: block; }
@@ -1251,3 +1253,77 @@ input[type="search"] { width: 260px; padding: 0 10px 0 34px; }
 }
 
 .scope-table-wrap { overflow-x: auto; }
+
+/* ── How it works ─────────────────────────────────────────────────────────── */
+.hiw-section {
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+.hiw-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.hiw-heading h2 { margin: 0; font-size: 20px; }
+.hiw-heading .sub {
+  font-family: 'IBM Plex Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 11px;
+  color: #aab2ba;
+}
+
+.hiw-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hiw-step {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 14px;
+  background: #0d131a;
+  border: 1px solid #262f38;
+  border-radius: 6px;
+}
+.hiw-arrow {
+  display: flex;
+  align-items: center;
+  color: #aab2ba;
+  flex: none;
+}
+.hiw-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hiw-step-num {
+  font-family: 'IBM Plex Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  color: #aab2ba;
+}
+.hiw-step h3 {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hiw-step-code {
+  margin-top: 12px;
+  min-height: 92px;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #070c11;
+  border: 1px solid #262f38;
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 11px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
