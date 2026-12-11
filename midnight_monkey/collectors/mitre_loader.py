@@ -11,7 +11,7 @@ from pathlib import Path
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
-from aif.config import get_settings
+from midnight_monkey.config import get_settings
 
 logger = logging.getLogger(__name__)
 

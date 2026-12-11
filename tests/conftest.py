@@ -8,9 +8,9 @@ from sqlalchemy import JSON, Text, event
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.dialects.postgresql import INET, JSONB
 
-from aif.database import Base
-from aif.api.main import create_app
-from aif.api.deps import get_db
+from midnight_monkey.database import Base
+from midnight_monkey.api.main import create_app
+from midnight_monkey.api.deps import get_db
 
 # In-memory SQLite for tests (async)
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"

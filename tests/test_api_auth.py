@@ -1,7 +1,7 @@
 """Tests for API key auth: generation, validation, rate limiting."""
 
 import pytest
-from aif.api.auth import generate_api_key, _hash_key, _verify_key
+from midnight_monkey.api.auth import generate_api_key, _hash_key, _verify_key
 
 
 def test_generate_api_key_format():

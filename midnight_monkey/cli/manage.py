@@ -1,4 +1,4 @@
-"""CLI entry point: aif <command>
+"""CLI entry point: mm <command>
 
 Commands:
   issue-key      Generate and store a new API key
@@ -19,7 +19,7 @@ import click
 import yaml
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-logger = logging.getLogger("aif.cli")
+logger = logging.getLogger("mm.cli")
 
 
 @click.group()
@@ -44,9 +44,9 @@ def issue_key(name: str, scopes: str, is_admin: bool, expires_days: int | None, 
 
 
 async def _issue_key(name: str, scopes_str: str, is_admin: bool, expires_days: int | None, confidence_floor: int):
-    from aif.api.auth import generate_api_key
-    from aif.database import AsyncSessionLocal
-    from aif.models.db import ApiKey
+    from midnight_monkey.api.auth import generate_api_key
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.models.db import ApiKey
 
     scope_list = [s.strip() for s in scopes_str.split(",") if s.strip()]
     if is_admin and "admin" not in scope_list:
@@ -93,9 +93,9 @@ def load_seed(force: bool):
 
 
 async def _load_seed(force: bool):
-    from aif.config import get_settings
-    from aif.database import AsyncSessionLocal
-    from aif.models.db import Framework
+    from midnight_monkey.config import get_settings
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.models.db import Framework
     from sqlalchemy import select
 
     settings = get_settings()
@@ -148,9 +148,9 @@ def load_sources():
 
 
 async def _load_sources():
-    from aif.config import get_settings
-    from aif.database import AsyncSessionLocal
-    from aif.models.db import Source
+    from midnight_monkey.config import get_settings
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.models.db import Source
     from sqlalchemy import select
 
     settings = get_settings()
@@ -191,7 +191,7 @@ def load_mitre(refresh: bool):
 
 
 async def _load_mitre(refresh: bool):
-    from aif.collectors.mitre_loader import get_mitre_loader
+    from midnight_monkey.collectors.mitre_loader import get_mitre_loader
     loader = get_mitre_loader()
     if refresh:
         loader.refresh_cache()
@@ -210,13 +210,13 @@ def run_collectors(only: str | None):
 
 
 async def _run_collectors(only: str | None):
-    from aif.collectors.github_collector import GitHubCollector
-    from aif.collectors.mitre_loader import get_mitre_loader
-    from aif.collectors.rss_collector import RSSCollector
-    from aif.config import get_settings
-    from aif.database import AsyncSessionLocal
-    from aif.extraction.pipeline import ExtractionPipeline
-    from aif.models.db import Framework, RawDocument, Source
+    from midnight_monkey.collectors.github_collector import GitHubCollector
+    from midnight_monkey.collectors.mitre_loader import get_mitre_loader
+    from midnight_monkey.collectors.rss_collector import RSSCollector
+    from midnight_monkey.config import get_settings
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.extraction.pipeline import ExtractionPipeline
+    from midnight_monkey.models.db import Framework, RawDocument, Source
     from sqlalchemy import select
 
     settings = get_settings()
@@ -273,8 +273,8 @@ async def _run_collectors(only: str | None):
 
 
 async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int:
-    from aif.extraction.pipeline import ExtractionPipeline
-    from aif.models.db import Framework, RawDocument
+    from midnight_monkey.extraction.pipeline import ExtractionPipeline
+    from midnight_monkey.models.db import Framework, RawDocument
     from sqlalchemy import select
 
     new_count = 0
@@ -342,8 +342,8 @@ def stats():
 
 
 async def _stats():
-    from aif.database import AsyncSessionLocal
-    from aif.models.db import Framework, Indicator, RawDocument, ReviewQueue
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.models.db import Framework, Indicator, RawDocument, ReviewQueue
     from sqlalchemy import func, select
 
     async with AsyncSessionLocal() as db:

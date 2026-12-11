@@ -9,9 +9,9 @@ from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.api.deps import feed_read_key, get_db
-from aif.models.db import ApiKey, Indicator
-from aif.stix_builder.builder import build_bundle
+from midnight_monkey.api.deps import feed_read_key, get_db
+from midnight_monkey.models.db import ApiKey, Indicator
+from midnight_monkey.stix_builder.builder import build_bundle
 
 router = APIRouter(prefix="/feeds", tags=["feeds"])
 
@@ -102,7 +102,7 @@ async def csv_feed(
         content=buf.getvalue(),
         media_type="text/csv",
         headers={
-            "Content-Disposition": f'attachment; filename="aif-iocs-{datetime.now(UTC).strftime("%Y%m%d")}.csv"',
+            "Content-Disposition": f'attachment; filename="mm-iocs-{datetime.now(UTC).strftime("%Y%m%d")}.csv"',
             "Cache-Control": "no-store",
         },
     )

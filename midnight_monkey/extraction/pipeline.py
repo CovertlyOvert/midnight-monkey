@@ -6,11 +6,11 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.collectors.mitre_loader import get_mitre_loader
-from aif.extraction.deterministic import ExtractedIndicator, extract_indicators
-from aif.extraction.llm_extractor import extract_with_llm
-from aif.models.db import Evidence, Framework, Indicator, ReviewQueue, TTPMapping
-from aif.scoring.scorer import Scorer, IndicatorForScoring
+from midnight_monkey.collectors.mitre_loader import get_mitre_loader
+from midnight_monkey.extraction.deterministic import ExtractedIndicator, extract_indicators
+from midnight_monkey.extraction.llm_extractor import extract_with_llm
+from midnight_monkey.models.db import Evidence, Framework, Indicator, ReviewQueue, TTPMapping
+from midnight_monkey.scoring.scorer import Scorer, IndicatorForScoring
 
 logger = logging.getLogger(__name__)
 

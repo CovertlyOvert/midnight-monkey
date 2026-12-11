@@ -6,9 +6,9 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from aif.config import get_settings
-from aif.database import Base
-import aif.models  # noqa: F401 — registers all ORM models with Base.metadata
+from midnight_monkey.config import get_settings
+from midnight_monkey.database import Base
+import midnight_monkey.models  # noqa: F401 — registers all ORM models with Base.metadata
 
 config = context.config
 settings = get_settings()

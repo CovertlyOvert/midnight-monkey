@@ -1,7 +1,7 @@
 """Tests for the verbatim grounding check."""
 
 import pytest
-from aif.extraction.grounding import ground_check, ground_quote, log_hallucination_reject
+from midnight_monkey.extraction.grounding import ground_check, ground_quote, log_hallucination_reject
 
 
 def test_ground_check_present():

@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from aif.scoring.scorer import IndicatorForScoring, Scorer
+from midnight_monkey.scoring.scorer import IndicatorForScoring, Scorer
 
 
 @pytest.fixture

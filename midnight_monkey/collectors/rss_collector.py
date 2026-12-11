@@ -8,7 +8,7 @@ import feedparser
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
-from aif.collectors.base import BaseCollector, now_utc
+from midnight_monkey.collectors.base import BaseCollector, now_utc
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +20,7 @@ class RSSCollector(BaseCollector):
         """sources: list of dicts with keys: id, name, url, tier."""
         self.sources = [s for s in sources if s.get("kind") == "rss" and s.get("enabled", True)]
         self._client = httpx.AsyncClient(timeout=30, follow_redirects=True, headers={
-            "User-Agent": "aif-collector/0.1 (open source threat intel; https://github.com/aif-project/aif)",
+            "User-Agent": "midnight-monkey/0.1 (open source threat intel; https://github.com/CovertlyOvert/midnight-monkey)",
         })
 
     async def collect(self) -> list[dict]:

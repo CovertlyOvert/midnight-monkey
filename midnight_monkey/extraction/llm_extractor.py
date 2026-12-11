@@ -18,8 +18,8 @@ import json
 import logging
 from dataclasses import dataclass
 
-from aif.config import get_settings
-from aif.extraction.grounding import ground_quote, log_hallucination_reject
+from midnight_monkey.config import get_settings
+from midnight_monkey.extraction.grounding import ground_quote, log_hallucination_reject
 
 logger = logging.getLogger(__name__)
 

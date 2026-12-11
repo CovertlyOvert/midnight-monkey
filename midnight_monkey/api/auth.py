@@ -12,7 +12,7 @@ from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBea
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.models.db import ApiKey, ApiKeyUsage
+from midnight_monkey.models.db import ApiKey, ApiKeyUsage
 
 # --- Key generation -----------------------------------------------------------
 

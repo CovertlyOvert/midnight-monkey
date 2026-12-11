@@ -1,4 +1,4 @@
-from aif.models.db import (
+from midnight_monkey.models.db import (
     ApiKey,
     ApiKeyUsage,
     Evidence,

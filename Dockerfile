@@ -15,4 +15,4 @@ RUN uv pip install --system -e ".[dev]"
 COPY . .
 
 EXPOSE 8000
-CMD ["uvicorn", "aif.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "midnight_monkey.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

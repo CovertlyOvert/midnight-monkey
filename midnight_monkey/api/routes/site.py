@@ -6,8 +6,8 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.api.deps import get_db
-from aif.models.db import Framework, Indicator, TTPMapping
+from midnight_monkey.api.deps import get_db
+from midnight_monkey.models.db import Framework, Indicator, TTPMapping
 
 router = APIRouter(tags=["site"])
 templates = Jinja2Templates(directory="site/templates")

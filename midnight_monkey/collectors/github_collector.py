@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
-from aif.collectors.base import BaseCollector, now_utc
-from aif.config import get_settings
+from midnight_monkey.collectors.base import BaseCollector, now_utc
+from midnight_monkey.config import get_settings
 
 logger = logging.getLogger(__name__)
 

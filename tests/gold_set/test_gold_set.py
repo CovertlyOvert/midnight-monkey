@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from aif.extraction.deterministic import extract_indicators
+from midnight_monkey.extraction.deterministic import extract_indicators
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 logger = logging.getLogger(__name__)

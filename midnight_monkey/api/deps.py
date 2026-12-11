@@ -5,8 +5,8 @@ from collections.abc import AsyncGenerator
 from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.api.auth import ApiKey, require_api_key, require_scope
-from aif.database import AsyncSessionLocal
+from midnight_monkey.api.auth import ApiKey, require_api_key, require_scope
+from midnight_monkey.database import AsyncSessionLocal
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:

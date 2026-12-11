@@ -5,8 +5,8 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.api.deps import get_db
-from aif.models.db import Framework, Indicator, TTPMapping
+from midnight_monkey.api.deps import get_db
+from midnight_monkey.models.db import Framework, Indicator, TTPMapping
 
 router = APIRouter(prefix="/api/v1", tags=["frameworks"])
 

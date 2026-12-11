@@ -2,7 +2,7 @@
 
 ## What this project tracks
 
-aif tracks publicly reported information about AI-offensive frameworks and tooling.
+Midnight Monkey tracks publicly reported information about AI-offensive frameworks and tooling.
 It stores hashes, URLs, identifiers, and short evidence quotes only.
 
 **We do not and will never:**
@@ -11,9 +11,9 @@ It stores hashes, URLs, identifiers, and short evidence quotes only.
 - Store working attack code.
 - Publish personal data about operators beyond what Tier A sources state.
 
-## Reporting a vulnerability in aif itself
+## Reporting a vulnerability in Midnight Monkey itself
 
-If you find a security vulnerability in the aif codebase (not in the frameworks
+If you find a security vulnerability in the Midnight Monkey codebase (not in the frameworks
 it tracks), please report it **privately** via GitHub Security Advisories:
 
 1. Go to the repository on GitHub.
@@ -27,7 +27,7 @@ Please do not open public issues for security vulnerabilities.
 
 ## Takedown and correction requests
 
-If you are the author or maintainer of a framework tracked in aif and believe
+If you are the author or maintainer of a framework tracked in Midnight Monkey and believe
 the information is incorrect or you want it removed:
 
 1. Open a GitHub Issue titled **"Takedown request: [framework name]"**.
@@ -41,7 +41,7 @@ not durable stigma for researchers or developers.
 
 ## Responsible use
 
-aif is a **defensive threat intelligence tool**. It is intended for:
+Midnight Monkey is a **defensive threat intelligence tool**. It is intended for:
 - Security teams detecting AI-based offensive tooling in their environments.
 - Researchers studying the AI attack landscape.
 - Red teams building detections (not attacks).

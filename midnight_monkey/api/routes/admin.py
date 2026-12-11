@@ -7,9 +7,9 @@ from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aif.api.auth import generate_api_key
-from aif.api.deps import admin_key, get_db
-from aif.models.db import ApiKey, Indicator, ReviewQueue, TTPMapping
+from midnight_monkey.api.auth import generate_api_key
+from midnight_monkey.api.deps import admin_key, get_db
+from midnight_monkey.models.db import ApiKey, Indicator, ReviewQueue, TTPMapping
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 

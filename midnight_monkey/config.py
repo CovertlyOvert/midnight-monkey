@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # Database
-    database_url: str = "postgresql+asyncpg://aif:aif_dev_password@localhost:5432/aif"
+    database_url: str = "postgresql+asyncpg://mm:mm_dev_password@localhost:5432/midnight_monkey"
 
     # LLM
     anthropic_api_key: str = ""

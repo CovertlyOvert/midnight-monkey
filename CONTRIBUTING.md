@@ -1,19 +1,19 @@
-# Contributing to aif
+# Contributing to Midnight Monkey
 
-aif is an open source project. Contributions are welcome — bug reports, fixes,
+Midnight Monkey is an open source project. Contributions are welcome — bug reports, fixes,
 new collectors, new extraction rules, gold set examples, and documentation.
 
 ## Getting started
 
 ```bash
-git clone https://github.com/aif-project/aif
-cd aif
+git clone https://github.com/CovertlyOvert/midnight-monkey
+cd midnight-monkey
 uv pip install -e ".[dev]"
 cp .env.example .env   # edit as needed
 docker compose up -d db
 alembic upgrade head
-aif load-seed
-aif load-sources
+mm load-seed
+mm load-sources
 ```
 
 ## Development workflow
@@ -23,10 +23,10 @@ aif load-sources
 pytest tests/ -v
 
 # Lint
-ruff check aif/ tests/
+ruff check midnight_monkey/ tests/
 
 # Type check
-mypy aif/
+mypy midnight_monkey/
 ```
 
 ## Areas where contributions are most welcome
@@ -35,7 +35,7 @@ mypy aif/
   labeled indicators and TTPs. Even 2-3 labeled examples significantly improve
   our evaluation coverage. See `tests/gold_set/README.md` for the schema.
 
-- **New extraction rules** (`aif/extraction/deterministic.py`): patterns for
+- **New extraction rules** (`midnight_monkey/extraction/deterministic.py`): patterns for
   Docker images, model names, API endpoint fingerprints, etc.
 
 - **Source additions** (`config/sources.yaml`): RSS feeds from reputable
@@ -68,7 +68,7 @@ Please read `SECURITY.md` before contributing. Key rules:
 
 ## Code style
 
-- `ruff` for linting and formatting (run `ruff check --fix aif/ tests/`).
+- `ruff` for linting and formatting (run `ruff check --fix midnight_monkey/ tests/`).
 - Type annotations on all public functions.
 - No inline comments unless the WHY is non-obvious.
 - No LLM-generated docstrings in production code (they tend to be wrong).

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from aif.stix_builder.builder import build_bundle, indicator_to_stix, _det_id
+from midnight_monkey.stix_builder.builder import build_bundle, indicator_to_stix, _det_id
 
 
 def _make_indicator(**kwargs) -> SimpleNamespace:

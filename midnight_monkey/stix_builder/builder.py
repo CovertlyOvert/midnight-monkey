@@ -1,4 +1,4 @@
-"""STIX 2.1 builder — maps aif objects to stix2 Python library objects.
+"""STIX 2.1 builder — maps Midnight Monkey objects to stix2 Python library objects.
 
 Design:
 - Deterministic IDs: uuid5(AIF_NAMESPACE, type+":"+value_norm+":"+str(framework_id))
@@ -13,18 +13,18 @@ from datetime import UTC, datetime, timedelta
 
 import stix2
 
-from aif.models.db import Indicator
+from midnight_monkey.models.db import Indicator
 
 logger = logging.getLogger(__name__)
 
-# Deterministic ID namespace for all aif STIX objects
+# Deterministic ID namespace for all Midnight Monkey STIX objects
 AIF_NAMESPACE = uuid.UUID("6ba7b812-9dad-11d1-80b4-00c04fd430c8")  # DNS namespace, repurposed
 
 # Public STIX identity for this feed — deterministic ID via uuid5
-_AIF_IDENTITY_ID = "identity--" + str(uuid.uuid5(AIF_NAMESPACE, "aif:identity"))
+_MM_IDENTITY_ID = "identity--" + str(uuid.uuid5(AIF_NAMESPACE, "midnight-monkey:identity"))
 AIF_IDENTITY = stix2.Identity(
-    id=_AIF_IDENTITY_ID,
-    name="AI Adversary Intel Feed (aif)",
+    id=_MM_IDENTITY_ID,
+    name="Midnight Monkey — AI Adversary Intel Feed",
     identity_class="system",
     description="Open source threat intelligence for agentic offensive frameworks and AI-attack tooling.",
     spec_version="2.1",
@@ -92,7 +92,7 @@ def indicator_to_stix(ind: Indicator) -> stix2.Indicator | None:
         valid_until=valid_until,
         indicator_types=indicator_types,
         confidence=ind.confidence or 0,
-        created_by_ref=_AIF_IDENTITY_ID,
+        created_by_ref=_MM_IDENTITY_ID,
         object_marking_refs=[TLP_CLEAR],
         revoked=(ind.status == "revoked"),
         custom_properties={

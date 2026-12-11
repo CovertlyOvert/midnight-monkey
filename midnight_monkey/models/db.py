@@ -18,7 +18,7 @@ from sqlalchemy import JSON
 from sqlalchemy.dialects.postgresql import INET, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from aif.database import Base
+from midnight_monkey.database import Base
 
 
 class Source(Base):

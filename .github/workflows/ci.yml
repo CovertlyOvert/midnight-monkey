@@ -18,7 +18,7 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: aif
+          POSTGRES_USER: mm
           POSTGRES_PASSWORD: aif_test
           POSTGRES_DB: aif_test
         ports: ["5432:5432"]
@@ -29,7 +29,7 @@ jobs:
           --health-retries 10
 
     env:
-      DATABASE_URL: postgresql+asyncpg://aif:aif_test@localhost:5432/aif_test
+      DATABASE_URL: postgresql+asyncpg://mm:mm_test@localhost:5432/mm_test
       ANTHROPIC_API_KEY: ""   # LLM tests skipped when key absent
       GITHUB_TOKEN: ""
       SECRET_KEY: test-secret-key-not-for-production
@@ -52,7 +52,7 @@ jobs:
         run: alembic upgrade head
 
       - name: Lint with ruff
-        run: ruff check aif/ tests/
+        run: ruff check midnight_monkey/ tests/
 
       - name: Run tests
         run: pytest tests/ -v --tb=short -x
@@ -67,4 +67,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
       - run: uv pip install --system -e ".[dev]"
-      - run: mypy aif/ --ignore-missing-imports --no-strict-optional
+      - run: mypy midnight_monkey/ --ignore-missing-imports --no-strict-optional

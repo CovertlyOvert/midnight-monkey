@@ -3,14 +3,14 @@
 > Open source threat intelligence for agentic offensive frameworks and AI-system attack tooling.
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![CI](https://github.com/aif-project/aif/actions/workflows/ci.yml/badge.svg)](https://github.com/aif-project/aif/actions)
+[![CI](https://github.com/CovertlyOvert/midnight-monkey/actions/workflows/ci.yml/badge.svg)](https://github.com/CovertlyOvert/midnight-monkey/actions)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://python.org)
 
 ---
 
-## What is aif?
+## What is Midnight Monkey?
 
-aif tracks AI-offensive frameworks — agentic attack tools (Cairn, ARTEX, PentAGI, Strix, HexStrike-AI) and AI-system attack tooling (garak, PyRIT, promptfoo) — and publishes structured threat intelligence about them.
+Midnight Monkey tracks AI-offensive frameworks — agentic attack tools (Cairn, ARTEX, PentAGI, Strix, HexStrike-AI) and AI-system attack tooling (garak, PyRIT, promptfoo) — and publishes structured threat intelligence about them.
 
 **Key properties:**
 - **Hallucination-resistant** — LLM never originates indicator values. Deterministic extraction first, verbatim grounding check on every value. Zero ungrounded values published.
@@ -37,8 +37,8 @@ aif tracks AI-offensive frameworks — agentic attack tools (Cairn, ARTEX, PentA
 ### Local setup
 
 ```bash
-git clone https://github.com/aif-project/aif
-cd aif
+git clone https://github.com/CovertlyOvert/midnight-monkey
+cd midnight-monkey
 
 # Install dependencies
 uv pip install -e ".[dev]"
@@ -54,18 +54,18 @@ docker compose up -d db
 alembic upgrade head
 
 # Load seed data
-aif load-seed
-aif load-sources
-aif load-mitre        # downloads ATT&CK and ATLAS STIX bundles (~180 MB, cached)
+mm load-seed
+mm load-sources
+mm load-mitre        # downloads ATT&CK and ATLAS STIX bundles (~180 MB, cached)
 
 # Create your first admin API key
-aif issue-key --name "admin" --admin
+mm issue-key --name "admin" --admin
 
 # Run collectors (fetches GitHub repos + RSS feeds)
-aif run-collectors
+mm run-collectors
 
 # Start the API server
-uvicorn aif.api.main:app --reload
+uvicorn midnight_monkey.api.main:app --reload
 
 # Browse to http://localhost:8000
 ```
@@ -88,7 +88,7 @@ curl -H "Authorization: Bearer aif_<prefix>_<rest>" \
 
 ### TAXII credentials
 
-TAXII 2.1 clients that support basic auth: use the API key as the password with username `aif`.
+TAXII 2.1 clients that support basic auth: use the API key as the password with username `mm`.
 
 ## Architecture
 
@@ -135,13 +135,13 @@ Feed sources in [`config/sources.yaml`](config/sources.yaml).
 ## CLI reference
 
 ```
-aif issue-key       --name "consumer" --scopes feed:read [--expires-days 365]
-aif run-collectors  [--only github|rss]
-aif load-seed       [--force]
-aif load-sources
-aif load-mitre      [--refresh]
-aif migrate
-aif stats
+mm issue-key       --name "consumer" --scopes feed:read [--expires-days 365]
+mm run-collectors  [--only github|rss]
+mm load-seed       [--force]
+mm load-sources
+mm load-mitre      [--refresh]
+mm migrate
+mm stats
 ```
 
 ## Roadmap

@@ -3,13 +3,13 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "aif"
+name = "midnight-monkey"
 version = "0.1.0"
-description = "AI Adversary Intel Feed — open source threat intelligence for agentic offensive frameworks and AI-attack tooling"
+description = "Midnight Monkey — AI Adversary Intel Feed — open source threat intelligence for agentic offensive frameworks and AI-attack tooling"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12"
-authors = [{ name = "aif contributors" }]
+authors = [{ name = "Midnight Monkey contributors" }]
 keywords = ["threat-intelligence", "ai-security", "stix", "taxii", "ioc", "agentic-ai"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -63,10 +63,10 @@ dev = [
 ]
 
 [project.scripts]
-aif = "aif.cli.manage:cli"
+mm = "midnight_monkey.cli.manage:cli"
 
 [tool.hatch.build.targets.wheel]
-packages = ["aif"]
+packages = ["midnight_monkey"]
 
 [tool.ruff]
 line-length = 100
