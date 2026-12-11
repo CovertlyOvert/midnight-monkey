@@ -311,11 +311,13 @@ async def quality_filter_with_llm(
     if len(source_text) > 4000:
         truncated += "\n[... truncated ...]"
 
-    items_display = "\n".join(f"  - {t}:{v}" for t, v in indicator_items[:60])
+    # Show "value (type)" so Haiku echoes back the bare value in verdicts, not "type:value"
+    items_display = "\n".join(f"  - {v}  ({t})" for t, v in indicator_items[:60])
     user_msg = (
         f"SOURCE URL: {source_url}\n\n"
         f"DOCUMENT EXCERPT:\n{truncated}\n\n"
-        f"INDICATORS TO VERDICT:\n{items_display}\n\n"
+        f"INDICATORS TO VERDICT (use the exact value string in your verdicts):\n"
+        f"{items_display}\n\n"
         "Call submit_quality_verdicts with keep/discard for each indicator."
     )
 
