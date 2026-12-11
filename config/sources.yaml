@@ -1,43 +1,14 @@
-# Feed sources for the RSS collector.
-# tier: A=government/MITRE/vendor-TI, B=researcher blogs, C=aggregators, D=unknown
+# Feed sources for the RSS and GitHub collectors.
+# tier: A=government/MITRE/vendor-TI, B=researcher-blogs, C=aggregators, D=unknown
 # poll_minutes: how often to check for new content
 
 sources:
-  - name: "CISA Advisories"
-    url: "https://www.cisa.gov/news-events/cybersecurity-advisories/feed"
-    tier: A
-    kind: rss
-    poll_minutes: 360
-
-  - name: "Unit 42 (Palo Alto)"
+  # ── Tier A: Vendor & Government Threat Intelligence ──────────────────────
+  - name: "Unit 42 (Palo Alto Networks)"
     url: "https://unit42.paloaltonetworks.com/feed/"
     tier: A
     kind: rss
     poll_minutes: 360
-
-  - name: "Google TAG / Threat Intelligence"
-    url: "https://blog.google/threat-analysis-group/rss/"
-    tier: A
-    kind: rss
-    poll_minutes: 360
-
-  - name: "Okta Security Blog"
-    url: "https://sec.okta.com/feed"
-    tier: A
-    kind: rss
-    poll_minutes: 720
-
-  - name: "CSA (Cloud Security Alliance)"
-    url: "https://cloudsecurityalliance.org/feed"
-    tier: B
-    kind: rss
-    poll_minutes: 720
-
-  - name: "Recorded Future Blog"
-    url: "https://www.recordedfuture.com/blog/feed"
-    tier: B
-    kind: rss
-    poll_minutes: 720
 
   - name: "Microsoft Security Blog"
     url: "https://www.microsoft.com/en-us/security/blog/feed/"
@@ -50,3 +21,69 @@ sources:
     tier: A
     kind: rss
     poll_minutes: 360
+
+  - name: "CISA Advisories"
+    url: "https://www.cisa.gov/news-events/cybersecurity-advisories/feed"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+
+  # ── Tier B: AI Security Research Blogs ───────────────────────────────────
+  - name: "Johann Rehberger — Embrace the Red (Prompt Injection)"
+    url: "https://embracethered.com/blog/rss.xml"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "Trail of Bits Blog"
+    url: "https://blog.trailofbits.com/feed"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "Hidden Layer AI Security Research"
+    url: "https://hiddenlayer.com/research/feed/"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "CSA (Cloud Security Alliance)"
+    url: "https://cloudsecurityalliance.org/feed"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "Simon Willison's Weblog (AI Security)"
+    url: "https://simonwillison.net/atom/everything/"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "NCC Group Research"
+    url: "https://research.nccgroup.com/feed/"
+    tier: B
+    kind: rss
+    poll_minutes: 720
+
+  - name: "Google TAG / Threat Intelligence"
+    url: "https://blog.google/threat-analysis-group/rss/"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+
+  # ── GitHub Sources (auto-added from seed_frameworks.yaml upstream_repo) ──
+  # The GitHub collector reads upstream_repo fields from seed_frameworks.yaml.
+  # Add extra GitHub repos here that are NOT seed frameworks but are relevant
+  # reference repositories for TTP extraction.
+
+  - name: "OWASP Top 10 for LLM Applications"
+    url: "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications"
+    tier: A
+    kind: github
+    poll_minutes: 10080
+
+  - name: "MITRE ATLAS Navigator Layers"
+    url: "https://github.com/mitre-atlas/atlas-website"
+    tier: A
+    kind: github
+    poll_minutes: 10080
