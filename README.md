@@ -1,4 +1,4 @@
-# aif — AI Adversary Intel Feed
+# Midnight Monkey — AI Adversary Intel Feed
 
 > Open source threat intelligence for agentic offensive frameworks and AI-system attack tooling.
 
