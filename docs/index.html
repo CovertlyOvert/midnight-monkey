@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Monkey — AI Adversary Intel Feed</title>
+  <meta name="description" content="Open-source platform tracking offensive AI frameworks and publishing STIX 2.1 threat intelligence feeds your SIEM can ingest.">
+  <meta property="og:title" content="Midnight Monkey — AI Adversary Intel Feed">
+  <meta property="og:description" content="Tracks offensive AI frameworks, extracts indicators of compromise, and publishes STIX 2.1 feeds your SIEM can ingest.">
+  <meta property="og:type" content="website">
+  <style>
+    @font-face { font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
+    @font-face { font-family:'IBM Plex Sans'; font-style:normal; font-weight:500; font-display:swap; src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); }
+    @font-face { font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); }
+    @font-face { font-family:'IBM Plex Sans'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2'); }
+    @font-face { font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+    @font-face { font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); }
+    @font-face { font-family:'IBM Plex Mono'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2'); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      background: #070c11;
+      color: #ebeff4;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: #48bff5; }
+
+    .mono {
+      font-family: 'IBM Plex Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #070c1199;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #262f38;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { color: #ebeff4; }
+    .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #48bff5;
+      background: #48bff514;
+      border: 1px solid #48bff533;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #aab2ba;
+    }
+    .nav-links a:hover { color: #ebeff4; }
+    .btn-o {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid #262f38;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #ebeff4;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-o:hover { border-color: #48bff5; color: #48bff5; background: #48bff50a; }
+    .btn-p {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #48bff5;
+      color: #05101c;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn-p:hover { background: #84d6ff; color: #05101c; }
+
+    /* ── Hero ────────────────────────────────────────────────────────────── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 96px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .hero-prompt {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: #aab2ba;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-prompt .dollar { color: #6cd092; }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #48bff5;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: #aab2ba;
+      max-width: 560px;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #262f38;
+      width: 100%;
+    }
+    .hero-stat-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #48bff5;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: #aab2ba;
+      margin-top: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* ── Code preview ────────────────────────────────────────────────────── */
+    .code-preview {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .code-panel {
+      border: 1px solid #262f38;
+      border-top: 2px solid #48bff5;
+      border-radius: 6px;
+      background: #0d131a;
+      overflow: hidden;
+    }
+    .code-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      min-height: 38px;
+      border-bottom: 1px solid #262f38;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #aab2ba;
+      gap: 8px;
+    }
+    .code-panel-header .title { display: flex; align-items: center; gap: 8px; }
+    .code-panel pre {
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 22px;
+      color: #ebeff4;
+      background: #090f15;
+    }
+    .cm { color: #aab2ba; }
+    .kw { color: #48bff5; }
+    .st { color: #84d6ff; }
+    .hl { color: #c8ced5; }
+    .ok { color: #6cd092; }
+    .warn { color: #f2874c; }
+    .cursor {
+      display: inline-block; width: 7px; height: 13px;
+      background: #48bff5; vertical-align: text-bottom;
+      animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── Features ────────────────────────────────────────────────────────── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #48bff5;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      padding: 24px;
+      background: #0d131a;
+      border: 1px solid #262f38;
+      border-radius: 8px;
+    }
+    .feature-card:hover { border-color: #48bff533; }
+    .feature-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: #48bff514;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: #aab2ba;
+      line-height: 1.65;
+    }
+    .feature-card p code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: #84d6ff;
+      background: #48bff50f;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* ── Family pills ─────────────────────────────────────────────────────── */
+    .pill {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .pill-offense { background: #f2874c1a; border: 1px solid #f2874c66; color: #f2874c; }
+    .pill-atlas   { background: #b09bee1a; border: 1px solid #b09bee66; color: #b09bee; }
+
+    /* ── Pipeline ─────────────────────────────────────────────────────────── */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+    .pipe-step {
+      flex: 1 1 150px;
+      padding: 16px;
+      background: #0d131a;
+      border: 1px solid #262f38;
+      border-radius: 6px;
+    }
+    .pipe-step-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #48bff5;
+      margin-bottom: 8px;
+    }
+    .pipe-step h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .pipe-step p  { font-size: 12px; color: #aab2ba; line-height: 1.5; }
+    .pipe-arrow {
+      display: flex; align-items: center;
+      color: #aab2ba; flex: none;
+    }
+
+    /* ── Frameworks strip ─────────────────────────────────────────────────── */
+    .fw-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .fw-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 5px 10px;
+      background: #0d131a;
+      border: 1px solid #262f38;
+      border-radius: 4px;
+      color: #c8ced5;
+    }
+
+    /* ── Open source banner ───────────────────────────────────────────────── */
+    .oss-banner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .oss-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 32px 36px;
+      background: #0d131a;
+      border: 1px solid #262f38;
+      border-left: 4px solid #48bff5;
+      border-radius: 8px;
+    }
+    .oss-card h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .oss-card p  { font-size: 14px; color: #aab2ba; max-width: 480px; line-height: 1.6; }
+    .oss-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ── Footer ──────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid #262f38;
+      padding: 24px;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: #78818b;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .footer-inner a:hover { color: #ebeff4; }
+    .footer-links { display: flex; gap: 20px; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 36px; }
+      .hero-actions { flex-direction: column; }
+      .oss-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <svg aria-hidden="true" width="21" height="26" viewBox="0 0 18 22" style="flex:none"><rect width="18" height="22" rx="2" fill="#e6edf3"></rect><circle cx="3.9" cy="10.2" r="2.3" fill="#0d1117"></circle><circle cx="14.1" cy="10.2" r="2.3" fill="#0d1117"></circle><circle cx="9" cy="11" r="5.4" fill="#0d1117"></circle><path d="M9 9.2c.8-1.3 3-.9 3 .9 0 .6-.3 1.1-.6 1.4.9 2.4-.6 3.9-2.4 3.9s-3.3-1.5-2.4-3.9c-.3-.3-.6-.8-.6-1.4 0-1.8 2.2-2.2 3-.9z" fill="#e6edf3"></path><circle cx="7.5" cy="10.5" r=".7" fill="#0d1117"></circle><circle cx="10.5" cy="10.5" r=".7" fill="#0d1117"></circle></svg>
+      Midnight Monkey
+    </a>
+    <span class="tag">alpha</span>
+    <nav class="nav-links">
+      <a href="https://github.com/CovertlyOvert/midnight-monkey" target="_blank" rel="noopener" class="btn-o">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-prompt">
+    <span class="dollar">$</span>
+    <span>midnight-monkey --watch ai-adversaries</span>
+  </div>
+
+  <h1>AI Adversary<br><em>Intel Feed.</em></h1>
+
+  <p class="hero-sub">
+    Open-source platform that tracks offensive AI frameworks,
+    extracts indicators of compromise, and publishes STIX&nbsp;2.1 feeds
+    your SIEM can ingest today.
+  </p>
+
+  <div class="hero-actions">
+    <a href="https://github.com/CovertlyOvert/midnight-monkey" target="_blank" rel="noopener" class="btn-p">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+      Star on GitHub
+    </a>
+    <a href="#access" class="btn-o">Request early access &rarr;</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">12</div>
+      <div class="hero-stat-label mono">frameworks tracked</div>
+    </div>
+    <div>
+      <div class="hero-stat-num" style="color:#6cd092">956</div>
+      <div class="hero-stat-label mono">published indicators</div>
+    </div>
+    <div>
+      <div class="hero-stat-num" style="color:#f2874c">261</div>
+      <div class="hero-stat-label mono">source documents</div>
+    </div>
+    <div>
+      <div class="hero-stat-num" style="color:#b09bee">STIX&nbsp;2.1</div>
+      <div class="hero-stat-label mono">output format</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Code preview ────────────────────────────────────────────────────────── -->
+<div class="code-preview">
+  <div class="code-panel">
+    <div class="code-panel-header">
+      <div class="title">
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l3 3-3 3"></path><path d="M13 15h3"></path><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6"></path></svg>
+        GET /feeds/stix/latest.json
+      </div>
+      <span class="mono" style="font-size:11px;color:#6cd092">● live</span>
+    </div>
+    <pre><span class="cm"># Pull the latest STIX 2.1 bundle — confidence-scored, defanged</span>
+<span class="kw">curl</span> -s -H <span class="st">"Authorization: Bearer $MM_API_KEY"</span> \
+     https://mm.toormai.com/feeds/stix/latest.json \
+  | jq <span class="st">'[.objects[] | select(.type=="indicator")] | length'</span>
+
+<span class="ok">956</span>  <span class="cm"># indicators ready to block</span>
+<span class="cursor" aria-hidden="true"></span></pre>
+  </div>
+</div>
+
+<!-- ── Features ────────────────────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">Why Midnight Monkey</div>
+  <h2>Built for the AI threat surface</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"></path><path d="M12 12l8-4.5"></path><path d="M12 12v9"></path><path d="M12 12L4 7.5"></path></svg>
+      </div>
+      <h3>Tracks real offensive AI frameworks</h3>
+      <p>
+        Monitors GitHub repos, security advisories, and RSS feeds for
+        <span class="pill pill-offense">agentic offense</span> and
+        <span class="pill pill-atlas">AI system attack</span> tooling.
+        Not marketing — real tools attackers ship.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2"></path><path d="M10 13l-1 2 1 2"></path><path d="M14 13l1 2-1 2"></path></svg>
+      </div>
+      <h3>Deterministic extraction + LLM grounding</h3>
+      <p>
+        Regex pulls <code>domain</code>, <code>ipv4</code>, <code>url</code>,
+        <code>hash</code> candidates. An LLM then verifies each one is genuinely
+        malicious in context — not a docs link, not a false positive.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"></path><path d="M11 12a1 1 0 1 0 2 0 1 1 0 1 0-2 0"></path><path d="M13.4 10.6l2.6-2.6"></path><path d="M7 12a5 5 0 0 1 5-5"></path></svg>
+      </div>
+      <h3>Confidence-scored STIX 2.1 output</h3>
+      <p>
+        Every indicator ships with a <code>0–100</code> confidence score
+        and ATT&amp;CK / ATLAS technique mappings. Filter by
+        <code>min_confidence</code> to tune your SIEM signal-to-noise.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Pipeline ─────────────────────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">How it works</div>
+  <h2>Five steps, one pipeline</h2>
+
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-step-num">01</div>
+      <h4>Collect</h4>
+      <p>GitHub repos, RSS feeds, security advisories</p>
+    </div>
+    <div class="pipe-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-step-num">02</div>
+      <h4>Extract</h4>
+      <p>Regex patterns pull domains, IPs, hashes, URLs</p>
+    </div>
+    <div class="pipe-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-step-num">03</div>
+      <h4>Ground</h4>
+      <p>LLM verifies each candidate is genuinely malicious</p>
+    </div>
+    <div class="pipe-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-step-num">04</div>
+      <h4>Score</h4>
+      <p>0–100 confidence band assigned per indicator</p>
+    </div>
+    <div class="pipe-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-step-num">05</div>
+      <h4>Publish</h4>
+      <p>STIX 2.1 bundle, CSV, JSON — ready for your SIEM</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Coverage ─────────────────────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-label">Coverage</div>
+  <h2>Frameworks we track</h2>
+  <p style="color:#aab2ba;font-size:14px;margin-bottom:4px">
+    Active collection across
+    <span class="pill pill-offense">agentic offense</span>
+    and
+    <span class="pill pill-atlas">AI system attack</span>
+    tool families.
+  </p>
+  <div class="fw-strip">
+    <span class="fw-chip">garak</span>
+    <span class="fw-chip">PyRIT</span>
+    <span class="fw-chip">PentAGI</span>
+    <span class="fw-chip">AutoGPT</span>
+    <span class="fw-chip">ReconAIzer</span>
+    <span class="fw-chip">Rebuff</span>
+    <span class="fw-chip">Vigil&nbsp;LLM</span>
+    <span class="fw-chip">Dreadnode&nbsp;Rigging</span>
+    <span class="fw-chip">Dreadnode&nbsp;SDK</span>
+    <span class="fw-chip">Agentic&nbsp;Security</span>
+    <span class="fw-chip">PurpleLlama</span>
+    <span class="fw-chip">promptfoo</span>
+  </div>
+</div>
+
+<!-- ── Open source / access ─────────────────────────────────────────────────── -->
+<div class="oss-banner" id="access">
+  <div class="oss-card">
+    <div>
+      <h2>Open source, Apache&nbsp;2.0</h2>
+      <p>
+        Self-host the full pipeline and serve your own feeds, or request
+        a hosted API key to pull from our managed instance.
+        The code, the data model, and the feed format are all yours.
+      </p>
+    </div>
+    <div class="oss-actions">
+      <a href="https://github.com/CovertlyOvert/midnight-monkey" target="_blank" rel="noopener" class="btn-p">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+        View on GitHub
+      </a>
+      <a href="https://github.com/CovertlyOvert/midnight-monkey/issues/new?template=api-access.md&title=API+access+request" target="_blank" rel="noopener" class="btn-o">
+        Request API key &rarr;
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <span>
+      <svg aria-hidden="true" width="14" height="17" viewBox="0 0 18 22" style="vertical-align:middle;margin-right:6px"><rect width="18" height="22" rx="2" fill="#e6edf3"></rect><circle cx="3.9" cy="10.2" r="2.3" fill="#0d1117"></circle><circle cx="14.1" cy="10.2" r="2.3" fill="#0d1117"></circle><circle cx="9" cy="11" r="5.4" fill="#0d1117"></circle><path d="M9 9.2c.8-1.3 3-.9 3 .9 0 .6-.3 1.1-.6 1.4.9 2.4-.6 3.9-2.4 3.9s-3.3-1.5-2.4-3.9c-.3-.3-.6-.8-.6-1.4 0-1.8 2.2-2.2 3-.9z" fill="#e6edf3"></path><circle cx="7.5" cy="10.5" r=".7" fill="#0d1117"></circle><circle cx="10.5" cy="10.5" r=".7" fill="#0d1117"></circle></svg>
+      Midnight Monkey &mdash; Apache 2.0
+    </span>
+    <div class="footer-links">
+      <a href="https://github.com/CovertlyOvert/midnight-monkey" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/CovertlyOvert/midnight-monkey/blob/main/README.md" target="_blank" rel="noopener">Docs</a>
+      <a href="https://github.com/CovertlyOvert/midnight-monkey/issues" target="_blank" rel="noopener">Issues</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
