@@ -254,4 +254,11 @@ def extract_indicators(text: str, source_id: int | None = None) -> list[Extracte
         pkg = m.group(1).strip()
         _add("package", f"npm:{pkg}", class_="fingerprint")
 
+    for m in _RE_DOCKER.finditer(refanged):
+        img = m.group(0)
+        registry = img.split("/")[0]
+        # Skip truly benign registries (docker hub official images are noise here)
+        if not is_benign_domain(registry) and registry not in {"docker.io", "registry-1.docker.io"}:
+            _add("docker", img, class_="fingerprint")
+
     return results

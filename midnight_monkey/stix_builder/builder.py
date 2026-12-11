@@ -24,9 +24,9 @@ AIF_NAMESPACE = uuid.UUID("6ba7b812-9dad-11d1-80b4-00c04fd430c8")  # DNS namespa
 _MM_IDENTITY_ID = "identity--" + str(uuid.uuid5(AIF_NAMESPACE, "midnight-monkey:identity"))
 AIF_IDENTITY = stix2.Identity(
     id=_MM_IDENTITY_ID,
-    name="Midnight Monkey — AI Adversary Intel Feed",
+    name="Midnight Monkey — Offensive AI Framework Radar",
     identity_class="system",
-    description="Open source threat intelligence for agentic offensive frameworks and AI-attack tooling.",
+    description="Open source threat intelligence tracking agentic offensive AI frameworks and AI-attack tooling.",
     spec_version="2.1",
 )
 

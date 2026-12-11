@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from midnight_monkey.collectors.mitre_loader import get_mitre_loader
 from midnight_monkey.extraction.deterministic import ExtractedIndicator, extract_indicators
 from midnight_monkey.extraction.llm_extractor import extract_with_llm
-from midnight_monkey.models.db import Evidence, Framework, Indicator, ReviewQueue, TTPMapping
+from midnight_monkey.models.db import Evidence, Framework, Indicator, RawDocument, ReviewQueue, TTPMapping
 from midnight_monkey.scoring.scorer import Scorer, IndicatorForScoring
 
 logger = logging.getLogger(__name__)
@@ -39,6 +39,7 @@ class ExtractionPipeline:
             "rejected": 0,
             "hallucination_rejects": 0,
             "ttps_found": 0,
+            "sectors": [],
         }
 
         # Step 1: Deterministic extraction
@@ -146,6 +147,16 @@ class ExtractionPipeline:
                 else:
                     await self._enqueue_review("ttp_mappings", db_ttp.id, f"ttp confidence={ttp.confidence}")
             stats["ttps_found"] = len(llm_result.ttp_mappings)
+
+        # Step 6: Persist sectors identified by LLM into document meta
+        if llm_result and llm_result.sectors:
+            result = await self.db.execute(select(RawDocument).where(RawDocument.id == document_id))
+            doc = result.scalar_one_or_none()
+            if doc:
+                meta = dict(doc.meta or {})
+                meta["sectors"] = llm_result.sectors
+                doc.meta = meta
+            stats["sectors"] = llm_result.sectors
 
         await self.db.flush()
         return stats
