@@ -134,6 +134,9 @@ header{position:sticky;top:0;z-index:100;background:#070c11cc;backdrop-filter:bl
 pre.code{padding:18px 20px;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:22px;color:#ebeff4;background:#090f15}
 .c{color:#aab2ba}.k{color:#48bff5}.s{color:#84d6ff}.ok{color:#6cd092}.warn{color:#f2874c}
 .cursor{display:inline-block;width:7px;height:13px;background:#48bff5;vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+.hero-type{overflow:hidden;white-space:nowrap;display:inline-block;width:0;animation:typing 2s steps(38,end) forwards}
+.hero-caret{display:inline-block;width:2px;height:13px;background:#aab2ba;vertical-align:text-bottom;animation:blink 0.9s step-end infinite}
+@keyframes typing{to{width:38ch}}
 @keyframes blink{50%{opacity:0}}
 
 /* ── HOW IT WORKS ──────────────────────────────────────────── */
@@ -197,7 +200,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
 <!-- ── HERO ─────────────────────────────────────────────────────── -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-prompt"><span class="dol">$</span> midnight-monkey --watch ai-adversaries</div>
+    <div class="hero-prompt"><span class="dol">$</span>&nbsp;<span class="hero-type">midnight-monkey --watch ai-adversaries</span><span class="hero-caret" aria-hidden="true"></span></div>
     <h1>AI Adversary<br><em>Intel Feed.</em></h1>
     <p class="hero-sub">Tracks offensive AI frameworks, extracts indicators of compromise, and publishes STIX&nbsp;2.1 feeds your SIEM can ingest.</p>
     <div class="hero-btns">
