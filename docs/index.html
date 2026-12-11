@@ -206,14 +206,14 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
     <!-- Agentic Offense family -->
     <rect x="1" y="40" width="152" height="66" rx="6" fill="#0d131a" stroke="#262f38" stroke-width="1"/>
     <rect x="1" y="40" width="3" height="66" rx="1" fill="#f2874c"/>
-    <text x="16" y="61" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11.5">Agentic Offense</text>
+    <text x="16" y="61" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11.5">Attack Agents</text>
     <text x="16" y="77" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="10">6 frameworks</text>
     <text x="16" y="92" fill="#78818b" font-family="IBM Plex Mono,monospace" font-size="9.5">PentAGI · HexStrike AI</text>
 
     <!-- AI System Attack family -->
     <rect x="1" y="128" width="152" height="66" rx="6" fill="#0d131a" stroke="#262f38" stroke-width="1"/>
     <rect x="1" y="128" width="3" height="66" rx="1" fill="#b09bee"/>
-    <text x="16" y="149" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11.5">AI System Attack</text>
+    <text x="16" y="149" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11.5">AI Red-Team</text>
     <text x="16" y="165" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="10">6 frameworks</text>
     <text x="16" y="180" fill="#78818b" font-family="IBM Plex Mono,monospace" font-size="9.5">garak · PyRIT</text>
 
@@ -237,8 +237,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
       <circle cx="7.5" cy="10.5" r=".7" fill="#0d1117"/>
       <circle cx="10.5" cy="10.5" r=".7" fill="#0d1117"/>
     </g>
-    <text x="245" y="134" text-anchor="middle" fill="#aab2ba" font-family="IBM Plex Mono,monospace" font-size="10">extract</text>
-    <text x="245" y="148" text-anchor="middle" fill="#aab2ba" font-family="IBM Plex Mono,monospace" font-size="10">+ verify</text>
+    <text x="245" y="140" text-anchor="middle" fill="#aab2ba" font-family="IBM Plex Mono,monospace" font-size="10">IOC Engine</text>
     <text x="245" y="166" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9">
       <animate attributeName="fill" values="#48bff540;#48bff590;#48bff540" dur="1.8s" repeatCount="indefinite"/>
       ● processing
@@ -247,19 +246,19 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
     <!-- ── RIGHT: output format boxes ── -->
     <rect x="350" y="36" width="138" height="28" rx="4" fill="#0d131a" stroke="#262f38" stroke-width="1"/>
     <text x="366" y="54" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="10">⊙</text>
-    <text x="380" y="55" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">STIX 2.1</text>
+    <text x="380" y="55" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">STIX Feed</text>
 
     <rect x="350" y="84" width="138" height="28" rx="4" fill="#0d131a" stroke="#262f38" stroke-width="1"/>
-    <text x="366" y="102" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="10">▢</text>
-    <text x="380" y="103" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">TAXII 2.1</text>
+    <text x="366" y="102" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="12">↑</text>
+    <text x="381" y="103" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">TAXII Push</text>
 
     <rect x="350" y="132" width="138" height="28" rx="4" fill="#0d131a" stroke="#262f38" stroke-width="1"/>
-    <text x="366" y="150" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="10">▢</text>
-    <text x="380" y="151" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">CSV</text>
+    <text x="366" y="150" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="11">⊘</text>
+    <text x="381" y="151" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">Block Rules</text>
 
     <rect x="350" y="180" width="138" height="28" rx="4" fill="#0d131a" stroke="#262f38" stroke-width="1"/>
     <text x="366" y="198" fill="#48bff5" font-family="IBM Plex Mono,monospace" font-size="11">{ }</text>
-    <text x="388" y="198" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">JSON</text>
+    <text x="388" y="198" fill="#c8ced5" font-family="IBM Plex Mono,monospace" font-size="11">JSON API</text>
 
     <!-- ── ANIMATED PATHS: family nodes → center (2 paths, one per category) ── -->
     <path d="M153,73 C175,73 175,128 188,128" fill="none" stroke="#f2874c" stroke-width="1.5" stroke-dasharray="5 10" opacity="0.7">
@@ -540,7 +539,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
       <div class="cp-tabs">
         <button class="cp-tab active" onclick="switchTab(this,'stix')" aria-pressed="true">STIX</button>
         <button class="cp-tab" onclick="switchTab(this,'csv')" aria-pressed="false">CSV</button>
-        <button class="cp-tab" onclick="switchTab(this,'json')" aria-pressed="false">JSON</button>
+        <button class="cp-tab" onclick="switchTab(this,'json')" aria-pressed="false">JSON API</button>
       </div>
     </div>
     <div id="stix" class="cp-pane active">
