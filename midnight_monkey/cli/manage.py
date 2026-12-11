@@ -305,12 +305,17 @@ async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int
         await db.flush()
         new_count += 1
 
-        # Determine source tier
-        doc_tier = tier or doc.get("meta", {}).get("source_tier", "C")
+        # Determine source tier — framework GitHub repos are tier A by spec
+        meta = doc.get("meta", {})
+        if tier:
+            doc_tier = tier
+        elif meta.get("kind") == "github_repo":
+            doc_tier = "A"  # project's own repo/release is tier A per scoring spec
+        else:
+            doc_tier = meta.get("source_tier", "C")
 
         # Try to associate with a framework
         framework = None
-        meta = doc.get("meta", {})
         if meta.get("kind") == "github_repo":
             full_name = meta.get("full_name", "")
             gh_fw_result = await db.execute(

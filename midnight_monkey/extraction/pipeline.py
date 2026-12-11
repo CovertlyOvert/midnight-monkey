@@ -90,10 +90,9 @@ class ExtractionPipeline:
         # Step 4: Score and route each indicator
         now = datetime.now(UTC)
         for ind in grounded:
-            # Determine extraction mode
+            # All values are deterministically extracted — LLM only adds classification,
+            # not extraction confidence, so mode stays regex_verbatim throughout.
             extraction_mode = "regex_verbatim"
-            if llm_result and ind.value in class_map:
-                extraction_mode = "llm_verbatim_1model"
 
             ifs = IndicatorForScoring(
                 grounded=True,

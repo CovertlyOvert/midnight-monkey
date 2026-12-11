@@ -285,6 +285,13 @@ _QUALITY_TOOL = {
 }
 
 
+# Fingerprint types that are always legitimate IOCs — never ask Haiku to judge them
+_ALWAYS_KEEP_TYPES = frozenset({"sha256", "sha1", "md5", "cve"})
+
+# Only these types carry enough contextual ambiguity to warrant Haiku review
+_CONTEXTUAL_TYPES = frozenset({"domain", "url", "docker", "package", "ipv4", "ipv6"})
+
+
 async def quality_filter_with_llm(
     source_text: str,
     source_url: str,
@@ -294,9 +301,19 @@ async def quality_filter_with_llm(
 
     Returns the set of values to keep, or None on API failure (caller should keep all).
     Can only discard — never introduces new values.
+
+    Hash and CVE types are always kept without calling the LLM — Haiku cannot reliably
+    judge them contextually and they are always fingerprint IOCs by definition.
     """
     if not indicator_items:
         return set()
+
+    # Auto-pass fingerprint types: sha256, sha1, md5, cve
+    auto_keep = {v for t, v in indicator_items if t in _ALWAYS_KEEP_TYPES}
+    contextual = [(t, v) for t, v in indicator_items if t in _CONTEXTUAL_TYPES]
+
+    if not contextual:
+        return auto_keep  # nothing to ask Haiku about
 
     settings = get_settings()
     if not settings.anthropic_api_key:
@@ -311,8 +328,11 @@ async def quality_filter_with_llm(
     if len(source_text) > 4000:
         truncated += "\n[... truncated ...]"
 
+    # Cap at 20 contextual items — Haiku struggles with large batches
+    batch = contextual[:20]
+
     # Show "value (type)" so Haiku echoes back the bare value in verdicts, not "type:value"
-    items_display = "\n".join(f"  - {v}  ({t})" for t, v in indicator_items[:60])
+    items_display = "\n".join(f"  - {v}  ({t})" for t, v in batch)
     user_msg = (
         f"SOURCE URL: {source_url}\n\n"
         f"DOCUMENT EXCERPT:\n{truncated}\n\n"
@@ -346,12 +366,12 @@ async def quality_filter_with_llm(
         return None
 
     keep_values: set[str] = set()
-    all_input_values = {v for _, v in indicator_items}
+    batch_values = {v for _, v in batch}
     verdicted: set[str] = set()
 
     for verdict in tool_result.get("verdicts", []):
         val = verdict.get("value", "")
-        if val not in all_input_values:
+        if val not in batch_values:
             # Reject hallucinated values
             log_hallucination_reject("quality_gate_value", val, source_url)
             continue
@@ -359,11 +379,15 @@ async def quality_filter_with_llm(
         if verdict.get("keep", True):
             keep_values.add(val)
         else:
-            logger.info("Quality gate DISCARD: %s:%s — %s", val,
-                        verdict.get("reason", "noise"), source_url)
+            logger.info("Quality gate DISCARD: %s — %s", val,
+                        verdict.get("reason", "noise"))
 
-    # Anything the LLM didn't verdict on: keep (fail safe)
-    unvoted = all_input_values - verdicted
+    # Anything in the batch the LLM didn't verdict on: keep (fail safe)
+    unvoted = batch_values - verdicted
     keep_values |= unvoted
 
-    return keep_values
+    # Items beyond the 20-item cap: also keep (fail safe)
+    overflow = {v for _, v in contextual[20:]}
+    keep_values |= overflow
+
+    return auto_keep | keep_values
