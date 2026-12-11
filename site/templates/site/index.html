@@ -1,76 +1,258 @@
 {% extends "base.html" %}
 {% block title %}Midnight Monkey — AI Adversary Intel Feed{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>AI Adversary Intel Feed</h1>
-  <p class="subtitle">
-    Open source threat intelligence for agentic offensive frameworks and AI-system attack tooling.
-    STIX 2.1 &middot; TAXII &middot; CSV/JSON
-  </p>
-  <div class="stats-row">
-    <div class="stat">
-      <span class="stat-value">{{ framework_count }}</span>
+
+{# ── Hero ──────────────────────────────────────────────────────────────── #}
+<section class="hero-section">
+  <div class="hero-text">
+    <div class="hero-eyebrow">
+      <span class="prompt">$</span> midnight-monkey --watch ai-adversaries
+    </div>
+    <h1>AI Adversary Intel Feed</h1>
+    <p>Tracks offensive AI frameworks, extracts indicators of compromise, and publishes STIX 2.1 feeds your SIEM can ingest.</p>
+    <div class="hero-cta">
+      <a class="btn-p" href="/frameworks">
+        Browse Frameworks
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg>
+      </a>
+      <a class="btn-o" href="/access">Get API Access</a>
+    </div>
+  </div>
+
+  <div class="hero-diagram">
+    <div style="position:relative;width:520px;height:380px;text-align:center">
+      {# Flow lines from frameworks to pipeline #}
+      <svg class="flow" role="img" aria-label="From PentAGI into the pipeline" width="36" height="8" viewBox="0 0 36 8" preserveAspectRatio="none" style="position:absolute;left:130px;top:36px;width:36px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><path d="M 0 4 L 36 4"></path></svg>
+      <svg class="flow" role="img" aria-label="From garak into the pipeline" width="36" height="8" viewBox="0 0 36 8" preserveAspectRatio="none" style="position:absolute;left:130px;top:111px;width:36px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><path d="M 0 4 L 36 4"></path></svg>
+      <svg class="flow" aria-hidden="true" width="36" height="8" viewBox="0 0 36 8" preserveAspectRatio="none" style="position:absolute;left:130px;top:186px;width:36px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><path d="M 0 4 L 36 4"></path></svg>
+      <svg class="flow" aria-hidden="true" width="36" height="8" viewBox="0 0 36 8" preserveAspectRatio="none" style="position:absolute;left:130px;top:261px;width:36px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><path d="M 0 4 L 36 4"></path></svg>
+      <svg class="flow" aria-hidden="true" width="36" height="8" viewBox="0 0 36 8" preserveAspectRatio="none" style="position:absolute;left:130px;top:336px;width:36px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><path d="M 0 4 L 36 4"></path></svg>
+      {# Vertical collect line #}
+      <svg aria-hidden="true" width="8" height="300" viewBox="0 0 8 300" preserveAspectRatio="none" style="position:absolute;left:162px;top:40px;width:8px;height:300px;overflow:visible;fill:none;stroke:#262f38;stroke-width:1.5"><path d="M 4 0 L 4 300"></path></svg>
+      {# Arrow from collect to pipeline #}
+      <svg class="flow" role="img" aria-label="From tracked frameworks to pipeline" width="37" height="8" viewBox="0 0 37 8" preserveAspectRatio="none" style="position:absolute;left:166px;top:186px;width:37px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><defs><marker id="arr1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#48bff5" stroke="none"></path></marker></defs><path d="M 0 4 L 34 4" marker-end="url(#arr1)"></path></svg>
+      {# Lines from pipeline to outputs #}
+      <svg class="flow" aria-hidden="true" width="38" height="8" viewBox="0 0 38 8" preserveAspectRatio="none" style="position:absolute;left:316px;top:186px;width:38px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><path d="M 0 4 L 38 4"></path></svg>
+      <svg aria-hidden="true" width="8" height="240" viewBox="0 0 8 240" preserveAspectRatio="none" style="position:absolute;left:350px;top:70px;width:8px;height:240px;overflow:visible;fill:none;stroke:#262f38;stroke-width:1.5"><path d="M 4 0 L 4 240"></path></svg>
+      {# Arrows to output boxes #}
+      <svg class="flow" role="img" aria-label="From pipeline to STIX 2.1" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position:absolute;left:354px;top:66px;width:35px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><defs><marker id="arr2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#48bff5" stroke="none"></path></marker></defs><path d="M 0 4 L 32 4" marker-end="url(#arr2)"></path></svg>
+      <svg class="flow" role="img" aria-label="From pipeline to TAXII 2.1" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position:absolute;left:354px;top:146px;width:35px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><defs><marker id="arr3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#48bff5" stroke="none"></path></marker></defs><path d="M 0 4 L 32 4" marker-end="url(#arr3)"></path></svg>
+      <svg class="flow" role="img" aria-label="From pipeline to CSV" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position:absolute;left:354px;top:226px;width:35px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><defs><marker id="arr4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#48bff5" stroke="none"></path></marker></defs><path d="M 0 4 L 32 4" marker-end="url(#arr4)"></path></svg>
+      <svg class="flow" role="img" aria-label="From pipeline to JSON" width="35" height="8" viewBox="0 0 35 8" preserveAspectRatio="none" style="position:absolute;left:354px;top:306px;width:35px;height:8px;overflow:visible;fill:none;stroke:#48bff5;stroke-width:1.5"><defs><marker id="arr5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#48bff5" stroke="none"></path></marker></defs><path d="M 0 4 L 32 4" marker-end="url(#arr5)"></path></svg>
+
+      {# Left: framework boxes #}
+      <div style="position:absolute;left:0;top:20px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0d131a;border:1px solid #f2874c;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">PentAGI</div>
+      <div style="position:absolute;left:0;top:95px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0d131a;border:1px solid #b09bee;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">garak</div>
+      <div style="position:absolute;left:0;top:170px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0d131a;border:1px solid #b09bee;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">PyRIT</div>
+      <div style="position:absolute;left:0;top:245px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0d131a;border:1px solid #f2874c;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">promptfoo</div>
+      <div style="position:absolute;left:0;top:320px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0d131a;border:1px solid #262f38;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">+{{ framework_count - 4 }} more</div>
+
+      {# Center: pipeline box #}
+      <div style="position:absolute;left:204px;top:134px;width:112px;height:112px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0d131a;border:1px solid #48bff5;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+        <span style="display:flex;flex-direction:column;align-items:center;gap:8px">
+          <svg aria-hidden="true" width="33" height="40" viewBox="0 0 18 22" style="flex:none"><rect width="18" height="22" rx="2" fill="#e6edf3"></rect><circle cx="3.9" cy="10.2" r="2.3" fill="#0d1117"></circle><circle cx="14.1" cy="10.2" r="2.3" fill="#0d1117"></circle><circle cx="9" cy="11" r="5.4" fill="#0d1117"></circle><path d="M9 9.2c.8-1.3 3-.9 3 .9 0 .6-.3 1.1-.6 1.4.9 2.4-.6 3.9-2.4 3.9s-3.3-1.5-2.4-3.9c-.3-.3-.6-.8-.6-1.4 0-1.8 2.2-2.2 3-.9z" fill="#e6edf3"></path><circle cx="7.5" cy="10.5" r=".7" fill="#0d1117"></circle><circle cx="10.5" cy="10.5" r=".7" fill="#0d1117"></circle></svg>
+          <span>extract<br>+ verify</span>
+        </span>
+      </div>
+
+      {# Right: output boxes #}
+      <div style="position:absolute;left:390px;top:50px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;background:#0d131a;border:1px solid #262f38;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"></path><path d="M12 12l8 -4.5"></path><path d="M12 12l0 9"></path><path d="M12 12l-8 -4.5"></path><path d="M16 5.25l-8 4.5"></path></svg>
+        STIX 2.1
+      </div>
+      <div style="position:absolute;left:390px;top:130px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;background:#0d131a;border:1px solid #262f38;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18.364 19.364a9 9 0 1 0 -12.728 0"></path><path d="M15.536 16.536a5 5 0 1 0 -7.072 0"></path><path d="M11 13a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path></svg>
+        TAXII 2.1
+      </div>
+      <div style="position:absolute;left:390px;top:210px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;background:#0d131a;border:1px solid #262f38;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"></path><path d="M8 11h8v7h-8l0 -7"></path><path d="M8 15h8"></path><path d="M11 11v7"></path></svg>
+        CSV
+      </div>
+      <div style="position:absolute;left:390px;top:290px;width:130px;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;background:#0d131a;border:1px solid #262f38;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4a2 2 0 0 0 -2 2v3a2 3 0 0 1 -2 3a2 3 0 0 1 2 3v3a2 2 0 0 0 2 2"></path><path d="M17 4a2 2 0 0 1 2 2v3a2 3 0 0 0 2 3a2 3 0 0 0 -2 3v3a2 2 0 0 1 -2 2"></path></svg>
+        JSON
+      </div>
+    </div>
+
+    <div class="family-legend" style="margin-top:16px">
+      <span><span aria-hidden="true" style="width:8px;height:8px;border-radius:2px;background:#f2874c"></span>agentic offense</span>
+      <span><span aria-hidden="true" style="width:8px;height:8px;border-radius:2px;background:#b09bee"></span>AI system attack</span>
+    </div>
+  </div>
+</section>
+
+{# ── Stats ──────────────────────────────────────────────────────────────── #}
+<section class="stats-section">
+  <div class="stat-card">
+    <div class="stat-num-row">
+      <span class="stat-num default">{{ framework_count }}</span>
       <span class="stat-label">frameworks tracked</span>
     </div>
-    <div class="stat">
-      <span class="stat-value">{{ published_indicator_count }}</span>
+    <div style="height:34px;display:flex;flex-direction:column;justify-content:flex-end">
+      <span aria-hidden="true" style="display:flex;gap:2px;height:8px">
+        <span style="flex:{{ agentic_count }} 1 0;background:#f2874c"></span>
+        <span style="flex:{{ ai_attack_count }} 1 0;background:#b09bee"></span>
+      </span>
+    </div>
+    <div class="stat-mini-label">{{ agentic_count }} agentic offense · {{ ai_attack_count }} AI system attack</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num-row">
+      <span class="stat-num green">{{ published_indicator_count }}</span>
       <span class="stat-label">published indicators</span>
     </div>
+    <div style="height:34px;display:flex;flex-direction:column;justify-content:flex-end">
+      <span aria-hidden="true" style="display:flex;gap:2px;height:8px;width:100%">
+        <span style="flex:{{ conf_high }} 1 0;background:#6cd092"></span>
+        <span style="flex:{{ conf_medium }} 1 0;background:#f2b54a"></span>
+        <span style="flex:{{ conf_low }} 1 0;background:#78818b"></span>
+      </span>
+    </div>
+    <div class="stat-mini-label">high {{ conf_high }} · medium {{ conf_medium }} · low {{ conf_low }}</div>
   </div>
-  <div class="cta-row">
-    <a href="/frameworks" class="btn-primary">Browse Frameworks</a>
-    <a href="/access" class="btn-secondary">Get API Access</a>
+  <div class="stat-card">
+    <div class="stat-num-row">
+      <span class="stat-num default">{{ document_count }}</span>
+      <span class="stat-label">source documents</span>
+    </div>
+    <div style="height:34px;display:flex;flex-direction:column;justify-content:flex-end">
+      <span role="img" aria-label="Documents collected recently" style="display:flex;align-items:flex-end;gap:2px;height:34px">
+        {% for h in sparkline_heights %}
+        <span style="flex:1 1 0;height:{{ h }}px;background:#48bff5"></span>
+        {% endfor %}
+      </span>
+    </div>
+    <div class="stat-mini-label">{{ docs_last_30d }} collected in the last 30 days</div>
   </div>
 </section>
 
-<section class="about">
-  <h2>What is Midnight Monkey?</h2>
-  <div class="about-grid">
-    <div class="about-card">
-      <h3>Tracks AI-offensive tooling</h3>
-      <p>
-        Monitors agentic attack frameworks (Cairn, ARTEX, PentAGI, Strix, HexStrike-AI)
-        and AI-system attack tooling (garak, PyRIT, promptfoo) used by real actors and red teams.
-      </p>
-    </div>
-    <div class="about-card">
+{# ── About cards ────────────────────────────────────────────────────────── #}
+<section class="about-section">
+  <div class="about-card">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"></path><path d="M11 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M12 12l0 2.5"></path></svg>
+    <div>
       <h3>Hallucination-resistant pipeline</h3>
-      <p>
-        LLM never originates indicator values. Deterministic extraction first,
-        verbatim grounding check gates every value. Zero ungrounded indicators published.
-      </p>
+      <p>The LLM never originates values. Indicators are extracted deterministically; the model only checks that source text supports them.</p>
     </div>
-    <div class="about-card">
+  </div>
+  <div class="about-card">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M18.364 19.364a9 9 0 1 0 -12.728 0"></path><path d="M15.536 16.536a5 5 0 1 0 -7.072 0"></path><path d="M11 13a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path></svg>
+    <div>
       <h3>SIEM-ready output</h3>
-      <p>
-        STIX 2.1 bundles, TAXII 2.1, CSV, JSON.
-        Webhook, Slack, and email push (coming in Phase 2).
-        API keys required for raw indicator access.
-      </p>
+      <p>STIX 2.1, TAXII, CSV and JSON. Point your collector at a feed and map it once.</p>
     </div>
-    <div class="about-card">
+  </div>
+  <div class="about-card">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M13.41 10.59l2.59 -2.59"></path><path d="M7 12a5 5 0 0 1 5 -5"></path></svg>
+    <div>
       <h3>Confidence-scored</h3>
-      <p>
-        Every indicator carries a 0–100 confidence score based on source tier,
-        corroboration, extraction method, recency, and validator results.
-      </p>
+      <p>Every indicator carries a 0&ndash;100 score, so you decide what blocks, what alerts and what only enriches.</p>
+    </div>
+  </div>
+  <div class="about-card">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8"></path><path d="M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8"></path><path d="M17.5 16a3.5 3.5 0 0 0 0 -7h-.5"></path><path d="M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0"></path><path d="M6.5 16a3.5 3.5 0 0 1 0 -7h.5"></path><path d="M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10"></path></svg>
+    <div>
+      <h3>Tracks real tools</h3>
+      <p><code style="font-family:'IBM Plex Mono',monospace;font-size:13px">garak, PyRIT, PentAGI, Agentic Security</code> and more, grouped by what they attack.</p>
     </div>
   </div>
 </section>
 
-<section class="api-preview">
-  <h2>API Quick Start</h2>
-  <p>All feed endpoints require an API key. Keys are free — <a href="/access">request one here</a>.</p>
-  <pre><code># STIX 2.1 bundle
-curl -H "Authorization: Bearer &lt;your-key&gt;" \
-     "https://your-instance/feeds/stix/latest.json?min_confidence=75"
+{# ── Coverage + Live feed ───────────────────────────────────────────────── #}
+<section class="coverage-section">
+  <div class="coverage-chart">
+    <div class="chart-header">
+      <h2>Indicator coverage</h2>
+      <div class="chart-legend">
+        <span class="legend-dot"><span style="background:#6cd092"></span>high</span>
+        <span class="legend-dot"><span style="background:#f2b54a"></span>medium</span>
+        <span class="legend-dot"><span style="background:#78818b"></span>low</span>
+      </div>
+    </div>
+    {% for item in coverage_rows %}
+    <div class="chart-row">
+      <span class="chart-row-name" title="{{ item.name }}">{{ item.name }}</span>
+      <span class="chart-row-bar">
+        {% if item.total > 0 %}
+        <span style="display:block;width:{{ item.pct }}%">
+          <span class="conf-stacked" aria-label="Confidence: {{ item.high }} high, {{ item.medium }} medium, {{ item.low }} low">
+            <span style="flex:{{ item.high }} 1 0" class="conf-h"></span>
+            <span style="flex:{{ item.medium }} 1 0" class="conf-m"></span>
+            <span style="flex:{{ item.low }} 1 0" class="conf-l"></span>
+          </span>
+        </span>
+        {% else %}
+        <span class="chart-row-collecting">
+          <span class="pulse fw-pulse-dot" aria-hidden="true"></span>collecting
+        </span>
+        {% endif %}
+      </span>
+      <span class="chart-row-count">{{ item.total }}</span>
+    </div>
+    {% endfor %}
+  </div>
 
-# CSV export
-curl -H "Authorization: Bearer &lt;your-key&gt;" \
-     "https://your-instance/feeds/iocs.csv"
-
-# JSON
-curl -H "Authorization: Bearer &lt;your-key&gt;" \
-     "https://your-instance/feeds/iocs.json?since=2024-01-01T00:00:00Z"</code></pre>
+  <div class="live-feed">
+    <div class="live-feed-header">
+      <span class="live-feed-title">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M4 4a16 16 0 0 1 16 16"></path><path d="M4 11a9 9 0 0 1 9 9"></path></svg>
+        tail -f published (sample, masked)
+      </span>
+      <button type="button" class="btn-pause" aria-pressed="false" onclick="togglePause(this)">pause</button>
+    </div>
+    <div class="live-feed-rows" id="live-feed-rows">
+      {% for row in preview_indicators %}
+      <div class="feed-row">
+        <span class="feed-ts">{{ row.ts }}</span>
+        <span class="feed-type">{{ row.ioc_type }}</span>
+        <span class="feed-val">{{ row.masked_value }}</span>
+        <span class="feed-score {% if row.score >= 75 %}score-high{% elif row.score >= 50 %}score-med{% else %}score-low{% endif %}">{{ row.score }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
+
+{# ── API quick start ─────────────────────────────────────────────────────── #}
+<section class="code-tabs-section">
+  <h2>API quick start</h2>
+  <p>All feed endpoints require an API key. Keys are free — <a href="/access">request one here</a>.</p>
+  <div class="code-tabs">
+    <div class="code-tab active" onclick="switchTab(this,'stix')">STIX 2.1</div>
+    <div class="code-tab" onclick="switchTab(this,'csv')">CSV</div>
+    <div class="code-tab" onclick="switchTab(this,'json')">JSON</div>
+  </div>
+  <div id="tab-stix" class="code-pane active">
+    <pre><span class="cm"># Full STIX 2.1 bundle — min_confidence=75 filters noise</span>
+<span class="kw">curl</span> <span class="st">-H</span> <span class="hl">"Authorization: Bearer $MM_API_KEY"</span> \
+     <span class="st">"https://mm.toormai.com/feeds/stix/latest.json?min_confidence=75"</span>
+<span class="cursor"></span></pre>
+  </div>
+  <div id="tab-csv" class="code-pane">
+    <pre><span class="cm"># CSV export — importable directly into most SIEMs</span>
+<span class="kw">curl</span> <span class="st">-H</span> <span class="hl">"Authorization: Bearer $MM_API_KEY"</span> \
+     <span class="st">"https://mm.toormai.com/feeds/iocs.csv"</span> \
+     <span class="st">-o</span> mm-iocs.csv</pre>
+  </div>
+  <div id="tab-json" class="code-pane">
+    <pre><span class="cm"># JSON feed — filter by date and framework</span>
+<span class="kw">curl</span> <span class="st">-H</span> <span class="hl">"Authorization: Bearer $MM_API_KEY"</span> \
+     <span class="st">"https://mm.toormai.com/feeds/iocs.json?since=2025-01-01T00:00:00Z"</span></pre>
+  </div>
+</section>
+
+<script>
+function switchTab(el, id) {
+  document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.code-pane').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+function togglePause(btn) {
+  const pressed = btn.getAttribute('aria-pressed') === 'true';
+  btn.setAttribute('aria-pressed', !pressed);
+  btn.textContent = pressed ? 'pause' : 'resume';
+}
+</script>
 {% endblock %}

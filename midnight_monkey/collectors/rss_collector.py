@@ -1,6 +1,7 @@
 """RSS collector for Tier A/B threat intel blogs and advisories."""
 
 import logging
+import re
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 
@@ -17,7 +18,7 @@ class RSSCollector(BaseCollector):
     name = "rss"
 
     def __init__(self, sources: list[dict]):
-        """sources: list of dicts with keys: id, name, url, tier."""
+        """sources: list of dicts with keys: id, name, url, tier, keyword_filter (optional)."""
         self.sources = [s for s in sources if s.get("kind") == "rss" and s.get("enabled", True)]
         self._client = httpx.AsyncClient(timeout=30, follow_redirects=True, headers={
             "User-Agent": "midnight-monkey/0.1 (open source threat intel; https://github.com/CovertlyOvert/midnight-monkey)",
@@ -40,13 +41,15 @@ class RSSCollector(BaseCollector):
         resp.raise_for_status()
         feed = feedparser.parse(resp.text)
 
+        keyword_filter = source.get("keyword_filter")  # list[str] or None
+
         docs = []
+        skipped = 0
         for entry in feed.entries:
             url = entry.get("link", "")
             if not url:
                 continue
 
-            # Build a plain-text body from title + summary + content
             title = entry.get("title", "")
             summary = entry.get("summary", "")
             content = ""
@@ -54,10 +57,15 @@ class RSSCollector(BaseCollector):
                 if c.get("type") in ("text/plain", "text/html"):
                     content += c.get("value", "")
 
-            # Strip any HTML tags from summary/content (simple approach)
-            import re
             summary_clean = re.sub(r"<[^>]+>", " ", summary)
             content_clean = re.sub(r"<[^>]+>", " ", content)
+
+            # Keyword gate: entry must mention at least one keyword in title or body
+            if keyword_filter:
+                haystack = f"{title} {summary_clean} {content_clean}".lower()
+                if not any(kw.lower() in haystack for kw in keyword_filter):
+                    skipped += 1
+                    continue
 
             text = f"Title: {title}\nURL: {url}\n\n{summary_clean}\n\n{content_clean}".strip()
             if not text:
@@ -78,6 +86,9 @@ class RSSCollector(BaseCollector):
                     "tags": [t.get("term", "") for t in entry.get("tags", [])],
                 },
             ))
+
+        if skipped:
+            logger.debug("RSS %s: skipped %d entries (keyword filter)", source["name"], skipped)
         return docs
 
     async def aclose(self):
@@ -93,7 +104,6 @@ def _parse_feed_date(entry) -> datetime | None:  # noqa: ANN001
                 return datetime.fromtimestamp(mktime(t), tz=UTC)
             except Exception:
                 pass
-    # Try published/updated strings
     for attr in ("published", "updated"):
         s = entry.get(attr, "")
         if s:

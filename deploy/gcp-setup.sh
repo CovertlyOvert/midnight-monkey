@@ -14,7 +14,7 @@ set -euo pipefail
 # ── Config — edit these before running ──────────────────────────────────────
 PROJECT_ID="midnight-monkey-ti"          # GCP project ID (must be globally unique)
 REGION="asia-south1"                     # Mumbai — closest to India
-BILLING_ACCOUNT=""                       # Run: gcloud billing accounts list
+BILLING_ACCOUNT="019621-832BBF-7FBDDD"                       # Run: gcloud billing accounts list
 DB_PASSWORD="$(openssl rand -base64 32)" # Auto-generated; saved to Secret Manager
 GITHUB_REPO="CovertlyOvert/midnight-monkey"
 DOMAIN="mm.toormai.com"

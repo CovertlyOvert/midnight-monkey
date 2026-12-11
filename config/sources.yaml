@@ -1,6 +1,8 @@
 # Feed sources for the RSS and GitHub collectors.
 # tier: A=government/MITRE/vendor-TI, B=researcher-blogs, C=aggregators, D=unknown
 # poll_minutes: how often to check for new content
+# keyword_filter: if present, an RSS entry must contain at least one keyword (case-insensitive)
+#   in its title or summary to enter the pipeline. Use for mixed-content blogs.
 
 sources:
   # ── Tier A: Vendor & Government Threat Intelligence ──────────────────────
@@ -9,24 +11,79 @@ sources:
     tier: A
     kind: rss
     poll_minutes: 360
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "prompt injection"
+      - "jailbreak"
+      - "agentic"
+      - "GPT"
+      - "model"
+      - "adversarial"
+      - "red team"
 
   - name: "Microsoft Security Blog"
     url: "https://www.microsoft.com/en-us/security/blog/feed/"
     tier: A
     kind: rss
     poll_minutes: 360
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "Copilot"
+      - "Azure AI"
+      - "prompt"
+      - "model"
+      - "machine learning"
+      - "adversarial"
 
   - name: "Mandiant (Google Cloud)"
     url: "https://cloud.google.com/blog/topics/threat-intelligence/rss/"
     tier: A
     kind: rss
     poll_minutes: 360
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "GenAI"
+      - "model"
+      - "adversarial"
+      - "prompt"
 
   - name: "CISA Advisories"
     url: "https://www.cisa.gov/news-events/cybersecurity-advisories/feed"
     tier: A
     kind: rss
     poll_minutes: 360
+    # No keyword filter — CISA advisories are pre-screened high-value
+
+  - name: "Google TAG / Threat Intelligence"
+    url: "https://blog.google/threat-analysis-group/rss/"
+    tier: A
+    kind: rss
+    poll_minutes: 360
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "model"
+      - "adversarial"
+      - "prompt"
+
+  # ── Tier A: AI Security Specific ─────────────────────────────────────────
+  - name: "NVIDIA AI Security Blog"
+    url: "https://developer.nvidia.com/blog/tag/ai-security/feed/"
+    tier: A
+    kind: rss
+    poll_minutes: 720
+
+  - name: "OWASP LLM Top 10 Blog"
+    url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/feed.xml"
+    tier: A
+    kind: rss
+    poll_minutes: 1440
 
   # ── Tier B: AI Security Research Blogs ───────────────────────────────────
   - name: "Johann Rehberger — Embrace the Red (Prompt Injection)"
@@ -34,27 +91,37 @@ sources:
     tier: B
     kind: rss
     poll_minutes: 720
+    # No keyword filter — entire blog is AI security focused
 
   - name: "Trail of Bits Blog"
     url: "https://blog.trailofbits.com/feed"
     tier: B
     kind: rss
     poll_minutes: 720
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "prompt"
+      - "model"
+      - "neural"
+      - "adversarial"
 
   - name: "Hidden Layer AI Security Research"
     url: "https://hiddenlayer.com/research/feed/"
     tier: B
     kind: rss
     poll_minutes: 720
+    # No keyword filter — entire blog is AI security focused
 
-  - name: "CSA (Cloud Security Alliance)"
-    url: "https://cloudsecurityalliance.org/feed"
+  - name: "Protect AI Research"
+    url: "https://protectai.com/blog/rss.xml"
     tier: B
     kind: rss
     poll_minutes: 720
 
-  - name: "Simon Willison's Weblog (AI Security)"
-    url: "https://simonwillison.net/atom/everything/"
+  - name: "Adversa AI Blog"
+    url: "https://adversa.ai/blog/rss/"
     tier: B
     kind: rss
     poll_minutes: 720
@@ -64,12 +131,30 @@ sources:
     tier: B
     kind: rss
     poll_minutes: 720
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "model"
+      - "adversarial"
+      - "prompt injection"
+      - "neural"
 
-  - name: "Google TAG / Threat Intelligence"
-    url: "https://blog.google/threat-analysis-group/rss/"
-    tier: A
+  - name: "CSA (Cloud Security Alliance)"
+    url: "https://cloudsecurityalliance.org/feed"
+    tier: B
     kind: rss
-    poll_minutes: 360
+    poll_minutes: 720
+    keyword_filter:
+      - "AI"
+      - "LLM"
+      - "machine learning"
+      - "GenAI"
+      - "model"
+      - "adversarial"
+      - "prompt"
+
+  # Simon Willison removed — high-volume general Python blog with minimal AI security signal
 
   # ── GitHub Sources (auto-added from seed_frameworks.yaml upstream_repo) ──
   # The GitHub collector reads upstream_repo fields from seed_frameworks.yaml.
@@ -87,3 +172,15 @@ sources:
     tier: A
     kind: github
     poll_minutes: 10080
+
+  - name: "AI Village CTF (DEF CON)"
+    url: "https://github.com/aivillage/llm_ctf_2024"
+    tier: B
+    kind: github
+    poll_minutes: 10080
+
+  - name: "Pliny the Prompter — Jailbreaks"
+    url: "https://github.com/elder-plinius/L1B3RT45"
+    tier: B
+    kind: github
+    poll_minutes: 4320

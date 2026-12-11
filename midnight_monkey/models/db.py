@@ -89,6 +89,7 @@ class Indicator(Base):
         primaryjoin="and_(Evidence.subject_table=='indicators', foreign(Evidence.subject_id)==Indicator.id)",
         viewonly=True,
     )
+    corroborating_sources: Mapped[list["IndicatorSource"]] = relationship(back_populates="indicator")
 
     __table_args__ = (
         UniqueConstraint("type", "value_norm", "framework_id", name="uq_indicator_type_value_framework"),
@@ -183,4 +184,53 @@ class ApiKeyUsage(Base):
 
     __table_args__ = (
         Index("ix_api_key_usage_key_ts", "key_id", "ts"),
+    )
+
+
+class KeyRequest(Base):
+    """Single-use email verification token for API key issuance.
+
+    email is never stored in plaintext — only email_hash (sha256) is kept.
+    token_hash is sha256 of the one-time token sent by email.
+    Expires 15 minutes after creation; claimed_at is set when the key is issued.
+    """
+    __tablename__ = "key_requests"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    email_hash: Mapped[str] = mapped_column(Text, nullable=False)  # sha256(lower(email))
+    token_hash: Mapped[str] = mapped_column(Text, unique=True, nullable=False)  # sha256 of one-time token
+    scope_requested: Mapped[str] = mapped_column(Text, default="feed:read")
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    ip: Mapped[str | None] = mapped_column(INET, nullable=True)
+
+    __table_args__ = (
+        Index("ix_key_requests_email_hash", "email_hash"),
+        Index("ix_key_requests_expires_at", "expires_at"),
+    )
+
+
+class IndicatorSource(Base):
+    """Cross-reference: which sources independently reported an indicator.
+
+    One row per (indicator, source) pair. Populates the corroboration weight
+    in the confidence scorer: an indicator seen in 3+ independent sources scores
+    at the maximum corroboration band.
+    """
+    __tablename__ = "indicator_sources"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    indicator_id: Mapped[int] = mapped_column(ForeignKey("indicators.id"), nullable=False)
+    source_id: Mapped[int | None] = mapped_column(ForeignKey("sources.id"), nullable=True)
+    document_id: Mapped[int | None] = mapped_column(ForeignKey("raw_documents.id"), nullable=True)
+    first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    evidence_quote: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    indicator: Mapped["Indicator"] = relationship(back_populates="corroborating_sources")
+    source: Mapped["Source | None"] = relationship()
+
+    __table_args__ = (
+        UniqueConstraint("indicator_id", "source_id", name="uq_indicator_source"),
+        Index("ix_indicator_sources_indicator", "indicator_id"),
     )

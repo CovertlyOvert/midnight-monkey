@@ -1,51 +1,174 @@
 {% extends "base.html" %}
 {% block title %}Frameworks — Midnight Monkey{% endblock %}
 {% block content %}
-<div class="page-header">
-  <h1>Tracked Frameworks</h1>
-  <p>Framework-level data is public. Raw indicator values (IPs, domains, hashes) require an <a href="/access">API key</a>.</p>
+
+<div class="fw-page-header">
+  <div>
+    <h1>Frameworks</h1>
+    <p class="fw-page-sub">{{ frameworks|length }} tracked · {{ total_indicators }} published indicators</p>
+  </div>
+  <div class="fw-filters">
+    <div class="fw-search-wrap">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#78818b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:10px;top:50%;transform:translateY(-50%)"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+      <input type="search" id="fw-search" class="fw-search" placeholder="Search frameworks…" aria-label="Search frameworks">
+    </div>
+    <select id="fw-filter-family" class="fw-select" aria-label="Filter by family">
+      <option value="">All families</option>
+      <option value="agentic_offense">Agentic Offense</option>
+      <option value="ai_system_attack">AI System Attack</option>
+    </select>
+    <select id="fw-filter-status" class="fw-select" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="active">Active</option>
+      <option value="candidate">Candidate</option>
+    </select>
+  </div>
 </div>
 
-<div class="family-section">
-  <h2>Agentic Offense</h2>
-  <p class="family-desc">Autonomous or semi-autonomous AI agents used to attack ordinary targets (web apps, networks, infrastructure).</p>
-  <div class="framework-grid">
-    {% for item in frameworks if item.fw.family == 'agentic_offense' %}
-    <a href="/frameworks/{{ item.fw.slug }}" class="framework-card">
-      <div class="card-header">
-        <span class="fw-name">{{ item.fw.name }}</span>
-        <span class="status-badge status-{{ item.fw.status }}">{{ item.fw.status }}</span>
-      </div>
-      <div class="card-meta">
-        <span>{{ item.published_count }} indicators</span>
-        {% if item.fw.upstream_repo %}
-        <span class="repo-link">has repo</span>
+{# ── Agentic Offense family ─────────────────────────────────────────────── #}
+<div class="family-section" data-family="agentic_offense">
+  <button type="button" class="family-toggle" aria-expanded="true" onclick="toggleFamily(this)">
+    <span class="family-toggle-left">
+      <svg class="chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6"></path></svg>
+      <span class="family-name" style="color:#f2874c">Agentic Offense</span>
+      <span class="family-desc-inline">Autonomous AI agents used to attack external systems</span>
+    </span>
+    <span class="family-count">{{ frameworks|selectattr('fw.family','eq','agentic_offense')|list|length }} frameworks</span>
+  </button>
+  <div class="family-body">
+    <div class="framework-grid">
+      {% for item in frameworks if item.fw.family == 'agentic_offense' %}
+      <a href="/frameworks/{{ item.fw.slug }}" class="fw" data-name="{{ item.fw.name|lower }}" data-status="{{ item.fw.status }}">
+        <div class="fw-header">
+          <span class="fw-name">{{ item.fw.name }}</span>
+          <span class="badge-{{ item.fw.status }}">{{ item.fw.status }}</span>
+        </div>
+        <div class="fw-count-row">
+          <span class="fw-count">{{ item.published_count }}</span>
+          <span class="fw-count-label">published indicators</span>
+          {% if item.fw.upstream_repo %}
+          <span class="fw-repo-tag" title="{{ item.fw.upstream_repo }}">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg>
+            has repo
+          </span>
+          {% endif %}
+        </div>
+        {% if item.published_count > 0 %}
+        <div class="fw-conf-bar" role="img" aria-label="Confidence: {{ item.conf_high }} high, {{ item.conf_medium }} medium, {{ item.conf_low }} low">
+          <span style="flex:{{ item.conf_high }} 1 0" class="conf-h"></span>
+          <span style="flex:{{ item.conf_medium }} 1 0" class="conf-m"></span>
+          <span style="flex:{{ item.conf_low }} 1 0" class="conf-l"></span>
+        </div>
+        <div class="fw-conf-labels">
+          <span style="color:#6cd092">high {{ item.conf_high }}</span>
+          <span style="color:#f2b54a">med {{ item.conf_medium }}</span>
+          <span style="color:#78818b">low {{ item.conf_low }}</span>
+        </div>
+        {% else %}
+        <div class="fw-empty-row">
+          <span class="pulse fw-pulse-dot" aria-hidden="true"></span>
+          No indicators yet — collectors run every 6 hours
+        </div>
         {% endif %}
-      </div>
-    </a>
-    {% else %}
-    <p class="empty">No agentic offense frameworks tracked yet.</p>
-    {% endfor %}
+      </a>
+      {% else %}
+      <p style="color:#78818b;font-size:14px">No agentic offense frameworks tracked yet.</p>
+      {% endfor %}
+    </div>
   </div>
 </div>
 
-<div class="family-section">
-  <h2>AI System Attack</h2>
-  <p class="family-desc">Tooling that attacks AI/LLM systems (jailbreak, prompt injection, model extraction, poisoning).</p>
-  <div class="framework-grid">
-    {% for item in frameworks if item.fw.family == 'ai_system_attack' %}
-    <a href="/frameworks/{{ item.fw.slug }}" class="framework-card">
-      <div class="card-header">
-        <span class="fw-name">{{ item.fw.name }}</span>
-        <span class="status-badge status-{{ item.fw.status }}">{{ item.fw.status }}</span>
-      </div>
-      <div class="card-meta">
-        <span>{{ item.published_count }} indicators</span>
-      </div>
-    </a>
-    {% else %}
-    <p class="empty">No AI system attack tools tracked yet.</p>
-    {% endfor %}
+{# ── AI System Attack family ────────────────────────────────────────────── #}
+<div class="family-section" data-family="ai_system_attack">
+  <button type="button" class="family-toggle" aria-expanded="true" onclick="toggleFamily(this)">
+    <span class="family-toggle-left">
+      <svg class="chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6l6 -6"></path></svg>
+      <span class="family-name" style="color:#b09bee">AI System Attack</span>
+      <span class="family-desc-inline">Tooling that attacks AI/LLM systems</span>
+    </span>
+    <span class="family-count">{{ frameworks|selectattr('fw.family','eq','ai_system_attack')|list|length }} frameworks</span>
+  </button>
+  <div class="family-body">
+    <div class="framework-grid">
+      {% for item in frameworks if item.fw.family == 'ai_system_attack' %}
+      <a href="/frameworks/{{ item.fw.slug }}" class="fw" data-name="{{ item.fw.name|lower }}" data-status="{{ item.fw.status }}">
+        <div class="fw-header">
+          <span class="fw-name">{{ item.fw.name }}</span>
+          <span class="badge-{{ item.fw.status }}">{{ item.fw.status }}</span>
+        </div>
+        <div class="fw-count-row">
+          <span class="fw-count">{{ item.published_count }}</span>
+          <span class="fw-count-label">published indicators</span>
+          {% if item.fw.upstream_repo %}
+          <span class="fw-repo-tag" title="{{ item.fw.upstream_repo }}">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg>
+            has repo
+          </span>
+          {% endif %}
+        </div>
+        {% if item.published_count > 0 %}
+        <div class="fw-conf-bar" role="img" aria-label="Confidence: {{ item.conf_high }} high, {{ item.conf_medium }} medium, {{ item.conf_low }} low">
+          <span style="flex:{{ item.conf_high }} 1 0" class="conf-h"></span>
+          <span style="flex:{{ item.conf_medium }} 1 0" class="conf-m"></span>
+          <span style="flex:{{ item.conf_low }} 1 0" class="conf-l"></span>
+        </div>
+        <div class="fw-conf-labels">
+          <span style="color:#6cd092">high {{ item.conf_high }}</span>
+          <span style="color:#f2b54a">med {{ item.conf_medium }}</span>
+          <span style="color:#78818b">low {{ item.conf_low }}</span>
+        </div>
+        {% else %}
+        <div class="fw-empty-row">
+          <span class="pulse fw-pulse-dot" aria-hidden="true"></span>
+          No indicators yet — collectors run every 6 hours
+        </div>
+        {% endif %}
+      </a>
+      {% else %}
+      <p style="color:#78818b;font-size:14px">No AI system attack tools tracked yet.</p>
+      {% endfor %}
+    </div>
   </div>
 </div>
+
+<script>
+function toggleFamily(btn) {
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', !expanded);
+  btn.nextElementSibling.style.display = expanded ? 'none' : '';
+}
+
+(function() {
+  const search = document.getElementById('fw-search');
+  const filterFamily = document.getElementById('fw-filter-family');
+  const filterStatus = document.getElementById('fw-filter-status');
+
+  function applyFilters() {
+    const q = search.value.toLowerCase();
+    const fam = filterFamily.value;
+    const st = filterStatus.value;
+
+    document.querySelectorAll('.family-section').forEach(function(sec) {
+      const secFamily = sec.dataset.family;
+      if (fam && secFamily !== fam) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = '';
+      let visible = 0;
+      sec.querySelectorAll('.fw').forEach(function(card) {
+        const nameMatch = !q || card.dataset.name.includes(q);
+        const statusMatch = !st || card.dataset.status === st;
+        const show = nameMatch && statusMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+    });
+  }
+
+  if (search) search.addEventListener('input', applyFilters);
+  if (filterFamily) filterFamily.addEventListener('change', applyFilters);
+  if (filterStatus) filterStatus.addEventListener('change', applyFilters);
+})();
+</script>
 {% endblock %}

@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from midnight_monkey.api.routes import admin, feeds, frameworks, site
+from midnight_monkey.api.routes import admin, feeds, frameworks, keys, site
 from midnight_monkey.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -48,6 +48,9 @@ def create_app() -> FastAPI:
     app.include_router(feeds.router)
     app.include_router(frameworks.router)
     app.include_router(admin.router)
+
+    # Public endpoints (key request / verify — no auth required)
+    app.include_router(keys.router, prefix="/api")
 
     # Public site routes
     app.include_router(site.router)

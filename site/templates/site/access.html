@@ -1,59 +1,209 @@
 {% extends "base.html" %}
 {% block title %}Get API Access — Midnight Monkey{% endblock %}
 {% block content %}
-<div class="page-header">
-  <h1>Get API Access</h1>
-  <p>API keys grant access to raw indicator values, STIX bundles, CSV/JSON feeds, and TAXII collections.</p>
+
+<div class="access-layout">
+
+  {# ── Left col: what you get + scopes ───────────────────────────────────── #}
+  <div class="access-left">
+    <h1 style="font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;letter-spacing:-0.5px;margin:0 0 32px">API Access</h1>
+
+    <div class="access-list">
+      <div class="access-list-item">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"></path><path d="M12 12l8 -4.5"></path><path d="M12 12l0 9"></path><path d="M12 12l-8 -4.5"></path><path d="M16 5.25l-8 4.5"></path></svg>
+        <div>
+          <div style="font-weight:500;font-size:14px;color:#ebeff4">STIX 2.1 bundles</div>
+          <div style="font-size:13px;color:#78818b;margin-top:2px">Machine-readable threat intel at <code style="font-family:'IBM Plex Mono',monospace;font-size:12px">/feeds/stix/latest.json</code></div>
+        </div>
+      </div>
+      <div class="access-list-item">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"></path><path d="M8 11h8v7h-8l0 -7"></path><path d="M8 15h8"></path><path d="M11 11v7"></path></svg>
+        <div>
+          <div style="font-weight:500;font-size:14px;color:#ebeff4">CSV &amp; JSON exports</div>
+          <div style="font-size:13px;color:#78818b;margin-top:2px">Import directly into most SIEMs and enrichment pipelines</div>
+        </div>
+      </div>
+      <div class="access-list-item">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path><path d="M13.41 10.59l2.59 -2.59"></path><path d="M7 12a5 5 0 0 1 5 -5"></path></svg>
+        <div>
+          <div style="font-weight:500;font-size:14px;color:#ebeff4">Confidence filtering</div>
+          <div style="font-size:13px;color:#78818b;margin-top:2px">Use <code style="font-family:'IBM Plex Mono',monospace;font-size:12px">?min_confidence=75</code> to filter noise at ingest</div>
+        </div>
+      </div>
+      <div class="access-list-item">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"></path><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path><path d="M9 12h6"></path><path d="M9 16h6"></path></svg>
+        <div>
+          <div style="font-weight:500;font-size:14px;color:#ebeff4">Incremental sync</div>
+          <div style="font-size:13px;color:#78818b;margin-top:2px">Poll with <code style="font-family:'IBM Plex Mono',monospace;font-size:12px">?since=</code> — only new indicators since your last pull</div>
+        </div>
+      </div>
+      <div class="access-list-item">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M18.364 19.364a9 9 0 1 0 -12.728 0"></path><path d="M15.536 16.536a5 5 0 1 0 -7.072 0"></path><path d="M11 13a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"></path></svg>
+        <div>
+          <div style="font-weight:500;font-size:14px;color:#ebeff4">TAXII 2.1 &amp; push feeds</div>
+          <div style="font-size:13px;color:#78818b;margin-top:2px">Native TAXII collections and webhook subscriptions — Phase 2</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scope-table-wrap" style="margin-top:32px">
+      <div style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:#78818b;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px">API Scopes</div>
+      <table class="scope-table">
+        <thead>
+          <tr>
+            <th>Scope</th>
+            <th>Access</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code style="font-family:'IBM Plex Mono',monospace;font-size:12px">feed:read</code></td>
+            <td style="color:#aab2ba;font-size:13px">STIX, CSV, JSON indicators</td>
+            <td><span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:4px;background:#6cd09220;color:#6cd092;border:1px solid #6cd09240">default</span></td>
+          </tr>
+          <tr>
+            <td><code style="font-family:'IBM Plex Mono',monospace;font-size:12px">taxii:read</code></td>
+            <td style="color:#aab2ba;font-size:13px">TAXII 2.1 collections</td>
+            <td><span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:4px;background:#48bff520;color:#48bff5;border:1px solid #48bff540">on request</span></td>
+          </tr>
+          <tr>
+            <td><code style="font-family:'IBM Plex Mono',monospace;font-size:12px">subscribe</code></td>
+            <td style="color:#aab2ba;font-size:13px">Webhook / Slack / email push</td>
+            <td><span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:4px;background:#f2b54a20;color:#f2b54a;border:1px solid #f2b54a40">Phase 2</span></td>
+          </tr>
+          <tr>
+            <td><code style="font-family:'IBM Plex Mono',monospace;font-size:12px">admin</code></td>
+            <td style="color:#aab2ba;font-size:13px">Key management, review queue</td>
+            <td><span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:4px;background:#f66c6d20;color:#f66c6d;border:1px solid #f66c6d40">maintainers</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {# ── Right col: request form ────────────────────────────────────────────── #}
+  <div class="access-right">
+
+    <div class="steps-list">
+      <div class="step step-active">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Submit request</div>
+          <div class="step-sub">Fill in the form below — we verify the email address before issuing</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Confirm email</div>
+          <div class="step-sub">Click the one-time link sent to your address — valid for 15 minutes</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Receive key</div>
+          <div class="step-sub">Your <code style="font-family:'IBM Plex Mono',monospace;font-size:12px">mm_…</code> key is emailed — keep it secret</div>
+        </div>
+      </div>
+    </div>
+
+    <form class="access-form" id="access-form" action="/api/keys/request" method="post" onsubmit="handleSubmit(event)">
+      <div class="access-form-field">
+        <label for="req-email">Work email</label>
+        <input type="email" id="req-email" name="email" required placeholder="you@yourorg.com" autocomplete="email">
+      </div>
+      <div class="access-form-field">
+        <label for="req-purpose">Intended use</label>
+        <select id="req-purpose" name="purpose" required>
+          <option value="" disabled selected>Select one…</option>
+          <option value="soc_ops">SOC / Threat Operations</option>
+          <option value="research">Security Research</option>
+          <option value="detection_eng">Detection Engineering</option>
+          <option value="threat_intel">Threat Intelligence</option>
+          <option value="self_hosted">Self-hosted instance</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-p" style="width:100%;justify-content:center">
+        Request Access
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path></svg>
+      </button>
+      <div id="form-msg" style="display:none;padding:12px;border-radius:6px;font-size:13px;margin-top:12px;text-align:center"></div>
+    </form>
+
+    <div class="access-form-footer">
+      <span>
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#78818b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"></path><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M8 11v-4a4 4 0 1 1 8 0v4"></path></svg>
+        sha-256 hash stored — full key never logged
+      </span>
+      <span>
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#78818b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 10.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0"></path><path d="M19.5 10.5c0 7.142 -7.5 11.5 -7.5 11.5s-7.5 -4.358 -7.5 -11.5a7.5 7.5 0 0 1 15 0z"></path></svg>
+        lost key? email us and we'll revoke it
+      </span>
+      <span>
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#78818b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path><path d="M12 7v5l3 3"></path></svg>
+        120 req/min rate limit per key
+      </span>
+    </div>
+
+    {# Code panel #}
+    <div class="access-code-panel" style="margin-top:24px">
+      <div style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:#78818b;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px">Usage</div>
+      <pre style="margin:0;padding:14px;background:#090f15;border:1px solid #262f38;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre"><span style="color:#78818b"># key format</span>
+<span style="color:#c8ced5">mm_&lt;base62-string&gt;</span>
+
+<span style="color:#78818b"># Authorization header</span>
+<span style="color:#48bff5">Authorization</span><span style="color:#c8ced5">: Bearer </span><span style="color:#6cd092">$MM_API_KEY</span></pre>
+    </div>
+  </div>
+
 </div>
 
-<div class="access-content">
-  <section class="access-card">
-    <h2>What's behind the key?</h2>
-    <ul>
-      <li>STIX 2.1 bundles (<code>/feeds/stix/latest.json</code>)</li>
-      <li>CSV and JSON indicator exports</li>
-      <li>Filter by confidence score (<code>?min_confidence=75</code>)</li>
-      <li>Incremental sync (<code>?since=2024-01-01T00:00:00Z</code>)</li>
-      <li>TAXII 2.1 (Phase 2)</li>
-      <li>Webhook, Slack, email push (Phase 2)</li>
-    </ul>
-    <p>
-      The <strong>public site</strong> (this page and framework details) shows framework-level data:
-      TTPs, targeted sectors, indicator counts, and confidence distribution.
-      <strong>Raw values</strong> (IPs, domains, hashes, fingerprints, evidence quotes) are feed-only.
-    </p>
-  </section>
-
-  <section class="access-card">
-    <h2>Request a key</h2>
-    <p>
-      Midnight Monkey is <strong>free and open source</strong> (Apache 2.0).
-      Keys are issued manually while the project is in alpha.
-    </p>
-    <p>
-      Open a GitHub issue on
-      <a href="https://github.com/CovertlyOvert/midnight-monkey/issues" target="_blank" rel="noopener">
-        github.com/CovertlyOvert/midnight-monkey
-      </a>
-      with the title <strong>"API key request: [your name / org]"</strong>.
-    </p>
-    <p>
-      Or self-host: deploy Midnight Monkey and issue your own keys with
-      <code>mm issue-key --name "me" --scopes feed:read</code>.
-    </p>
-  </section>
-
-  <section class="access-card">
-    <h2>Key scopes</h2>
-    <table class="scope-table">
-      <thead><tr><th>Scope</th><th>Access</th></tr></thead>
-      <tbody>
-        <tr><td><code>feed:read</code></td><td>STIX, CSV, JSON feeds (default)</td></tr>
-        <tr><td><code>taxii:read</code></td><td>TAXII 2.1 collections</td></tr>
-        <tr><td><code>subscribe</code></td><td>Webhook / Slack / email subscriptions</td></tr>
-        <tr><td><code>admin</code></td><td>Key management, review queue</td></tr>
-      </tbody>
-    </table>
-  </section>
-</div>
+<script>
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type=submit]');
+  const msg = document.getElementById('form-msg');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  msg.style.display = 'none';
+  try {
+    const res = await fetch('/api/keys/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: form.email.value,
+        purpose: form.purpose.value,
+      }),
+    });
+    if (res.ok) {
+      msg.style.background = '#6cd09215';
+      msg.style.border = '1px solid #6cd09240';
+      msg.style.color = '#6cd092';
+      msg.textContent = 'Check your inbox — a confirmation link is on its way.';
+      form.reset();
+    } else {
+      const data = await res.json().catch(() => ({}));
+      msg.style.background = '#f66c6d15';
+      msg.style.border = '1px solid #f66c6d40';
+      msg.style.color = '#f66c6d';
+      msg.textContent = data.detail || 'Something went wrong — try again shortly.';
+      btn.disabled = false;
+      btn.textContent = 'Request Access';
+    }
+    msg.style.display = 'block';
+  } catch {
+    msg.style.background = '#f66c6d15';
+    msg.style.border = '1px solid #f66c6d40';
+    msg.style.color = '#f66c6d';
+    msg.textContent = 'Network error — check your connection.';
+    msg.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Request Access';
+  }
+}
+</script>
 {% endblock %}
