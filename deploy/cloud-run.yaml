@@ -1,0 +1,67 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: midnight-monkey
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        # Scale to zero when idle (cost: pay only for requests)
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "3"
+        # Cloud SQL connection
+        run.googleapis.com/cloudsql-instances: "PROJECT_ID:REGION:mm-db"
+    spec:
+      serviceAccountName: mm-cloudrun@PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/midnight-monkey/app:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          env:
+            - name: ENVIRONMENT
+              value: production
+            - name: PUBLIC_BASE_URL
+              value: https://mm.toormai.com
+            - name: LOG_LEVEL
+              value: INFO
+            - name: LLM_MODEL
+              value: claude-haiku-4-5
+            - name: LLM_EXTRACTION_ENABLED
+              value: "true"
+            - name: MITRE_CACHE_DIR
+              value: /tmp/.mitre_cache
+            - name: DEFAULT_RATE_LIMIT_PER_MIN
+              value: "120"
+          # Secrets injected as env vars from Secret Manager
+          envFrom: []
+          # Individual secret bindings
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: mm-database-url
+                  key: latest
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mm-anthropic-api-key
+                  key: latest
+            - name: GITHUB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: mm-github-token
+                  key: latest
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30

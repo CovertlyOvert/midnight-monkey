@@ -59,3 +59,8 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
+@app.get("/healthz", include_in_schema=False)
+async def healthz():
+    return {"status": "ok"}

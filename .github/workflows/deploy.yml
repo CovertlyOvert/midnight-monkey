@@ -1,0 +1,145 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  REGION: ${{ secrets.GCP_REGION }}
+  REGISTRY: ${{ secrets.GCP_REGION }}-docker.pkg.dev
+  IMAGE_APP: ${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/midnight-monkey/app
+  IMAGE_COLLECTOR: ${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/midnight-monkey/collector
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.REGISTRY }} --quiet
+
+      - name: Build and push API image
+        run: |
+          docker build \
+            --tag "${{ env.IMAGE_APP }}:${{ github.sha }}" \
+            --tag "${{ env.IMAGE_APP }}:latest" \
+            --file Dockerfile \
+            .
+          docker push "${{ env.IMAGE_APP }}:${{ github.sha }}"
+          docker push "${{ env.IMAGE_APP }}:latest"
+
+      - name: Build and push collector image
+        run: |
+          docker build \
+            --tag "${{ env.IMAGE_COLLECTOR }}:${{ github.sha }}" \
+            --tag "${{ env.IMAGE_COLLECTOR }}:latest" \
+            --file Dockerfile.collector \
+            .
+          docker push "${{ env.IMAGE_COLLECTOR }}:${{ github.sha }}"
+          docker push "${{ env.IMAGE_COLLECTOR }}:latest"
+
+      - name: Run database migrations
+        run: |
+          # Run migrations via Cloud Run job (one-off exec)
+          gcloud run jobs create mm-migrate-${{ github.run_number }} \
+            --image="${{ env.IMAGE_COLLECTOR }}:${{ github.sha }}" \
+            --region="${{ env.REGION }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --service-account="mm-cloudrun@${{ env.PROJECT_ID }}.iam.gserviceaccount.com" \
+            --add-cloudsql-instances="${{ env.PROJECT_ID }}:${{ env.REGION }}:mm-db" \
+            --set-secrets="DATABASE_URL=mm-database-url:latest,ANTHROPIC_API_KEY=mm-anthropic-api-key:latest,GITHUB_TOKEN=mm-github-token:latest" \
+            --set-env-vars="ENVIRONMENT=production" \
+            --command="mm" \
+            --args="migrate" \
+            --max-retries=0 \
+            --task-timeout=120s
+          gcloud run jobs execute mm-migrate-${{ github.run_number }} \
+            --region="${{ env.REGION }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --wait
+
+      - name: Deploy API to Cloud Run
+        run: |
+          gcloud run deploy midnight-monkey \
+            --image="${{ env.IMAGE_APP }}:${{ github.sha }}" \
+            --region="${{ env.REGION }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --platform=managed \
+            --allow-unauthenticated \
+            --service-account="mm-cloudrun@${{ env.PROJECT_ID }}.iam.gserviceaccount.com" \
+            --add-cloudsql-instances="${{ env.PROJECT_ID }}:${{ env.REGION }}:mm-db" \
+            --set-secrets="DATABASE_URL=mm-database-url:latest,ANTHROPIC_API_KEY=mm-anthropic-api-key:latest,GITHUB_TOKEN=mm-github-token:latest" \
+            --set-env-vars="ENVIRONMENT=production,PUBLIC_BASE_URL=https://mm.toormai.com,LLM_EXTRACTION_ENABLED=true,LLM_MODEL=claude-haiku-4-5,MITRE_CACHE_DIR=/tmp/.mitre_cache" \
+            --min-instances=0 \
+            --max-instances=3 \
+            --memory=512Mi \
+            --cpu=1 \
+            --concurrency=80 \
+            --timeout=300
+
+      - name: Create or update collector Cloud Run Job
+        run: |
+          if gcloud run jobs describe mm-run-collectors \
+              --region="${{ env.REGION }}" \
+              --project="${{ env.PROJECT_ID }}" &>/dev/null; then
+            gcloud run jobs update mm-run-collectors \
+              --image="${{ env.IMAGE_COLLECTOR }}:${{ github.sha }}" \
+              --region="${{ env.REGION }}" \
+              --project="${{ env.PROJECT_ID }}"
+          else
+            gcloud run jobs create mm-run-collectors \
+              --image="${{ env.IMAGE_COLLECTOR }}:${{ github.sha }}" \
+              --region="${{ env.REGION }}" \
+              --project="${{ env.PROJECT_ID }}" \
+              --service-account="mm-cloudrun@${{ env.PROJECT_ID }}.iam.gserviceaccount.com" \
+              --add-cloudsql-instances="${{ env.PROJECT_ID }}:${{ env.REGION }}:mm-db" \
+              --set-secrets="DATABASE_URL=mm-database-url:latest,ANTHROPIC_API_KEY=mm-anthropic-api-key:latest,GITHUB_TOKEN=mm-github-token:latest" \
+              --set-env-vars="ENVIRONMENT=production,LLM_EXTRACTION_ENABLED=true,LLM_MODEL=claude-haiku-4-5,MITRE_CACHE_DIR=/tmp/.mitre_cache" \
+              --max-retries=1 \
+              --task-timeout=1800s
+          fi
+
+      - name: Seed frameworks and sources (first deploy only)
+        continue-on-error: true
+        run: |
+          gcloud run jobs create mm-seed-${{ github.run_number }} \
+            --image="${{ env.IMAGE_COLLECTOR }}:${{ github.sha }}" \
+            --region="${{ env.REGION }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --service-account="mm-cloudrun@${{ env.PROJECT_ID }}.iam.gserviceaccount.com" \
+            --add-cloudsql-instances="${{ env.PROJECT_ID }}:${{ env.REGION }}:mm-db" \
+            --set-secrets="DATABASE_URL=mm-database-url:latest" \
+            --set-env-vars="ENVIRONMENT=production" \
+            --command="sh" \
+            --args="-c,mm load-seed && mm load-sources && mm load-mitre" \
+            --max-retries=0 \
+            --task-timeout=600s
+          gcloud run jobs execute mm-seed-${{ github.run_number }} \
+            --region="${{ env.REGION }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --wait
+
+      - name: Show deployment URL
+        run: |
+          URL=$(gcloud run services describe midnight-monkey \
+            --region="${{ env.REGION }}" \
+            --project="${{ env.PROJECT_ID }}" \
+            --format="value(status.url)")
+          echo "✅ Deployed: $URL"
+          echo "🌐 Custom domain (once DNS is set): https://mm.toormai.com"
