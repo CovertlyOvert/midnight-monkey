@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Access — Midnight Monkey</title>
+<meta name="description" content="Request an API key to ingest Midnight Monkey's AI adversary threat intelligence feeds into your SIEM.">
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;background:#070c11;color:#ebeff4;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:#48bff5}
+
+header{position:sticky;top:0;z-index:100;background:#070c11cc;backdrop-filter:blur(12px);border-bottom:1px solid #262f38}
+.hdr{max-width:1100px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.brand:hover{color:#ebeff4}
+.alpha-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#48bff5;background:#48bff514;border:1px solid #48bff533;border-radius:4px;padding:2px 6px}
+.hdr-nav{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;color:#aab2ba}
+.hdr-nav a:hover{color:#ebeff4}
+.btn-p{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:#48bff5;color:#05101c;border-radius:5px;font-size:13px;font-weight:600}
+.btn-p:hover{background:#84d6ff;color:#05101c}
+.btn-o{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #262f38;border-radius:5px;font-size:13px;font-weight:500;color:#ebeff4;transition:border-color .15s}
+.btn-o:hover{border-color:#48bff5;color:#48bff5}
+.nav-active{color:#ebeff4}
+
+.page-top{max-width:1100px;margin:0 auto;padding:48px 24px 32px}
+.page-top h1{font-size:32px;font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+.page-top .sub{font-size:15px;color:#aab2ba;max-width:540px;line-height:1.6}
+
+.content{max-width:1100px;margin:0 auto;padding:0 24px 72px;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+
+/* scopes table */
+.panel{background:#0d131a;border:1px solid #262f38;border-radius:8px;overflow:hidden;margin-bottom:20px}
+.panel-hdr{padding:14px 18px;border-bottom:1px solid #262f38;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+table.scopes{width:100%;border-collapse:collapse}
+table.scopes th{padding:9px 16px;text-align:left;font-size:11px;font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#78818b;background:#090f15;border-bottom:1px solid #262f38}
+table.scopes td{padding:10px 16px;font-size:13px;border-bottom:1px solid #182029;vertical-align:top}
+table.scopes tr:last-child td{border-bottom:0}
+.scope-name{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#48bff5;font-weight:500}
+.scope-desc{color:#aab2ba;font-size:13px}
+.scope-default{font-family:'IBM Plex Mono',monospace;font-size:11px}
+.yes{color:#6cd092}
+.no{color:#78818b}
+
+/* code example */
+.code-panel{border:1px solid #262f38;border-top:2px solid #48bff5;border-radius:6px;background:#0d131a;overflow:hidden;margin-bottom:20px}
+.cp-hdr{padding:0 14px;min-height:36px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #262f38;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#aab2ba}
+pre.code{padding:16px 18px;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;color:#ebeff4;background:#090f15}
+.c{color:#aab2ba}.k{color:#48bff5}.s{color:#84d6ff}.ok{color:#6cd092}.val{color:#f2b54a}
+
+/* notices */
+.notice{display:flex;gap:12px;padding:14px 16px;border-radius:6px;border:1px solid;margin-bottom:14px;font-size:13px}
+.notice-info{background:#48bff50a;border-color:#48bff530}
+.notice-info .ico{color:#48bff5}
+.notice-warn{background:#f2b54a0a;border-color:#f2b54a30}
+.notice-warn .ico{color:#f2b54a}
+.notice-body{line-height:1.6}
+.notice-body strong{font-weight:600}
+.notice-body .dim{color:#78818b}
+
+/* rate limits */
+.rate-row{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #182029;font-size:13px}
+.rate-row:last-child{border-bottom:0}
+.rate-key{color:#aab2ba}
+.rate-val{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#c8ced5}
+
+/* request form panel */
+.form-panel{background:#0d131a;border:1px solid #262f38;border-radius:8px;overflow:hidden;position:sticky;top:70px}
+.form-steps{display:flex;border-bottom:1px solid #262f38}
+.fs{flex:1;padding:12px 10px;text-align:center;border-right:1px solid #262f38;font-size:12px;font-family:'IBM Plex Mono',monospace;color:#78818b;position:relative}
+.fs:last-child{border-right:0}
+.fs.active{color:#48bff5}
+.fs.done{color:#6cd092}
+.fs-num{display:block;font-size:18px;font-weight:700;line-height:1.1}
+.fs-lbl{display:block;font-size:10.5px;line-height:1.3;margin-top:1px}
+.form-body{padding:20px}
+.form-body h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.form-body .form-sub{font-size:13px;color:#aab2ba;margin-bottom:16px;line-height:1.5}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;color:#aab2ba;font-family:'IBM Plex Mono',monospace;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;background:#090f15;border:1px solid #262f38;border-radius:4px;padding:9px 11px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#ebeff4;outline:0;transition:border-color .15s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#48bff5}
+.field input::placeholder,.field textarea::placeholder{color:#78818b}
+.field textarea{resize:vertical;min-height:72px}
+.field select{cursor:pointer}
+.field select option{background:#0d131a}
+.form-submit{width:100%;padding:10px;background:#48bff5;color:#05101c;border:0;border-radius:5px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;margin-top:4px}
+.form-submit:hover{background:#84d6ff}
+.form-note{font-size:11.5px;color:#78818b;text-align:center;margin-top:12px;line-height:1.5}
+
+footer{border-top:1px solid #262f38;padding:18px 24px}
+.ft{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#78818b;font-family:'IBM Plex Mono',monospace}
+.ft a:hover{color:#ebeff4}
+.ft-links{display:flex;gap:20px}
+
+@media(max-width:820px){.content{grid-template-columns:1fr}.form-panel{position:static}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <a href="index.html" class="brand">
+      <svg aria-hidden="true" width="20" height="24" viewBox="0 0 18 22"><rect width="18" height="22" rx="2" fill="#e6edf3"/><circle cx="3.9" cy="10.2" r="2.3" fill="#0d1117"/><circle cx="14.1" cy="10.2" r="2.3" fill="#0d1117"/><circle cx="9" cy="11" r="5.4" fill="#0d1117"/><path d="M9 9.2c.8-1.3 3-.9 3 .9 0 .6-.3 1.1-.6 1.4.9 2.4-.6 3.9-2.4 3.9s-3.3-1.5-2.4-3.9c-.3-.3-.6-.8-.6-1.4 0-1.8 2.2-2.2 3-.9z" fill="#e6edf3"/><circle cx="7.5" cy="10.5" r=".7" fill="#0d1117"/><circle cx="10.5" cy="10.5" r=".7" fill="#0d1117"/></svg>
+      Midnight Monkey
+    </a>
+    <span class="alpha-tag">alpha</span>
+    <nav class="hdr-nav">
+      <a href="frameworks.html">Frameworks</a>
+      <a href="api-access.html" class="nav-active btn-p">Get API Access</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-top">
+  <h1>API Access</h1>
+  <p class="sub">Request a hosted API key to ingest feeds directly into your SIEM. The same pipeline is available to self-host under Apache&nbsp;2.0.</p>
+</div>
+
+<div class="content">
+
+  <!-- LEFT COLUMN -->
+  <div>
+
+    <!-- scopes -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        API scopes
+      </div>
+      <table class="scopes">
+        <thead>
+          <tr><th>scope</th><th>description</th><th>default</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="scope-name">feed:meta</span></td>
+            <td class="scope-desc">Framework list, indicator counts by confidence band, technique coverage summary. All values are aggregates — no raw indicator values.</td>
+            <td><span class="scope-default yes">included</span></td>
+          </tr>
+          <tr>
+            <td><span class="scope-name">feed:read</span></td>
+            <td class="scope-desc">Full indicator values: IPv4, domain, URL, hash, CIDR. STIX 2.1, TAXII 2.1, CSV and JSON endpoints. Required for SIEM ingestion.</td>
+            <td><span class="scope-default yes">included</span></td>
+          </tr>
+          <tr>
+            <td><span class="scope-name">feed:realtime</span></td>
+            <td class="scope-desc">WebSocket push stream. Indicators published in near-real-time, minimum latency. Requires <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px">feed:read</span>.</td>
+            <td><span class="scope-default no">on request</span></td>
+          </tr>
+          <tr>
+            <td><span class="scope-name">taxii:write</span></td>
+            <td class="scope-desc">Push indicators back to Midnight Monkey via TAXII 2.1 (contribute to the shared feed).</td>
+            <td><span class="scope-default no">on request</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- rate limits -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Rate limits
+      </div>
+      <div class="rate-row"><span class="rate-key">Per key</span><span class="rate-val">120 req / min</span></div>
+      <div class="rate-row"><span class="rate-key">Per IP</span><span class="rate-val">120 req / min</span></div>
+      <div class="rate-row"><span class="rate-key">Burst (10 s window)</span><span class="rate-val">30 req</span></div>
+      <div class="rate-row"><span class="rate-key">Response on limit</span><span class="rate-val">HTTP 429 + Retry-After</span></div>
+      <div class="rate-row"><span class="rate-key">Feed bundle max age</span><span class="rate-val">cached 5 min server-side</span></div>
+    </div>
+
+    <!-- notices -->
+    <div class="notice notice-info">
+      <div class="ico" style="flex:none;margin-top:1px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      </div>
+      <div class="notice-body">
+        <strong>Key lifecycle.</strong> Keys are issued once and shown once at verification. Store them in your vault immediately — lost keys cannot be recovered, only revoked and reissued. <span class="dim">Email verification uses a single-use link that expires in 15 minutes.</span>
+      </div>
+    </div>
+
+    <div class="notice notice-warn">
+      <div class="ico" style="flex:none;margin-top:1px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      </div>
+      <div class="notice-body">
+        <strong>Indicator handling.</strong> All indicators are defanged in transit. Never auto-link or resolve them in a browser. Treat them as hostile input and render as plain text in any downstream dashboard. <span class="dim">Public endpoints mask values. Full values require <code style="font-family:'IBM Plex Mono',monospace;font-size:11.5px">feed:read</code> and are not exposed in anonymous responses or server-side caches.</span>
+      </div>
+    </div>
+
+    <!-- auth example -->
+    <div class="code-panel">
+      <div class="cp-hdr">
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l3 3-3 3"/><path d="M13 15h3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        Authorization header
+      </div>
+      <pre class="code"><span class="c"># All endpoints require Bearer token auth</span>
+<span class="k">Authorization: Bearer</span> <span class="s">mm_live_&lt;your-key&gt;</span>
+
+<span class="c"># STIX 2.1 bundle — high-confidence only</span>
+<span class="k">curl</span> -s \
+  -H <span class="s">"Authorization: Bearer $MM_API_KEY"</span> \
+  <span class="s">"https://$MM_HOST/feeds/stix/latest.json?min_confidence=75"</span>
+
+<span class="c"># CSV — tail last 24 h</span>
+<span class="k">curl</span> -s \
+  -H <span class="s">"Authorization: Bearer $MM_API_KEY"</span> \
+  <span class="s">"https://$MM_HOST/feeds/iocs.csv?since=24h"</span>
+
+<span class="c"># Check your key's scopes</span>
+<span class="k">curl</span> -s \
+  -H <span class="s">"Authorization: Bearer $MM_API_KEY"</span> \
+  <span class="s">https://$MM_HOST/me</span> | jq <span class="s">'.scopes'</span></pre>
+    </div>
+
+    <!-- self-host -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        Self-host instead
+      </div>
+      <div style="padding:14px 16px 16px;font-size:13px;color:#aab2ba;line-height:1.65">
+        The full pipeline is Apache&nbsp;2.0. Clone the repo, run Postgres&nbsp;16 and the FastAPI service, and issue your own keys.
+        <div style="margin-top:12px">
+          <pre style="background:#090f15;padding:12px 14px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:19px;overflow-x:auto"><span style="color:#aab2ba"># clone and launch</span>
+<span style="color:#48bff5">git clone</span> <span style="color:#84d6ff">https://github.com/CovertlyOvert/midnight-monkey</span>
+<span style="color:#48bff5">cd</span> midnight-monkey
+<span style="color:#48bff5">docker compose up</span> -d
+<span style="color:#48bff5">mm-manage</span> collect --all</pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN — request form -->
+  <div>
+    <div class="form-panel">
+      <div class="form-steps">
+        <div class="fs active">
+          <span class="fs-num">1</span>
+          <span class="fs-lbl">Email + Purpose</span>
+        </div>
+        <div class="fs">
+          <span class="fs-num">2</span>
+          <span class="fs-lbl">Verify email</span>
+        </div>
+        <div class="fs">
+          <span class="fs-num">3</span>
+          <span class="fs-lbl">Copy key</span>
+        </div>
+      </div>
+      <div class="form-body">
+        <h3>Request an API key</h3>
+        <p class="form-sub">Keys are for security tooling and research. OSINT enrichment, SIEM ingestion, and threat-hunting workflows are all fine. We may decline requests that look like commercial resale without a conversation first.</p>
+        <form>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input type="email" id="f-email" name="email" placeholder="you@yourorg.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="f-org">Organization</label>
+            <input type="text" id="f-org" name="org" placeholder="ACME Security">
+          </div>
+          <div class="field">
+            <label for="f-use">Intended use</label>
+            <select id="f-use" name="use">
+              <option value="" disabled selected>Select one</option>
+              <option>SIEM ingestion</option>
+              <option>Threat hunting</option>
+              <option>OSINT enrichment</option>
+              <option>Red team / pen test tooling</option>
+              <option>Security research</option>
+              <option>SOC automation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-notes">Brief description <span style="color:#78818b">(optional)</span></label>
+            <textarea id="f-notes" name="notes" placeholder="e.g. ingest into Coralogix SIEM for detection rule enrichment"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send verification email &rarr;</button>
+        </form>
+        <p class="form-note">A single-use verification link expires in 15 min. Your key will be shown once, then stored only as a hash. We will not reveal whether an address is registered.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="ft">
+    <span>
+      <svg aria-hidden="true" width="13" height="16" viewBox="0 0 18 22" style="vertical-align:middle;margin-right:6px"><rect width="18" height="22" rx="2" fill="#e6edf3"/><circle cx="3.9" cy="10.2" r="2.3" fill="#0d1117"/><circle cx="14.1" cy="10.2" r="2.3" fill="#0d1117"/><circle cx="9" cy="11" r="5.4" fill="#0d1117"/><path d="M9 9.2c.8-1.3 3-.9 3 .9 0 .6-.3 1.1-.6 1.4.9 2.4-.6 3.9-2.4 3.9s-3.3-1.5-2.4-3.9c-.3-.3-.6-.8-.6-1.4 0-1.8 2.2-2.2 3-.9z" fill="#e6edf3"/><circle cx="7.5" cy="10.5" r=".7" fill="#0d1117"/><circle cx="10.5" cy="10.5" r=".7" fill="#0d1117"/></svg>
+      Midnight Monkey &mdash; Apache 2.0 &nbsp;·&nbsp; Built for the security community
+    </span>
+    <div class="ft-links">
+      <a href="https://github.com/CovertlyOvert/midnight-monkey" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html">Home</a>
+      <a href="frameworks.html">Frameworks</a>
+      <a href="https://github.com/CovertlyOvert/midnight-monkey/issues" target="_blank" rel="noopener">Issues</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
