@@ -144,7 +144,7 @@ Tuning knob: all weights and thresholds live in `config/scoring.yaml`. The gold-
 
 ### 5.3 Provenance on every object
 
-Each STIX object carries `external_references` (source URL, retrieval date), `created_by_ref` (your identity object), `confidence`, and custom properties `x_aif_evidence_quote`, `x_aif_extraction_mode`, `x_aif_source_tier`. Consumers can filter on these.
+Each STIX object carries `external_references` (source URL, retrieval date), `created_by_ref` (your identity object), `confidence`, and custom properties `x_mm_evidence_quote`, `x_mm_extraction_mode`, `x_mm_source_tier`. Consumers can filter on these.
 
 ### 5.4 TLP and handling
 
@@ -235,7 +235,7 @@ create table deliveries (
 
 | Our object | STIX object |
 |---|---|
-| Framework | `tool` (with `x_aif_family`), or `malware` only if a source explicitly classifies a fork as malicious |
+| Framework | `tool` (with `x_mm_family`), or `malware` only if a source explicitly classifies a fork as malicious |
 | Technique mapping | `attack-pattern` with ATT&CK/ATLAS `external_references`, plus `relationship` `uses` from tool |
 | Indicator | `indicator` with STIX pattern, `valid_from`, `valid_until` (from half-life), `confidence` |
 | Observed activity | `sighting` or `observed-data`, plus `relationship` |
