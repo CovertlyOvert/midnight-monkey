@@ -46,8 +46,6 @@ def _otx_path(type_: str, value: str) -> str | None:
         return f"/indicators/IPv6/{value}/general"
     if t == "domain":
         return f"/indicators/domain/{value}/general"
-    if t == "url":
-        # OTX URL endpoint returns 400 for most valid URLs; skip to save quota.
     if t == "cve":
         return f"/indicators/CVE/{value}/general"
     return None  # url, package, docker → skip
