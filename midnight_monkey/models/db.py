@@ -60,12 +60,46 @@ class Framework(Base):
     name: Mapped[str] = mapped_column(Text, nullable=False)
     family: Mapped[str] = mapped_column(Text, nullable=False)  # agentic_offense|ai_system_attack
     upstream_repo: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # All known repo URLs — original + forks + mirrors (preserved even after takedown)
+    associated_repos: Mapped[list] = mapped_column(JSONB, nullable=False, default=list)
+    # Alternate names used in threat intel articles (e.g. artex-ai, artex-agent)
+    aliases: Mapped[list] = mapped_column(JSONB, nullable=False, default=list)
     status: Mapped[str] = mapped_column(Text, default="candidate")  # active|archived|withdrawn|candidate
     first_seen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     indicators: Mapped[list["Indicator"]] = relationship(back_populates="framework")
     ttp_mappings: Mapped[list["TTPMapping"]] = relationship(back_populates="framework")
+
+
+class CandidateFramework(Base):
+    """Unknown tool names detected by the LLM during extraction.
+
+    When the extraction LLM spots an offensive AI tool not in the frameworks table
+    (checked against name + aliases), it records it here for human review.
+    mention_count increments each time the same name is spotted again, so
+    high-frequency candidates surface at the top of the review queue.
+    """
+    __tablename__ = "candidate_frameworks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(Text, nullable=False)
+    context: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_document_id: Mapped[int | None] = mapped_column(
+        ForeignKey("raw_documents.id", ondelete="SET NULL"), nullable=True
+    )
+    mention_count: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    status: Mapped[str] = mapped_column(Text, nullable=False, default="pending")  # pending|approved|rejected
+    approved_as_id: Mapped[int | None] = mapped_column(
+        ForeignKey("frameworks.id", ondelete="SET NULL"), nullable=True
+    )
+
+    __table_args__ = (
+        Index("ix_candidate_frameworks_status", "status"),
+    )
 
 
 class Indicator(Base):

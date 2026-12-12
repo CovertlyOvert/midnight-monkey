@@ -280,16 +280,21 @@ async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int
     new_count = 0
     pipeline = ExtractionPipeline(db)
 
-    # Build framework keyword index for RSS attribution (load once, reuse per doc)
+    # Build framework keyword index for RSS attribution (load once, reuse per doc).
+    # Includes name, slug-as-phrase, and all aliases so forks/renames are matched.
     all_fw_result = await db.execute(select(Framework))
     all_frameworks = all_fw_result.scalars().all()
-    # (pattern_lower, framework) sorted longest-first so more specific names win
     fw_patterns: list[tuple[str, Framework]] = []
     for fw in all_frameworks:
         fw_patterns.append((fw.name.lower(), fw))
         slug_phrase = fw.slug.replace("-", " ")
         if slug_phrase != fw.name.lower():
             fw_patterns.append((slug_phrase, fw))
+        for alias in (fw.aliases or []):
+            alias_lower = str(alias).lower()
+            if alias_lower not in {p for p, _ in fw_patterns}:
+                fw_patterns.append((alias_lower, fw))
+    # Longest patterns first so "artex-agent" wins over "artex"
     fw_patterns.sort(key=lambda x: len(x[0]), reverse=True)
 
     for doc in docs:

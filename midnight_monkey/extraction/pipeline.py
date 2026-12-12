@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from midnight_monkey.collectors.mitre_loader import get_mitre_loader
 from midnight_monkey.extraction.deterministic import ExtractedIndicator, extract_indicators
 from midnight_monkey.extraction.llm_extractor import extract_with_llm, quality_filter_with_llm
-from midnight_monkey.models.db import Evidence, Framework, Indicator, RawDocument, ReviewQueue, TTPMapping
+from midnight_monkey.models.db import CandidateFramework, Evidence, Framework, Indicator, RawDocument, ReviewQueue, TTPMapping
 from midnight_monkey.scoring.scorer import Scorer, IndicatorForScoring
 
 logger = logging.getLogger(__name__)
@@ -40,6 +40,7 @@ class ExtractionPipeline:
             "rejected": 0,
             "hallucination_rejects": 0,
             "ttps_found": 0,
+            "new_candidates": 0,
             "sectors": [],
         }
 
@@ -67,16 +68,39 @@ class ExtractionPipeline:
         if not grounded:
             return stats
 
-        # Step 2: LLM extraction (TTP mapping + classification)
+        # Step 2: LLM extraction (TTP mapping + classification + tool discovery)
         llm_result = None
         if self.mitre.attack_technique_ids:  # only if MITRE is loaded
+            # Build the known-frameworks set so the LLM skips already-tracked tools
+            fw_res = await self.db.execute(select(Framework))
+            all_frameworks = fw_res.scalars().all()
+            known_names: set[str] = set()
+            for fw in all_frameworks:
+                known_names.add(fw.name.lower())
+                for alias in (fw.aliases or []):
+                    known_names.add(str(alias).lower())
+
             llm_result = await extract_with_llm(
                 source_text=source_text,
                 source_url=source_url,
                 indicator_values=[i.value for i in grounded],
                 valid_attack_ids=self.mitre.attack_technique_ids,
                 valid_atlas_ids=self.mitre.atlas_technique_ids,
+                known_framework_names=known_names,
             )
+
+        # Step 2.5: Record unknown tool mentions as candidate frameworks
+        if llm_result and llm_result.tool_mentions:
+            for mention in llm_result.tool_mentions:
+                added = await self._upsert_candidate_framework(
+                    name=mention.name,
+                    context=mention.context,
+                    source_url=source_url,
+                    document_id=document_id,
+                )
+                if added:
+                    stats["new_candidates"] += 1
+                    logger.info("New candidate framework detected: %s", mention.name)
 
         # Step 3: Build classification map from LLM results
         class_map: dict[str, str] = {}  # value → class
@@ -256,6 +280,40 @@ class ExtractionPipeline:
             model=model,
         )
         self.db.add(ev)
+
+    async def _upsert_candidate_framework(
+        self,
+        name: str,
+        context: str,
+        source_url: str,
+        document_id: int,
+    ) -> bool:
+        """Insert or increment mention_count for a candidate framework. Returns True on first insert."""
+        from sqlalchemy import func as sqlfunc
+        result = await self.db.execute(
+            select(CandidateFramework).where(
+                sqlfunc.lower(CandidateFramework.name) == name.lower()
+            )
+        )
+        existing = result.scalar_one_or_none()
+        now = datetime.now(UTC)
+        if existing:
+            existing.mention_count += 1
+            existing.last_seen = now
+            if not existing.context and context:
+                existing.context = context
+            return False
+        self.db.add(CandidateFramework(
+            name=name,
+            context=context,
+            source_url=source_url,
+            source_document_id=document_id,
+            mention_count=1,
+            first_seen=now,
+            last_seen=now,
+            status="pending",
+        ))
+        return True
 
     async def _enqueue_review(self, subject_table: str, subject_id: int, reason: str) -> None:
         # Only enqueue if not already queued

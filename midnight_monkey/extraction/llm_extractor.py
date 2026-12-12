@@ -26,12 +26,16 @@ logger = logging.getLogger(__name__)
 SYSTEM_PROMPT = """You are a threat intelligence analyst. You will be given:
 1. A source document (threat report or blog post)
 2. A list of indicators already extracted by deterministic rules
+3. A list of already-tracked frameworks to skip
 
 Your task:
 - For each indicator: assign a class (fingerprint or campaign), write a 1-sentence context explanation
 - Map the document to MITRE ATT&CK and MITRE ATLAS techniques
 - For each TTP: provide an evidence_quote (exact substring from the document, min 20 chars)
 - Identify targeted sectors if mentioned (e.g. finance, healthcare, government)
+- Identify any offensive AI tools, attack frameworks, red-team AI platforms, or adversarial AI agents
+  mentioned in the document that are NOT in the already-tracked list. These are potential new frameworks
+  to track. Only report concrete tool/framework names (not generic terms like "AI tool" or "chatbot").
 
 Rules you MUST follow:
 - Do NOT invent new indicator values. Only classify values given to you.
@@ -60,10 +64,17 @@ class LLMClassification:
 
 
 @dataclass
+class LLMToolMention:
+    name: str           # exact name as it appears in the document
+    context: str        # one sentence explaining what it does / how it was used
+
+
+@dataclass
 class LLMExtractionResult:
     ttp_mappings: list[LLMTTPResult]
     classifications: list[LLMClassification]
     sectors: list[str]
+    tool_mentions: list[LLMToolMention]
     model: str
     prompt_hash: str
 
@@ -105,8 +116,20 @@ _EXTRACTION_TOOL = {
                 "type": "array",
                 "items": {"type": "string"},
             },
+            "tool_mentions": {
+                "type": "array",
+                "description": "Offensive AI tools / attack frameworks found in the document that are NOT already tracked (not in the known_frameworks list passed to you). Omit generic terms.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "name": {"type": "string", "description": "Exact name as it appears in the document"},
+                        "context": {"type": "string", "description": "One sentence: what the tool does or how it was used"},
+                    },
+                    "required": ["name", "context"],
+                },
+            },
         },
-        "required": ["ttp_mappings", "classifications", "sectors"],
+        "required": ["ttp_mappings", "classifications", "sectors", "tool_mentions"],
     },
 }
 
@@ -117,6 +140,7 @@ async def extract_with_llm(
     indicator_values: list[str],
     valid_attack_ids: set[str],
     valid_atlas_ids: set[str],
+    known_framework_names: set[str] | None = None,
 ) -> LLMExtractionResult | None:
     settings = get_settings()
     if not settings.llm_extraction_enabled or not settings.anthropic_api_key:
@@ -141,13 +165,16 @@ async def extract_with_llm(
         "total_atlas": len(valid_atlas_ids),
     }
 
+    fw_names_sorted = sorted(known_framework_names or [])
     user_message = (
         f"SOURCE URL: {source_url}\n\n"
         f"DOCUMENT:\n{truncated_text}\n\n"
         f"INDICATORS ALREADY EXTRACTED (classify these only):\n"
         + "\n".join(f"  - {v}" for v in indicator_values[:50])
         + f"\n\nVALID TECHNIQUE IDS (use only these):\n{json.dumps(valid_ids_summary, indent=2)}\n\n"
-        "Call submit_extraction with your analysis."
+        f"ALREADY-TRACKED FRAMEWORKS (do NOT include these in tool_mentions):\n"
+        + (", ".join(fw_names_sorted) if fw_names_sorted else "(none yet)")
+        + "\n\nCall submit_extraction with your analysis."
     )
 
     import hashlib
@@ -223,10 +250,26 @@ async def extract_with_llm(
             evidence_quote=quote,
         ))
 
+    # Parse tool_mentions — validate name is a non-empty substring of source (grounding)
+    valid_mentions: list[LLMToolMention] = []
+    for tm in tool_result.get("tool_mentions", []):
+        name = (tm.get("name") or "").strip()
+        if not name or len(name) > 100:
+            continue
+        # Ground: name should appear in the source text (case-insensitive)
+        if name.lower() not in source_text.lower():
+            log_hallucination_reject("tool_mention", name, source_url)
+            continue
+        valid_mentions.append(LLMToolMention(
+            name=name,
+            context=(tm.get("context") or "")[:300],
+        ))
+
     return LLMExtractionResult(
         ttp_mappings=valid_ttps,
         classifications=valid_class,
         sectors=tool_result.get("sectors", []),
+        tool_mentions=valid_mentions,
         model=settings.llm_model,
         prompt_hash=prompt_hash,
     )
