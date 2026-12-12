@@ -307,21 +307,31 @@ async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int
 
         # Determine source tier — framework GitHub repos are tier A by spec
         meta = doc.get("meta", {})
+        _github_kinds = {"github_repo", "github_release", "github_readme", "github_issue", "github_advisory"}
         if tier:
             doc_tier = tier
-        elif meta.get("kind") == "github_repo":
-            doc_tier = "A"  # project's own repo/release is tier A per scoring spec
+        elif meta.get("kind") in _github_kinds:
+            doc_tier = "A"  # project's own repo/release/readme is tier A per scoring spec
         else:
             doc_tier = meta.get("source_tier", "C")
 
         # Try to associate with a framework
         framework = None
-        if meta.get("kind") == "github_repo":
+        doc_url = doc.get("url", "")
+        if meta.get("kind") in _github_kinds:
+            # For github_repo, use full_name from meta; for other GitHub kinds parse the URL.
+            # URL form: https://github.com/{owner}/{repo}/...
             full_name = meta.get("full_name", "")
-            gh_fw_result = await db.execute(
-                select(Framework).where(Framework.upstream_repo.contains(full_name.split("/")[-1]))
-            )
-            framework = gh_fw_result.scalar_one_or_none()
+            if not full_name and "github.com/" in doc_url:
+                parts = doc_url.split("github.com/", 1)[-1].split("/")
+                if len(parts) >= 2:
+                    full_name = f"{parts[0]}/{parts[1]}"
+            if full_name:
+                repo_name = full_name.split("/")[-1]
+                gh_fw_result = await db.execute(
+                    select(Framework).where(Framework.upstream_repo.contains(repo_name))
+                )
+                framework = gh_fw_result.scalar_one_or_none()
         elif meta.get("kind") == "rss_entry" and fw_patterns:
             # Keyword-match article text against tracked framework names.
             # Attribute only when exactly one framework is mentioned to avoid false
@@ -355,6 +365,50 @@ async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int
                 logger.error("Pipeline error for doc %d: %s", raw_doc.id, exc)
 
     return new_count
+
+
+# ── enrich-otx ───────────────────────────────────────────────────────────────
+
+@cli.command("enrich-otx")
+@click.option("--limit", default=300, show_default=True, help="Max indicators to check per run.")
+@click.option("--only-published", is_flag=True, default=False, help="Only enrich published indicators.")
+@click.option("--force", is_flag=True, default=False, help="Re-check even recently-checked indicators.")
+def enrich_otx(limit: int, only_published: bool, force: bool):
+    """Look up indicators in AlienVault OTX and boost confidence for corroborated IOCs.
+
+    Requires OTX_API_KEY in the environment (or .env).  Free tier gives ~10 000
+    requests/month; use --limit to stay under budget on large datasets.
+    """
+    async def _run():
+        from midnight_monkey.config import get_settings
+        from midnight_monkey.database import get_async_session
+        from midnight_monkey.enrichment.otx import OTXEnricher
+
+        settings = get_settings()
+        otx_key = getattr(settings, "otx_api_key", None)
+        try:
+            enricher = OTXEnricher(api_key=otx_key)
+        except ValueError as exc:
+            logger.error("%s", exc)
+            sys.exit(1)
+
+        async with get_async_session() as db:
+            stats = await enricher.enrich(
+                db=db,
+                limit=limit,
+                only_published=only_published,
+                force=force,
+            )
+            await db.commit()
+
+        click.echo(
+            f"OTX enrichment complete — "
+            f"checked={stats['checked']}  hits={stats['otx_hits']}  "
+            f"promoted={stats['promoted']}  skipped_type={stats['skipped_type']}  "
+            f"errors={stats['errors']}"
+        )
+
+    asyncio.run(_run())
 
 
 # ── migrate ───────────────────────────────────────────────────────────────────

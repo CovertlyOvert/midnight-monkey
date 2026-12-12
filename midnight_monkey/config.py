@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     # GitHub
     github_token: str = ""
 
+    # Enrichment
+    otx_api_key: str = ""  # AlienVault OTX — required for mm enrich-otx
+
     # App
     secret_key: str = "change-me-in-production"
     environment: Literal["development", "staging", "production"] = "development"
