@@ -21,7 +21,7 @@ import os
 from datetime import UTC, datetime, timedelta
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import DateTime, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from midnight_monkey.models.db import Indicator
@@ -47,11 +47,10 @@ def _otx_path(type_: str, value: str) -> str | None:
     if t == "domain":
         return f"/indicators/domain/{value}/general"
     if t == "url":
-        encoded = base64.b64encode(value.encode()).decode().rstrip("=")
-        return f"/indicators/url/{encoded}/url_list"
+        # OTX URL endpoint returns 400 for most valid URLs; skip to save quota.
     if t == "cve":
         return f"/indicators/CVE/{value}/general"
-    return None  # package, docker → not indexed by OTX
+    return None  # url, package, docker → skip
 
 
 def _pulse_count(data: dict, type_: str) -> int:
@@ -105,9 +104,11 @@ class OTXEnricher:
         if only_published:
             q = q.where(Indicator.status == "published")
         if not force:
-            # Skip indicators checked recently
+            # Skip indicators checked recently — compare ISO string from JSONB to ISO cutoff string
+            cutoff_str = cutoff.isoformat()
             q = q.where(
-                (Indicator.meta["otx_last_checked"].as_string().cast("timestamptz") < cutoff)
+                (Indicator.meta["otx_last_checked"].as_string().cast(DateTime(timezone=True)) < cutoff)
+                | (Indicator.meta.is_(None))
                 | (Indicator.meta["otx_last_checked"].is_(None))
             )
         q = q.limit(limit)
@@ -156,7 +157,8 @@ class OTXEnricher:
         stats["checked"] += 1
         ind.meta = meta
 
-        if pulse_count == 0:
+        # Require ≥2 pulses — single-pulse OTX entries are often low-quality lists
+        if pulse_count < 2:
             return
 
         stats["otx_hits"] += 1

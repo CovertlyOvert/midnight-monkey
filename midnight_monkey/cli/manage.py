@@ -386,7 +386,7 @@ def enrich_otx(limit: int, only_published: bool, force: bool):
     """
     async def _run():
         from midnight_monkey.config import get_settings
-        from midnight_monkey.database import get_async_session
+        from midnight_monkey.database import AsyncSessionLocal
         from midnight_monkey.enrichment.otx import OTXEnricher
 
         settings = get_settings()
@@ -397,7 +397,7 @@ def enrich_otx(limit: int, only_published: bool, force: bool):
             logger.error("%s", exc)
             sys.exit(1)
 
-        async with get_async_session() as db:
+        async with AsyncSessionLocal() as db:
             stats = await enricher.enrich(
                 db=db,
                 limit=limit,

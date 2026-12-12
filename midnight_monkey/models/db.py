@@ -117,6 +117,10 @@ class Indicator(Base):
     status: Mapped[str] = mapped_column(Text, default="candidate")  # candidate|published|rejected|revoked
     extraction_mode: Mapped[str | None] = mapped_column(Text, nullable=True)
     grounded: Mapped[bool] = mapped_column(Boolean, default=False)
+    independent_sources: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    best_source_tier: Mapped[str | None] = mapped_column(Text, nullable=True)
+    validators_passed: Mapped[bool] = mapped_column(Boolean, default=True)
+    meta: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
     framework: Mapped["Framework | None"] = relationship(back_populates="indicators")
     evidence: Mapped[list["Evidence"]] = relationship(

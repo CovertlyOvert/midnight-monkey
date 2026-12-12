@@ -139,6 +139,7 @@ class ExtractionPipeline:
                 class_=ind_class,
                 confidence=score,
                 extraction_mode=extraction_mode,
+                source_tier=source_tier,
                 now=now,
             )
 
@@ -206,6 +207,7 @@ class ExtractionPipeline:
         class_: str,
         confidence: int,
         extraction_mode: str,
+        source_tier: str,
         now: datetime,
     ) -> Indicator:
         result = await self.db.execute(
@@ -219,6 +221,10 @@ class ExtractionPipeline:
         if existing:
             existing.last_seen = now
             existing.confidence = max(existing.confidence or 0, confidence)
+            # Update tier if we now have a better source
+            tier_rank = {"A": 4, "B": 3, "C": 2, "D": 1}
+            if tier_rank.get(source_tier, 0) > tier_rank.get(existing.best_source_tier or "D", 0):
+                existing.best_source_tier = source_tier
             return existing
 
         new_ind = Indicator(
@@ -233,6 +239,9 @@ class ExtractionPipeline:
             status="candidate",
             extraction_mode=extraction_mode,
             grounded=True,
+            independent_sources=1,
+            best_source_tier=source_tier,
+            validators_passed=ind.validators_passed,
         )
         self.db.add(new_ind)
         await self.db.flush()
