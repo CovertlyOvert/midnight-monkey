@@ -59,6 +59,30 @@ BENIGN_DOMAINS = {
     # CI / badge / docs hosting
     "shields.io", "badge.fury.io", "codecov.io", "coveralls.io",
     "readthedocs.io", "readthedocs.org",
+    # LLM API providers — used as backends by virtually every agentic framework;
+    # presence in a document is not a fingerprint of any specific tool
+    "openai.com", "api.openai.com", "platform.openai.com",
+    "anthropic.com", "api.anthropic.com",
+    "mistral.ai", "api.mistral.ai",
+    "x.ai", "api.x.ai",
+    "openrouter.ai", "openrouter.ai",
+    "together.ai", "api.together.xyz",
+    "groq.com", "api.groq.com",
+    "deepseek.com", "api.deepseek.com",
+    "moonshot.ai", "platform.moonshot.ai",
+    "minimax.io",
+    "cohere.com", "api.cohere.com",
+    "ai.google.dev", "generativelanguage.googleapis.com",
+    "perplexity.ai",
+    "deepinfra.com",
+    "replicate.com",
+    # Model hosting platforms — widely abused as payload stores but too broad to
+    # track as a domain IOC; track the specific artefact (sha256/url) instead
+    "huggingface.co", "huggingface.co",
+    # Common AI-adjacent SaaS that appear in framework docs
+    "discord.com", "discord.gg",
+    "slack.com",
+    "tavily.com", "firecrawl.dev", "serper.dev", "serapi.com",
 }
 
 # Source-code file extensions that ioc-finder may misparse as domain names
