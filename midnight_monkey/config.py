@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     public_base_url: str = "http://localhost:8000"
 
-    # Paths
-    mitre_cache_dir: Path = PROJECT_ROOT / ".mitre_cache"
+    # Paths — use /tmp in containers (non-root user can't write to /app)
+    mitre_cache_dir: Path = Path("/tmp/.mitre_cache")
     config_dir: Path = PROJECT_ROOT / "config"
 
     # Rate limiting (Phase 1: in-process; Phase 2: Redis token bucket)
