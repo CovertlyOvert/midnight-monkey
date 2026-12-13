@@ -9,8 +9,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-COPY pyproject.toml .
-RUN uv pip install --system --no-dev -e .
+# Copy everything needed for the package build
+COPY pyproject.toml README.md ./
+COPY midnight_monkey/ ./midnight_monkey/
+
+# Non-editable install — correct for production containers
+RUN uv pip install --system .
 
 # ── Runtime stage ─────────────────────────────────────────────────────────────
 FROM python:3.12-slim AS runtime
