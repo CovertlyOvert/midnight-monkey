@@ -13,14 +13,15 @@ from functools import lru_cache
 
 import yaml
 
-logger = logging.getLogger(__name__)
+from midnight_monkey.config import get_settings
 
-CONFIG_PATH = Path(__file__).parent.parent.parent / "config" / "scoring.yaml"
+logger = logging.getLogger(__name__)
 
 
 @lru_cache(maxsize=1)
 def _load_config() -> dict:
-    with CONFIG_PATH.open() as f:
+    config_path = get_settings().config_dir / "scoring.yaml"
+    with config_path.open() as f:
         return yaml.safe_load(f)
 
 

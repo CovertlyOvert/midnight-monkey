@@ -42,6 +42,9 @@ COPY alembic.ini .
 RUN useradd -r -s /bin/false mmapp
 USER mmapp
 
+# config/ is at /app/config — override default which resolves via __file__ to site-packages
+ENV CONFIG_DIR=/app/config
+
 EXPOSE 8080
 
 # Cloud Run uses PORT env var; default to 8080
