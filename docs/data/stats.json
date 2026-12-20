@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-20T07:15:24.814927+00:00",
+  "generated_at": "2026-12-20T13:15:31.594934+00:00",
   "stats": {
     "frameworks": 12,
     "indicators": {
-      "total": 1029,
-      "high": 1029,
+      "total": 1076,
+      "high": 1076,
       "med": 0,
       "low": 0
     },
-    "source_docs": 176
+    "source_docs": 190
   },
   "by_type": {
     "sha1": 754,
-    "docker": 90,
-    "url": 87,
-    "sha256": 34,
-    "domain": 31,
+    "docker": 92,
+    "url": 89,
+    "sha256": 63,
+    "domain": 36,
     "cve": 26,
+    "ipv4": 12,
     "package": 3,
-    "ipv4": 3,
     "md5": 1
   },
   "recent": {
-    "h24": 1029,
-    "d7": 1029
+    "h24": 1076,
+    "d7": 1076
   },
   "latest_cves": [
-    {
-      "value": "CVE-2026-105519",
-      "confidence": 82,
-      "framework": "Agentic Security",
-      "ts": "2026-12-20T04:57:52.546930+00:00"
-    },
     {
       "value": "CVE-2026-142748",
       "confidence": 82,
       "framework": "Agentic Security",
-      "ts": "2026-12-20T04:57:52.546930+00:00"
+      "ts": "2026-12-20T12:32:47.784305+00:00"
+    },
+    {
+      "value": "CVE-2026-105519",
+      "confidence": 82,
+      "framework": "Agentic Security",
+      "ts": "2026-12-20T12:32:47.784305+00:00"
     },
     {
       "value": "CVE-2026-89788",
@@ -51,12 +51,6 @@
       "ts": "2026-12-20T04:56:51.127297+00:00"
     },
     {
-      "value": "CVE-2026-142748",
-      "confidence": 82,
-      "framework": null,
-      "ts": "2026-12-20T04:56:38.395505+00:00"
-    },
-    {
       "value": "CVE-2026-145705",
       "confidence": 82,
       "framework": null,
@@ -64,6 +58,12 @@
     },
     {
       "value": "CVE-2026-105519",
+      "confidence": 82,
+      "framework": null,
+      "ts": "2026-12-20T04:56:38.395505+00:00"
+    },
+    {
+      "value": "CVE-2026-142748",
       "confidence": 82,
       "framework": null,
       "ts": "2026-12-20T04:56:38.395505+00:00"
@@ -116,7 +116,7 @@
       "high": 57,
       "med": 0,
       "low": 0,
-      "last_seen": "2026-12-20T04:57:52.546930+00:00"
+      "last_seen": "2026-12-20T12:32:47.784305+00:00"
     },
     {
       "slug": "pentagi",
@@ -161,354 +161,354 @@
   ],
   "feed": [
     {
-      "ts": "2026-12-20T04:59:08.076722+00:00",
-      "type": "md5",
-      "value_masked": "ff000000****",
-      "confidence": 82,
+      "ts": "2026-12-20T12:33:34.936759+00:00",
+      "type": "sha256",
+      "value_masked": "9c70b61a****",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "url",
-      "value_masked": "https://wln.ink/***",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:34.936759+00:00",
       "type": "domain",
-      "value_masked": "***.doghodl.com",
-      "confidence": 82,
+      "value_masked": "***.xyz",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:34.936759+00:00",
+      "type": "ipv4",
+      "value_masked": "2.26.80.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:34.936759+00:00",
+      "type": "ipv4",
+      "value_masked": "78.47.123.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "7afa1e77****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "5b43284e****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "bdbbe28c****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "4b2097d8****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "47.238.75.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "efff67d3****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "domain",
-      "value_masked": "***.macbookboost.pro",
+      "value_masked": "***.ma",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "sha256",
-      "value_masked": "64cf02d9****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "url",
-      "value_masked": "https://wln.ink/***",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "domain",
-      "value_masked": "***.macosboost.pro",
-      "confidence": 82,
+      "value_masked": "***.top",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "551e5744****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "8c172c42****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "8.210.203.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "url",
-      "value_masked": "https://wln.ink/***",
+      "value_masked": "https://mail.c1a2.top/***",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "sha256",
-      "value_masked": "ba8ca9e5****",
+      "value_masked": "2d382bd5****",
       "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "domain",
-      "value_masked": "***.pro",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "domain",
-      "value_masked": "***.ink",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "sha256",
-      "value_masked": "138386e8****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "sha256",
-      "value_masked": "0d0ec67e****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "url",
-      "value_masked": "ws://wln.ink:8791/***",
+      "value_masked": "https://mail.c1a2.top/***",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
-      "type": "url",
-      "value_masked": "https://wln.ink/***",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "sha256",
-      "value_masked": "4066a01d****",
+      "value_masked": "ee782d99****",
       "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
-      "type": "url",
-      "value_masked": "http://ai104xrppc.smartrelease.jp/***",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "sha256",
-      "value_masked": "5e83b384****",
+      "value_masked": "b45ba4a1****",
       "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "b64997b5****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "docker",
-      "value_masked": "ai104x****",
+      "value_masked": "mail.c****",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
-      "type": "sha256",
-      "value_masked": "2af7b513****",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "47.238.130.*",
       "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
-      "type": "sha256",
-      "value_masked": "c215f5a8****",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "47.238.204.*",
       "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
-      "type": "sha256",
-      "value_masked": "dfd5cb91****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
-      "type": "sha256",
-      "value_masked": "e1d16fb6****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "domain",
-      "value_masked": "***.smartrelease.jp",
+      "value_masked": "***.c1a2.top",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
-      "type": "sha256",
-      "value_masked": "45bb8d1a****",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "domain",
+      "value_masked": "***.top",
       "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "1b7b7947****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "c41bd9ee****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "7524fcf3****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "f96cab94****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "be30ca3f****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "ff4ec1cc****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "393d2f9f****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "288ec3ce****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "2035d4fd****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "8.210.69.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "47.239.64.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "ipv4",
+      "value_masked": "8.210.20.*",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "434b67dd****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "8ac6901a****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "cf9e2433****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "d1a2cf88****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "c12651f2****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "1e94b4d5****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "ca512d73****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "docker",
+      "value_masked": "mail.c****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "7b4d5c4a****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:32:58.358911+00:00",
       "type": "domain",
       "value_masked": "***.ba",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "ts": "2026-12-20T12:32:58.358911+00:00",
       "type": "sha256",
-      "value_masked": "31ded54b****",
+      "value_masked": "e1d16fb6****",
       "confidence": 92,
-      "framework": "Agentic Security"
+      "framework": null
     },
     {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "docker",
-      "value_masked": "x.trus****",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "ts": "2026-12-20T12:32:58.358911+00:00",
       "type": "sha256",
-      "value_masked": "9a58148e****",
+      "value_masked": "dfd5cb91****",
       "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.vietnam852.com",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.site",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.jiancai008.com",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "ipv4",
-      "value_masked": "177.104.169.*",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "ipv4",
-      "value_masked": "103.169.206.*",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.bd",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.bt",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.jiancai008.com",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.zhzy999.net",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.trustx.cc",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "cve",
-      "value_masked": "CVE-2026-105519",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "cve",
-      "value_masked": "CVE-2026-142748",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "sha256",
-      "value_masked": "02c28d2d****",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "domain",
-      "value_masked": "***.bb",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:52.546930+00:00",
-      "type": "sha256",
-      "value_masked": "3915ffe2****",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:25.084598+00:00",
-      "type": "sha256",
-      "value_masked": "228a45ba****",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:25.084598+00:00",
-      "type": "docker",
-      "value_masked": "deutz-****",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:25.084598+00:00",
-      "type": "sha256",
-      "value_masked": "ada106ec****",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:25.084598+00:00",
-      "type": "docker",
-      "value_masked": "serdia****",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:25.084598+00:00",
-      "type": "url",
-      "value_masked": "https://deutz-diagnose.de/***",
-      "confidence": 82,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-20T04:57:25.084598+00:00",
-      "type": "docker",
-      "value_masked": "deutz-****",
-      "confidence": 82,
-      "framework": "Agentic Security"
+      "framework": null
     }
   ]
 }
