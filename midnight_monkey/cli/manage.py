@@ -596,6 +596,7 @@ async def _export_public(out: str | None, push_github: bool = False):
 def _push_to_github(json_body: str, indicator_count: int, framework_count: int) -> None:
     """Commit docs/data/stats.json to GitHub via the Contents API."""
     import base64
+    import json
     import os
     import urllib.request
 
