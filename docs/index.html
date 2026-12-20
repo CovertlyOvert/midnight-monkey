@@ -92,11 +92,15 @@ header{position:sticky;top:0;z-index:100;background:#070c11cc;backdrop-filter:bl
 .feed-pause{font-size:10px;padding:2px 7px;border:1px solid #262f38;border-radius:3px;color:#78818b}
 .feed-row{display:flex;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid #182029;font-family:'IBM Plex Mono',monospace;font-size:11px}
 .feed-row:last-child{border-bottom:0}
-#feed-body{max-height:360px;overflow-y:auto}
+#feed-body{max-height:260px;overflow-y:auto}
 #feed-body::-webkit-scrollbar{width:4px}
 #feed-body::-webkit-scrollbar-track{background:transparent}
 #feed-body::-webkit-scrollbar-thumb{background:#262f38;border-radius:2px}
 #feed-body::-webkit-scrollbar-thumb:hover{background:#48bff540}
+#cve-body{overflow-y:auto}
+#cve-body::-webkit-scrollbar{width:4px}
+#cve-body::-webkit-scrollbar-track{background:transparent}
+#cve-body::-webkit-scrollbar-thumb{background:#262f38;border-radius:2px}
 .feed-time{color:#78818b;min-width:48px}
 .feed-type{color:#aab2ba;min-width:46px}
 .feed-val{flex:1;color:#c8ced5}
@@ -105,7 +109,7 @@ header{position:sticky;top:0;z-index:100;background:#070c11cc;backdrop-filter:bl
 .sc-l{color:#78818b;font-weight:600}
 
 /* ── INTEL BREAKDOWN ───────────────────────────────────────── */
-.intel-wrap{max-width:1100px;margin:0 auto;padding:0 24px 56px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.intel-wrap{max-width:1100px;margin:0 auto;padding:0 24px 56px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
 .type-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
 .type-row:last-child{margin-bottom:0}
 .type-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#aab2ba;width:56px;flex-shrink:0}
@@ -170,6 +174,18 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
 .ft a:hover{color:#ebeff4}
 .ft-links{display:flex;gap:20px}
 
+/* ── COMING SOON ─────────────────────────────────────────── */
+.cs-wrap{max-width:1100px;margin:0 auto;padding:0 24px 72px}
+.cs-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.cs-top>div p{font-size:13px;color:#aab2ba;max-width:460px;line-height:1.65;margin-top:8px}
+.cs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cs-card{background:#0d131a;border:1px solid #262f38;border-top:2px solid #f2b54a;border-radius:8px;padding:22px;transition:border-color .15s}
+.cs-card:hover{border-color:#f2b54a66}
+.cs-badge{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:#f2b54a;background:#f2b54a1a;border-radius:3px;padding:2px 6px;display:inline-block;margin-bottom:10px}
+.cs-card h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.cs-card p{font-size:12px;color:#aab2ba;line-height:1.6}
+.cs-icon{width:28px;height:28px;margin-bottom:12px;opacity:.6}
+
 /* ── RESPONSIVE ────────────────────────────────────────────── */
 @media(max-width:900px){
   .hero{grid-template-columns:1fr}
@@ -178,6 +194,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
   .feat-grid{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
   .intel-wrap{grid-template-columns:1fr}
+  .cs-grid{grid-template-columns:1fr}
   .hiw-steps{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -442,6 +459,57 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
 
 </div>
 
+<!-- ── COMING SOON ───────────────────────────────────────────────── -->
+<div class="cs-wrap">
+  <div class="cs-top">
+    <div>
+      <div class="sec-label" style="color:#f2b54a">Coming soon</div>
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:8px">From indicators to deployed detections</h2>
+      <p>Close the gap between intel and enforcement — get ready-to-deploy detection rules, lookup tables, and hunting queries generated directly from the feed.</p>
+    </div>
+    <a href="api-access.html" class="btn-p" style="flex-shrink:0;margin-top:28px">Get notified &rarr;</a>
+  </div>
+  <div class="cs-grid">
+
+    <div class="cs-card">
+      <div class="cs-icon">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2b54a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l3 3-3 3"/><path d="M13 15h3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      </div>
+      <div class="cs-badge">Coming soon</div>
+      <h4>SIEM Detection Rules</h4>
+      <p>Auto-generate Splunk SPL, Elastic KQL, QRadar AQL, Sentinel KQL, and Coralogix rules from any IOC or CVE in the feed. Paste and deploy in one step — no manual translation.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-icon">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2b54a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="cs-badge">Coming soon</div>
+      <h4>Lookup Table Export</h4>
+      <p>One-click CSV exports per IOC type, pre-formatted for Splunk lookup tables, Elastic index patterns, QRadar reference sets, and MISP feeds. Ready to import, nothing to reformat.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-icon">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2b54a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2"/><line x1="9" y1="9" x2="10" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      </div>
+      <div class="cs-badge">Coming soon</div>
+      <h4>Sigma YAML Rules</h4>
+      <p>ATT&amp;CK-mapped Sigma detection rules for every tracked offensive AI framework. Deploy across any SIEM via sigmac or detection-as-code pipelines — framework-agnostic by design.</p>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-icon">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f2b54a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <div class="cs-badge">Coming soon</div>
+      <h4>SQL Query Library</h4>
+      <p>Ready-to-run threat hunting queries for Postgres, BigQuery, Snowflake, and Athena. Search your cloud logs and data lakes for offensive AI framework activity patterns.</p>
+    </div>
+
+  </div>
+</div>
+
 <!-- ── API QUICK START ───────────────────────────────────────────── -->
 <div class="code-section">
   <div class="sec-label">API Quick Start</div>
@@ -631,7 +699,8 @@ function switchTab(btn, id) {
     document.getElementById('stat-frameworks').textContent = s.frameworks;
     var agg = data.coverage.filter(function(f){ return f.family==='agentic_offense'; }).length;
     var ai  = data.coverage.filter(function(f){ return f.family==='ai_system_attack'; }).length;
-    document.getElementById('stat-fw-sub').textContent = agg + ' agentic offense · ' + ai + ' AI system attack';
+    var withInd = data.coverage.length;
+    document.getElementById('stat-fw-sub').textContent = withInd + ' with indicators · ' + (s.frameworks - withInd) + ' pending collection';
     var pct = (agg + ai) > 0 ? Math.round(agg / (agg + ai) * 100) : 50;
     document.getElementById('stat-bar-fw').innerHTML =
       '<div class="sh" style="width:' + pct + '%"></div><div style="width:' + (100-pct) + '%;background:#b09bee"></div>';
@@ -674,7 +743,7 @@ function switchTab(btn, id) {
     }).join('');
   }
 
-  var typeHints = {domain:'DNS filter',ipv4:'IP blocklist',url:'Web proxy',sha256:'EDR / YARA',md5:'EDR / AV',sha1:'EDR',cve:'Vuln mgmt',docker:'Container sec'};
+  var typeHints = {domain:'DNS filter',ipv4:'IP blocklist',url:'Web proxy',sha256:'EDR / YARA',md5:'EDR / AV',sha1:'EDR',cve:'Vuln mgmt',docker:'Container sec',package:'Pkg manager'};
 
   function renderIntel(data) {
     var byType = data.by_type || {};
@@ -744,6 +813,14 @@ function switchTab(btn, id) {
       renderStats(data);
       renderCoverage(data);
       renderFeed(data);
+      requestAnimationFrame(function(){
+        var covPanel = document.getElementById('cov-body') && document.getElementById('cov-body').parentElement;
+        var feedBody = document.getElementById('feed-body');
+        var feedHdr  = document.querySelector('.feed-hdr');
+        if(covPanel && feedBody && feedHdr){
+          feedBody.style.maxHeight = Math.max(160, covPanel.clientHeight - feedHdr.offsetHeight) + 'px';
+        }
+      });
       renderIntel(data);
       renderCVEs(data);
       var lu = document.getElementById('last-updated');
