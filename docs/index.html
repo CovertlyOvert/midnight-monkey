@@ -378,6 +378,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
         tail -f published
         <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#78818b">masked</span>
+        <span id="feed-date" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#48bff5;margin-left:6px"></span>
       </div>
     </div>
     <div id="feed-body"><div style="padding:16px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b">loading…</div></div>
@@ -679,6 +680,13 @@ function switchTab(btn, id) {
     if (h < 24) return h + 'h ago';
     return Math.floor(h / 24) + 'd ago';
   }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var dt = new Date(iso);
+    var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()];
+    var hh = ('0'+dt.getUTCHours()).slice(-2), mi = ('0'+dt.getUTCMinutes()).slice(-2);
+    return mo + ' ' + dt.getUTCDate() + ', ' + dt.getUTCFullYear() + ' · ' + hh + ':' + mi + ' UTC';
+  }
 
   function renderStats(data) {
     var s = data.stats;
@@ -753,8 +761,10 @@ function switchTab(btn, id) {
       renderStats(data);
       renderCoverage(data);
       renderFeed(data);
-      var el = document.getElementById('last-updated');
-      if (el) el.textContent = timeAgo(data.generated_at);
+      var lu = document.getElementById('last-updated');
+      if (lu) lu.textContent = timeAgo(data.generated_at);
+      var fd = document.getElementById('feed-date');
+      if (fd) fd.textContent = fmtDate(data.generated_at);
     })
     .catch(function() { /* fail silently — don't leak error details publicly */ });
 })();

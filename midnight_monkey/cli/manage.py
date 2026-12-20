@@ -464,12 +464,14 @@ async def _stats():
 
 @cli.command("export-public")
 @click.option("--out", default=None, help="Output path (default: docs/data/stats.json relative to CWD)")
-def export_public(out: str | None):
+@click.option("--github", "push_github", is_flag=True,
+              help="Push stats.json to GitHub via API instead of writing locally (requires GITHUB_PAT env var)")
+def export_public(out: str | None, push_github: bool):
     """Export masked public stats to docs/data/stats.json for the GitHub Pages site."""
-    asyncio.run(_export_public(out))
+    asyncio.run(_export_public(out, push_github))
 
 
-async def _export_public(out: str | None):
+async def _export_public(out: str | None, push_github: bool = False):
     import json
     from midnight_monkey.api.masking import mask_value
     from midnight_monkey.database import AsyncSessionLocal
@@ -574,12 +576,81 @@ async def _export_public(out: str | None):
     else:
         out_path = Path(out)
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, indent=2, default=str))
-    click.secho(
-        f"Exported to {out_path}  ({total_pub} published indicators, {len(coverage)} frameworks)",
-        fg="green",
+    json_body = json.dumps(payload, indent=2, default=str)
+
+    if push_github:
+        _push_to_github(json_body, total_pub, len(coverage))
+    else:
+        if out is None:
+            out_path = Path("docs/data/stats.json")
+        else:
+            out_path = Path(out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json_body)
+        click.secho(
+            f"Exported to {out_path}  ({total_pub} published indicators, {len(coverage)} frameworks)",
+            fg="green",
+        )
+
+
+def _push_to_github(json_body: str, indicator_count: int, framework_count: int) -> None:
+    """Commit docs/data/stats.json to GitHub via the Contents API."""
+    import base64
+    import os
+    import urllib.request
+
+    pat = os.environ.get("GITHUB_PAT")
+    if not pat:
+        raise click.ClickException("GITHUB_PAT environment variable is required for --github push")
+
+    repo = "CovertlyOvert/midnight-monkey"
+    file_path = "docs/data/stats.json"
+    api_url = f"https://api.github.com/repos/{repo}/contents/{file_path}"
+    headers = {
+        "Authorization": f"token {pat}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "midnight-monkey-export/1.0",
+    }
+
+    # Fetch current file SHA (required for update)
+    req = urllib.request.Request(api_url, headers=headers)
+    try:
+        with urllib.request.urlopen(req) as resp:
+            current = json.loads(resp.read())
+        current_sha = current["sha"]
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            current_sha = None  # New file
+        else:
+            raise click.ClickException(f"GitHub API error fetching current file: {exc.code} {exc.reason}") from exc
+
+    encoded = base64.b64encode(json_body.encode()).decode()
+    put_body = {
+        "message": f"chore: update public stats ({indicator_count} indicators, {framework_count} frameworks)",
+        "content": encoded,
+        "committer": {"name": "midnight-monkey-bot", "email": "noreply@github.com"},
+    }
+    if current_sha:
+        put_body["sha"] = current_sha
+
+    req2 = urllib.request.Request(
+        api_url,
+        data=json.dumps(put_body).encode(),
+        headers=headers,
+        method="PUT",
     )
+    try:
+        with urllib.request.urlopen(req2) as resp:
+            result = json.loads(resp.read())
+        sha = result.get("content", {}).get("sha", "?")[:7]
+        click.secho(
+            f"Pushed to GitHub ({indicator_count} indicators, {framework_count} frameworks) sha={sha}",
+            fg="green",
+        )
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode()
+        raise click.ClickException(f"GitHub API PUT failed: {exc.code} — {body[:300]}") from exc
 
 
 if __name__ == "__main__":
