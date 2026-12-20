@@ -41,7 +41,7 @@ select.fil{padding:7px 10px;background:#0d131a;border:1px solid #262f38;border-r
 .content{max-width:1100px;margin:0 auto;padding:0 24px 72px}
 
 .family-section{margin-bottom:40px}
-.family-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border:1px solid #262f38;border-radius:8px;background:#0d131a;margin-bottom:16px;cursor:pointer}
+.family-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border:1px solid #262f38;border-radius:8px;background:#0d131a;margin-bottom:16px}
 .family-hdr-left{display:flex;align-items:center;gap:12px}
 .family-hdr-left h2{font-size:16px;font-weight:700}
 .family-hdr-left p{font-size:13px;color:#aab2ba;max-width:580px}
@@ -50,8 +50,8 @@ select.fil{padding:7px 10px;background:#0d131a;border:1px solid #262f38;border-r
 .attack-accent{border-left:3px solid #b09bee}
 
 .fw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.fw-card{padding:20px;background:#0d131a;border:1px solid #262f38;border-radius:8px}
-.fw-card:hover{border-color:#262f3888}
+.fw-card{padding:20px;background:#0d131a;border:1px solid #262f38;border-radius:8px;transition:border-color .15s}
+.fw-card:hover{border-color:#48bff530}
 .fw-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .fw-name{font-size:16px;font-weight:700}
 .badges{display:flex;gap:6px}
@@ -60,13 +60,16 @@ select.fil{padding:7px 10px;background:#0d131a;border:1px solid #262f38;border-r
 .badge-candidate{color:#f2b54a;border-color:#f2b54a55;background:#f2b54a14}
 .fw-ind-num{font-size:26px;font-weight:700;color:#ebeff4;line-height:1}
 .fw-ind-lbl{font-size:12px;color:#aab2ba;font-family:'IBM Plex Mono',monospace;margin-bottom:10px;margin-top:2px}
+.fw-ind-pending{font-size:12px;color:#48bff5;font-family:'IBM Plex Mono',monospace;margin-top:4px;margin-bottom:16px}
 .conf-bar{height:5px;border-radius:3px;background:#182029;display:flex;overflow:hidden;margin-bottom:8px}
 .ch{background:#6cd092}
 .cm{background:#f2b54a}
 .cl{background:#78818b}
 .conf-labels{display:flex;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b}
 .fw-repo{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #182029;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b}
-.no-ind{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#48bff5;margin-top:4px}
+.fw-repo a{color:#aab2ba}
+.fw-repo a:hover{color:#48bff5}
+.fw-notes{font-size:12px;color:#78818b;line-height:1.55;margin-bottom:10px}
 
 footer{border-top:1px solid #262f38;padding:18px 24px}
 .ft{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#78818b;font-family:'IBM Plex Mono',monospace}
@@ -95,129 +98,103 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
 <div class="page-top">
   <div class="page-title">
     <h1>Frameworks</h1>
-    <div class="sub">12 tracked &nbsp;·&nbsp; 956 published indicators &nbsp;<span style="color:#262f38">·</span>&nbsp; <span style="font-style:italic;color:#78818b">sample data</span></div>
+    <div class="sub" id="fw-sub">12 tracked &nbsp;·&nbsp; loading…</div>
   </div>
   <div class="filters">
     <div class="search-box">
       <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#78818b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" placeholder="Search frameworks" aria-label="Search frameworks">
+      <input type="text" id="fw-search" placeholder="Search frameworks" aria-label="Search frameworks">
     </div>
-    <select class="fil" aria-label="Filter by family">
-      <option>Family: all</option>
-      <option>Agentic Offense</option>
-      <option>AI System Attack</option>
+    <select class="fil" id="fw-family" aria-label="Filter by family">
+      <option value="">Family: all</option>
+      <option value="agentic_offense">Agentic Offense</option>
+      <option value="ai_system_attack">AI System Attack</option>
     </select>
-    <select class="fil" aria-label="Filter by status">
-      <option>Status: all</option>
-      <option>active</option>
-      <option>candidate</option>
+    <select class="fil" id="fw-status" aria-label="Filter by status">
+      <option value="">Status: all</option>
+      <option value="active">active</option>
+      <option value="candidate">candidate</option>
     </select>
   </div>
 </div>
 
-<div class="content">
+<div class="content" id="fw-content">
 
   <!-- ── AGENTIC OFFENSE ──── -->
-  <div class="family-section">
+  <div class="family-section" data-family="agentic_offense">
     <div class="family-hdr offense-accent">
       <div class="family-hdr-left">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2874c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
         <div>
           <h2>Agentic Offense</h2>
-          <p>Autonomous or semi-autonomous AI agents used to attack external systems (web apps, networks, infrastructure).</p>
+          <p>Autonomous or semi-autonomous AI agents used to attack external systems — web apps, networks, and infrastructure.</p>
         </div>
       </div>
-      <span class="family-count">6 frameworks</span>
+      <span class="family-count">4 frameworks</span>
     </div>
     <div class="fw-grid">
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="pentagi" data-status="active" data-family="agentic_offense">
         <div class="fw-card-top">
           <span class="fw-name">PentAGI</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">142</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:43%"></div><div class="cm" style="width:38%"></div><div class="cl" style="width:19%"></div></div>
-        <div class="conf-labels"><span>high 61</span><span>med 54</span><span>low 27</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Fully autonomous AI agent for penetration testing. Uses Claude, GPT-4, and open models. Active development with 36k+ stars.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/vxcontrol/pentagi" target="_blank" rel="noopener noreferrer">vxcontrol/pentagi</a>
         </div>
       </div>
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="agentic-security" data-status="active" data-family="agentic_offense">
         <div class="fw-card-top">
-          <span class="fw-name">HexStrike AI</span>
+          <span class="fw-name">Agentic Security</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">118</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:41%"></div><div class="cm" style="width:40%"></div><div class="cl" style="width:19%"></div></div>
-        <div class="conf-labels"><span>high 49</span><span>med 47</span><span>low 22</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">AI-powered vulnerability scanner orchestrating LLM agents to probe web apps. Fuzzing and injection testing against OWASP targets.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/msoedov/agentic_security" target="_blank" rel="noopener noreferrer">msoedov/agentic_security</a>
         </div>
       </div>
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="autogpt" data-status="active" data-family="agentic_offense">
         <div class="fw-card-top">
-          <span class="fw-name">CAI</span>
+          <span class="fw-name">AutoGPT</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">64</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:34%"></div><div class="cm" style="width:45%"></div><div class="cl" style="width:21%"></div></div>
-        <div class="conf-labels"><span>high 22</span><span>med 29</span><span>low 13</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">General-purpose LLM agent framework documented in multiple threat reports as infrastructure for autonomous attack chains.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener noreferrer">Significant-Gravitas/AutoGPT</a>
         </div>
       </div>
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="reconaizer" data-status="active" data-family="agentic_offense">
         <div class="fw-card-top">
-          <span class="fw-name">PentestGPT</span>
+          <span class="fw-name">ReconAIzer</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">57</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:32%"></div><div class="cm" style="width:45%"></div><div class="cl" style="width:23%"></div></div>
-        <div class="conf-labels"><span>high 18</span><span>med 26</span><span>low 13</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Burp Suite extension using OpenAI GPT for active recon — subdomain enumeration, endpoint discovery, and parameter fuzzing.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
-        </div>
-      </div>
-
-      <div class="fw-card">
-        <div class="fw-card-top">
-          <span class="fw-name">Strix</span>
-          <div class="badges"><span class="badge badge-candidate">candidate</span></div>
-        </div>
-        <div class="fw-ind-num">38</div>
-        <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:24%"></div><div class="cm" style="width:47%"></div><div class="cl" style="width:29%"></div></div>
-        <div class="conf-labels"><span>high 9</span><span>med 18</span><span>low 11</span></div>
-        <div class="fw-repo">
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
-        </div>
-      </div>
-
-      <div class="fw-card">
-        <div class="fw-card-top">
-          <span class="fw-name">Villager</span>
-          <div class="badges"><span class="badge badge-candidate">candidate</span></div>
-        </div>
-        <div class="fw-ind-num">29</div>
-        <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:24%"></div><div class="cm" style="width:41%"></div><div class="cl" style="width:35%"></div></div>
-        <div class="conf-labels"><span>high 7</span><span>med 12</span><span>low 10</span></div>
-        <div class="fw-repo">
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/hisxo/ReconAIzer" target="_blank" rel="noopener noreferrer">hisxo/ReconAIzer</a>
         </div>
       </div>
 
@@ -225,103 +202,144 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
   </div>
 
   <!-- ── AI SYSTEM ATTACK ──── -->
-  <div class="family-section">
+  <div class="family-section" data-family="ai_system_attack">
     <div class="family-hdr attack-accent">
       <div class="family-hdr-left">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b09bee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b09bee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><path d="M12 17h.01"/></svg>
         <div>
           <h2>AI System Attack</h2>
-          <p>Tooling that attacks AI/LLM systems (jailbreak, prompt injection, model extraction, data poisoning).</p>
+          <p>Tools that attack AI and LLM systems — jailbreaking, prompt injection, poisoning, and adversarial probing.</p>
         </div>
       </div>
-      <span class="family-count">6 frameworks</span>
+      <span class="family-count">8 frameworks</span>
     </div>
     <div class="fw-grid">
 
-      <div class="fw-card">
-        <div class="fw-card-top">
-          <span class="fw-name">garak</span>
-          <div class="badges"><span class="badge badge-active">active</span></div>
-        </div>
-        <div class="fw-ind-num">96</div>
-        <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:46%"></div><div class="cm" style="width:37%"></div><div class="cl" style="width:17%"></div></div>
-        <div class="conf-labels"><span>high 44</span><span>med 36</span><span>low 16</span></div>
-        <div class="fw-repo">
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
-        </div>
-      </div>
-
-      <div class="fw-card">
-        <div class="fw-card-top">
-          <span class="fw-name">PyRIT</span>
-          <div class="badges"><span class="badge badge-active">active</span></div>
-        </div>
-        <div class="fw-ind-num">71</div>
-        <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:44%"></div><div class="cm" style="width:39%"></div><div class="cl" style="width:17%"></div></div>
-        <div class="conf-labels"><span>high 31</span><span>med 28</span><span>low 12</span></div>
-        <div class="fw-repo">
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
-        </div>
-      </div>
-
-      <div class="fw-card">
+      <div class="fw-card" data-slug="promptfoo" data-status="active" data-family="ai_system_attack">
         <div class="fw-card-top">
           <span class="fw-name">promptfoo</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">41</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:29%"></div><div class="cm" style="width:46%"></div><div class="cl" style="width:25%"></div></div>
-        <div class="conf-labels"><span>high 12</span><span>med 19</span><span>low 10</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">LLM testing and red-teaming framework with 200+ built-in jailbreak strategies and prompt injection detection. CI/CD integration.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener noreferrer">promptfoo/promptfoo</a>
         </div>
       </div>
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="garak" data-status="active" data-family="ai_system_attack">
         <div class="fw-card-top">
-          <span class="fw-name">Agentic Security</span>
+          <span class="fw-name">garak</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">34</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:32%"></div><div class="cm" style="width:44%"></div><div class="cl" style="width:24%"></div></div>
-        <div class="conf-labels"><span>high 11</span><span>med 15</span><span>low 8</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">LLM vulnerability scanner by NVIDIA. Probe-based architecture tests for jailbreaks, prompt injection, data leakage, and hallucination.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">NVIDIA/garak</a>
         </div>
       </div>
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="pyrit" data-status="active" data-family="ai_system_attack">
         <div class="fw-card-top">
-          <span class="fw-name">FuzzyAI</span>
+          <span class="fw-name">PyRIT</span>
           <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="fw-ind-num">33</div>
+        <div class="fw-ind-num fw-count">—</div>
         <div class="fw-ind-lbl">published indicators</div>
-        <div class="conf-bar"><div class="ch" style="width:30%"></div><div class="cm" style="width:49%"></div><div class="cl" style="width:21%"></div></div>
-        <div class="conf-labels"><span>high 10</span><span>med 16</span><span>low 7</span></div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Python Risk Identification Toolkit for GenAI by Microsoft/Azure. Multi-turn attacks, jailbreaks, and prompt injection adversarial probing.</p>
         <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/Azure/PyRIT" target="_blank" rel="noopener noreferrer">Azure/PyRIT</a>
         </div>
       </div>
 
-      <div class="fw-card">
+      <div class="fw-card" data-slug="purple-llama" data-status="active" data-family="ai_system_attack">
         <div class="fw-card-top">
-          <span class="fw-name" style="color:#aab2ba">spikee</span>
-          <div class="badges"><span class="badge badge-candidate">candidate</span></div>
+          <span class="fw-name">PurpleLlama</span>
+          <div class="badges"><span class="badge badge-active">active</span></div>
         </div>
-        <div class="no-ind">● No indicators yet — collectors run every 6 hours.</div>
-        <div class="fw-repo" style="margin-top:16px;padding-top:12px">
+        <div class="fw-ind-num fw-count">—</div>
+        <div class="fw-ind-lbl">published indicators</div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Meta's open source LLM safety and red-team toolkit. Includes CyberSecEval for measuring LLM cybersecurity capabilities and insecure code generation risks.</p>
+        <div class="fw-repo">
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          has repo
+          <a href="https://github.com/meta-llama/PurpleLlama" target="_blank" rel="noopener noreferrer">meta-llama/PurpleLlama</a>
+        </div>
+      </div>
+
+      <div class="fw-card" data-slug="vigil-llm" data-status="active" data-family="ai_system_attack">
+        <div class="fw-card-top">
+          <span class="fw-name">Vigil LLM</span>
+          <div class="badges"><span class="badge badge-active">active</span></div>
+        </div>
+        <div class="fw-ind-num fw-count">—</div>
+        <div class="fw-ind-lbl">published indicators</div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">LLM prompt injection and jailbreak detection library — scanner and server for detecting adversarial inputs against LLM applications.</p>
+        <div class="fw-repo">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <a href="https://github.com/deadbits/vigil-llm" target="_blank" rel="noopener noreferrer">deadbits/vigil-llm</a>
+        </div>
+      </div>
+
+      <div class="fw-card" data-slug="rebuff" data-status="active" data-family="ai_system_attack">
+        <div class="fw-card-top">
+          <span class="fw-name">Rebuff</span>
+          <div class="badges"><span class="badge badge-active">active</span></div>
+        </div>
+        <div class="fw-ind-num fw-count">—</div>
+        <div class="fw-ind-lbl">published indicators</div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Prompt injection defense framework by ProtectAI. Uses heuristics, vector DB similarity, and canary tokens to detect and prevent injection attacks.</p>
+        <div class="fw-repo">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <a href="https://github.com/protectai/rebuff" target="_blank" rel="noopener noreferrer">protectai/rebuff</a>
+        </div>
+      </div>
+
+      <div class="fw-card" data-slug="dreadnode-sdk" data-status="active" data-family="ai_system_attack">
+        <div class="fw-card-top">
+          <span class="fw-name">Dreadnode SDK</span>
+          <div class="badges"><span class="badge badge-active">active</span></div>
+        </div>
+        <div class="fw-ind-num fw-count">—</div>
+        <div class="fw-ind-lbl">published indicators</div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Adversarial AI security SDK. Maps attacks to MITRE ATLAS techniques. Used by security researchers for structured AI red-teaming.</p>
+        <div class="fw-repo">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <a href="https://github.com/dreadnode/sdk" target="_blank" rel="noopener noreferrer">dreadnode/sdk</a>
+        </div>
+      </div>
+
+      <div class="fw-card" data-slug="dreadnode-rigging" data-status="active" data-family="ai_system_attack">
+        <div class="fw-card-top">
+          <span class="fw-name">Dreadnode Rigging</span>
+          <div class="badges"><span class="badge badge-active">active</span></div>
+        </div>
+        <div class="fw-ind-num fw-count">—</div>
+        <div class="fw-ind-lbl">published indicators</div>
+        <div class="conf-bar fw-bar"></div>
+        <div class="conf-labels fw-labels"></div>
+        <p class="fw-notes" style="margin-top:10px">Lightweight LLM interaction and manipulation framework by Dreadnode. Used for structured adversarial prompting and AI security research.</p>
+        <div class="fw-repo">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C5.1 3.5 4 3.8 4 3.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 2.6 10c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          <a href="https://github.com/dreadnode/rigging" target="_blank" rel="noopener noreferrer">dreadnode/rigging</a>
         </div>
       </div>
 
@@ -344,6 +362,92 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  /* Load live counts from stats.json and overlay onto the static cards */
+  fetch('data/stats.json')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var totalInd = (data.stats && data.stats.indicators && data.stats.indicators.total) || 0;
+      var withInd  = (data.coverage || []).length;
+
+      /* Update subtitle */
+      var sub = document.getElementById('fw-sub');
+      if(sub) sub.textContent = '12 tracked · ' + totalInd.toLocaleString() + ' published indicators · ' + withInd + ' with indicators';
+
+      /* Build slug → coverage lookup */
+      var bySlug = {};
+      (data.coverage || []).forEach(function(c){ bySlug[c.slug] = c; });
+
+      /* Update each card */
+      document.querySelectorAll('.fw-card[data-slug]').forEach(function(card){
+        var slug = card.getAttribute('data-slug');
+        var cov  = bySlug[slug];
+        var countEl  = card.querySelector('.fw-count');
+        var barEl    = card.querySelector('.fw-bar');
+        var labelsEl = card.querySelector('.fw-labels');
+
+        if(cov && cov.total > 0){
+          if(countEl) countEl.textContent = cov.total.toLocaleString();
+          var tot = cov.total;
+          var hp = Math.round((cov.high / tot) * 100);
+          var mp = Math.round((cov.med  / tot) * 100);
+          var lp = 100 - hp - mp;
+          if(barEl) barEl.innerHTML =
+            '<div class="ch" style="width:' + hp + '%"></div>' +
+            '<div class="cm" style="width:' + mp + '%"></div>' +
+            '<div class="cl" style="width:' + lp + '%"></div>';
+          if(labelsEl) labelsEl.innerHTML =
+            '<span>high ' + cov.high + '</span>' +
+            '<span>med '  + cov.med  + '</span>' +
+            '<span>low '  + cov.low  + '</span>';
+        } else {
+          /* Pending collection */
+          if(countEl){ countEl.style.color = '#78818b'; countEl.textContent = '0'; }
+          if(barEl)    barEl.innerHTML = '<div class="cl" style="width:100%"></div>';
+          if(labelsEl) labelsEl.innerHTML = '<span style="color:#48bff5">pending collection</span>';
+        }
+      });
+    })
+    .catch(function(){
+      var sub = document.getElementById('fw-sub');
+      if(sub) sub.textContent = '12 tracked';
+    });
+
+  /* Search + filter */
+  var searchEl  = document.getElementById('fw-search');
+  var familyEl  = document.getElementById('fw-family');
+  var statusEl  = document.getElementById('fw-status');
+
+  function applyFilters(){
+    var q  = (searchEl ? searchEl.value.toLowerCase() : '');
+    var fam = (familyEl ? familyEl.value : '');
+    var sta = (statusEl ? statusEl.value : '');
+
+    document.querySelectorAll('.fw-card').forEach(function(card){
+      var name   = (card.querySelector('.fw-name') || {}).textContent || '';
+      var notes  = (card.querySelector('.fw-notes') || {}).textContent || '';
+      var cfam   = card.getAttribute('data-family') || '';
+      var csta   = card.getAttribute('data-status') || '';
+      var matchQ = !q || name.toLowerCase().includes(q) || notes.toLowerCase().includes(q);
+      var matchF = !fam || cfam === fam;
+      var matchS = !sta || csta === sta;
+      card.style.display = (matchQ && matchF && matchS) ? '' : 'none';
+    });
+
+    /* Hide empty family sections */
+    document.querySelectorAll('.family-section').forEach(function(sec){
+      var visible = sec.querySelectorAll('.fw-card:not([style*="display: none"])').length;
+      sec.style.display = visible ? '' : 'none';
+    });
+  }
+
+  if(searchEl) searchEl.addEventListener('input', applyFilters);
+  if(familyEl) familyEl.addEventListener('change', applyFilters);
+  if(statusEl) statusEl.addEventListener('change', applyFilters);
+})();
+</script>
 
 </body>
 </html>
