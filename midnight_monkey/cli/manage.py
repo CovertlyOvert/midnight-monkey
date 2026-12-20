@@ -458,5 +458,129 @@ async def _stats():
     click.echo(f"  Review queue pending:  {queue_count}\n")
 
 
+
+
+# ── export-public ─────────────────────────────────────────────────────────────
+
+@cli.command("export-public")
+@click.option("--out", default=None, help="Output path (default: docs/data/stats.json relative to CWD)")
+def export_public(out: str | None):
+    """Export masked public stats to docs/data/stats.json for the GitHub Pages site."""
+    asyncio.run(_export_public(out))
+
+
+async def _export_public(out: str | None):
+    import json
+    from midnight_monkey.api.masking import mask_value
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.models.db import Framework, Indicator, RawDocument
+    from sqlalchemy import case, func, select
+
+    HIGH = 75
+    MED = 50
+
+    async with AsyncSessionLocal() as db:
+        fw_count = (await db.execute(select(func.count()).select_from(Framework))).scalar_one()
+        doc_count = (await db.execute(select(func.count()).select_from(RawDocument))).scalar_one()
+
+        total_pub = (await db.execute(
+            select(func.count()).where(Indicator.status == "published")
+        )).scalar_one()
+        high_pub = (await db.execute(
+            select(func.count()).where(Indicator.status == "published", Indicator.confidence >= HIGH)
+        )).scalar_one()
+        med_pub = (await db.execute(
+            select(func.count()).where(
+                Indicator.status == "published",
+                Indicator.confidence >= MED,
+                Indicator.confidence < HIGH,
+            )
+        )).scalar_one()
+        low_pub = (await db.execute(
+            select(func.count()).where(
+                Indicator.status == "published",
+                Indicator.confidence < MED,
+            )
+        )).scalar_one()
+
+        fw_rows = (await db.execute(
+            select(
+                Framework.slug,
+                Framework.name,
+                Framework.family,
+                func.count(Indicator.id).label("total"),
+                func.sum(case((Indicator.confidence >= HIGH, 1), else_=0)).label("high"),
+                func.sum(case(
+                    ((Indicator.confidence >= MED) & (Indicator.confidence < HIGH), 1),
+                    else_=0,
+                )).label("med"),
+                func.sum(case((Indicator.confidence < MED, 1), else_=0)).label("low"),
+            )
+            .join(Indicator, (Indicator.framework_id == Framework.id) & (Indicator.status == "published"))
+            .group_by(Framework.slug, Framework.name, Framework.family)
+            .order_by(func.count(Indicator.id).desc())
+        )).all()
+
+        feed_rows = (await db.execute(
+            select(Indicator, Framework.name.label("fw_name"))
+            .outerjoin(Framework, Indicator.framework_id == Framework.id)
+            .where(Indicator.status == "published")
+            .order_by(Indicator.last_seen.desc().nullslast())
+            .limit(50)
+        )).all()
+
+    coverage = [
+        {
+            "slug": r.slug,
+            "name": r.name,
+            "family": r.family,
+            "total": r.total,
+            "high": int(r.high or 0),
+            "med": int(r.med or 0),
+            "low": int(r.low or 0),
+        }
+        for r in fw_rows
+    ]
+
+    feed = []
+    for ind, fw_name in feed_rows:
+        ts = ind.last_seen or ind.first_seen
+        feed.append({
+            "ts": ts.isoformat() if ts else None,
+            "type": ind.type,
+            "value_masked": mask_value(ind.value, ind.type),
+            "confidence": ind.confidence,
+            "framework": fw_name,
+        })
+
+    payload = {
+        "generated_at": datetime.now(UTC).isoformat(),
+        "stats": {
+            "frameworks": fw_count,
+            "indicators": {
+                "total": total_pub,
+                "high": high_pub,
+                "med": med_pub,
+                "low": low_pub,
+            },
+            "source_docs": doc_count,
+        },
+        "coverage": coverage,
+        "feed": feed,
+    }
+
+    if out is None:
+        out_path = Path("docs/data/stats.json")
+    else:
+        out_path = Path(out)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2, default=str))
+    click.secho(
+        f"Exported to {out_path}  ({total_pub} published indicators, {len(coverage)} frameworks)",
+        fg="green",
+    )
+
+
 if __name__ == "__main__":
     cli()

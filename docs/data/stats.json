@@ -1,0 +1,385 @@
+{
+  "generated_at": "2026-12-20T05:35:27.589430+00:00",
+  "stats": {
+    "frameworks": 13,
+    "indicators": {
+      "total": 92,
+      "high": 92,
+      "med": 0,
+      "low": 0
+    },
+    "source_docs": 222
+  },
+  "coverage": [
+    {
+      "slug": "artex",
+      "name": "ARTEX",
+      "family": "agentic_offense",
+      "total": 6,
+      "high": 6,
+      "med": 0,
+      "low": 0
+    },
+    {
+      "slug": "pentagi",
+      "name": "PentAGI",
+      "family": "agentic_offense",
+      "total": 1,
+      "high": 1,
+      "med": 0,
+      "low": 0
+    }
+  ],
+  "feed": [
+    {
+      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "type": "domain",
+      "value_masked": "***.bd",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "type": "domain",
+      "value_masked": "***.bb",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "type": "cve",
+      "value_masked": "CVE-2026-105519",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "type": "domain",
+      "value_masked": "***.bt",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "type": "cve",
+      "value_masked": "CVE-2026-142748",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "sha256",
+      "value_masked": "e1d16fb6****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "sha256",
+      "value_masked": "dfd5cb91****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "sha256",
+      "value_masked": "2af7b513****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "url",
+      "value_masked": "http://ai104xrppc.smartrelease.jp/***",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "sha256",
+      "value_masked": "c215f5a8****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "docker",
+      "value_masked": "ai104x****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "sha256",
+      "value_masked": "5e83b384****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "sha256",
+      "value_masked": "45bb8d1a****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "domain",
+      "value_masked": "***.smartrelease.jp",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "type": "domain",
+      "value_masked": "***.ba",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:24:25.433042+00:00",
+      "type": "cve",
+      "value_masked": "CVE-2026-145705",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:27.399156+00:00",
+      "type": "domain",
+      "value_masked": "***.app",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:27.399156+00:00",
+      "type": "domain",
+      "value_masked": "***.site",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "type": "sha256",
+      "value_masked": "9c70b61a****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "type": "domain",
+      "value_masked": "***.xyz",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "type": "ipv4",
+      "value_masked": "2.26.80.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "type": "ipv4",
+      "value_masked": "78.47.123.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "7524fcf3****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "b45ba4a1****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "ee782d99****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "c12651f2****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "f96cab94****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "8c172c42****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "5b43284e****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "bdbbe28c****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "393d2f9f****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "ff4ec1cc****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "1e94b4d5****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "b64997b5****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "ca512d73****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "2035d4fd****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "2d382bd5****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "288ec3ce****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "be30ca3f****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "7b4d5c4a****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "efff67d3****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "docker",
+      "value_masked": "mail.c****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "docker",
+      "value_masked": "mail.c****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "sha256",
+      "value_masked": "4b2097d8****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "ipv4",
+      "value_masked": "8.210.69.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "ipv4",
+      "value_masked": "8.210.203.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "ipv4",
+      "value_masked": "47.239.64.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "ipv4",
+      "value_masked": "8.210.20.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "ipv4",
+      "value_masked": "47.238.130.*",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "type": "ipv4",
+      "value_masked": "47.238.75.*",
+      "confidence": 82,
+      "framework": null
+    }
+  ]
+}

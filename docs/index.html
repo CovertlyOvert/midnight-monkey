@@ -289,19 +289,19 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
 <!-- ── STATS ─────────────────────────────────────────────────────── -->
 <div class="stats-wrap">
   <div class="stat-card">
-    <div class="stat-num" style="color:#ebeff4">12</div>
+    <div class="stat-num" id="stat-frameworks" style="color:#ebeff4">—</div>
     <div class="stat-lbl">frameworks tracked</div>
-    <div class="stat-sub">6 agentic offense · 6 AI system attack</div>
-    <div class="stat-bar"><div class="stat-bar-seg sh" style="width:50%"></div><div class="stat-bar-seg" style="width:50%;background:#b09bee"></div></div>
+    <div class="stat-sub" id="stat-fw-sub">loading…</div>
+    <div class="stat-bar" id="stat-bar-fw"><div style="width:100%;background:#182029"></div></div>
   </div>
   <div class="stat-card">
-    <div class="stat-num" style="color:#6cd092">956</div>
+    <div class="stat-num" id="stat-indicators" style="color:#6cd092">—</div>
     <div class="stat-lbl">published indicators</div>
-    <div class="stat-sub">high 363 · medium 401 · low 192 <span style="color:#262f38">·</span> <span style="font-style:italic">sample dist.</span></div>
-    <div class="stat-bar"><div class="stat-bar-seg sh" style="width:38%"></div><div class="stat-bar-seg sm" style="width:42%"></div><div class="stat-bar-seg sl" style="width:20%"></div></div>
+    <div class="stat-sub" id="stat-ind-sub">loading…</div>
+    <div class="stat-bar" id="stat-bar-ind"><div style="width:100%;background:#182029"></div></div>
   </div>
   <div class="stat-card">
-    <div class="stat-num" style="color:#f2874c">261</div>
+    <div class="stat-num" id="stat-docs" style="color:#f2874c">—</div>
     <div class="stat-lbl">source documents</div>
     <div class="stat-sub">GitHub repos, RSS, advisories</div>
     <div class="stat-bar"><div class="stat-bar-seg sh" style="width:68%;background:#48bff5"></div><div class="stat-bar-seg" style="width:32%;background:#182029"></div></div>
@@ -365,21 +365,10 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
         &nbsp;
         <span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#78818b;margin-right:4px"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b">low</span>
         &nbsp;
-        <span class="sample-tag">sample</span>
+        <span id="last-updated" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#78818b"></span>
       </span>
     </div>
-    <div class="cov-row"><span class="cov-fw">PentAGI</span><div class="cov-bar"><div class="ch" style="width:43%"></div><div class="cm" style="width:38%"></div><div class="cl" style="width:19%"></div></div><span class="cov-n">142</span></div>
-    <div class="cov-row"><span class="cov-fw">HexStrike AI</span><div class="cov-bar" style="max-width:83%"><div class="ch" style="width:41%"></div><div class="cm" style="width:40%"></div><div class="cl" style="width:19%"></div></div><span class="cov-n">118</span></div>
-    <div class="cov-row"><span class="cov-fw">garak</span><div class="cov-bar" style="max-width:68%"><div class="ch" style="width:46%"></div><div class="cm" style="width:37%"></div><div class="cl" style="width:17%"></div></div><span class="cov-n">96</span></div>
-    <div class="cov-row"><span class="cov-fw">PyRIT</span><div class="cov-bar" style="max-width:50%"><div class="ch" style="width:44%"></div><div class="cm" style="width:39%"></div><div class="cl" style="width:17%"></div></div><span class="cov-n">71</span></div>
-    <div class="cov-row"><span class="cov-fw">CAI</span><div class="cov-bar" style="max-width:45%"><div class="ch" style="width:34%"></div><div class="cm" style="width:45%"></div><div class="cl" style="width:21%"></div></div><span class="cov-n">64</span></div>
-    <div class="cov-row"><span class="cov-fw">PentestGPT</span><div class="cov-bar" style="max-width:40%"><div class="ch" style="width:32%"></div><div class="cm" style="width:45%"></div><div class="cl" style="width:23%"></div></div><span class="cov-n">57</span></div>
-    <div class="cov-row"><span class="cov-fw">promptfoo</span><div class="cov-bar" style="max-width:29%"><div class="ch" style="width:29%"></div><div class="cm" style="width:46%"></div><div class="cl" style="width:25%"></div></div><span class="cov-n">41</span></div>
-    <div class="cov-row"><span class="cov-fw">Strix</span><div class="cov-bar" style="max-width:27%"><div class="ch" style="width:24%"></div><div class="cm" style="width:47%"></div><div class="cl" style="width:29%"></div></div><span class="cov-n">38</span></div>
-    <div class="cov-row"><span class="cov-fw">Agentic Security</span><div class="cov-bar" style="max-width:24%"><div class="ch" style="width:32%"></div><div class="cm" style="width:44%"></div><div class="cl" style="width:24%"></div></div><span class="cov-n">34</span></div>
-    <div class="cov-row"><span class="cov-fw">FuzzyAI</span><div class="cov-bar" style="max-width:23%"><div class="ch" style="width:30%"></div><div class="cm" style="width:49%"></div><div class="cl" style="width:21%"></div></div><span class="cov-n">33</span></div>
-    <div class="cov-row"><span class="cov-fw">Villager</span><div class="cov-bar" style="max-width:20%"><div class="ch" style="width:24%"></div><div class="cm" style="width:41%"></div><div class="cl" style="width:35%"></div></div><span class="cov-n">29</span></div>
-    <div class="cov-row"><span class="cov-fw" style="color:#78818b">spikee</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#48bff5;background:#48bff514;border:1px solid #48bff533;border-radius:3px;padding:1px 5px;margin-right:4px">● collecting</span><span class="cov-n">6</span></div>
+    <div id="cov-body"><div style="padding:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b">loading…</div></div>
   </div>
 
   <!-- live feed -->
@@ -388,20 +377,10 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
       <div class="feed-hdr-left">
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#48bff5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
         tail -f published
-        <span class="sample-tag">sample, masked</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#78818b">masked</span>
       </div>
-      <span class="feed-pause">pause</span>
     </div>
-    <div class="feed-row"><span class="feed-time">04:21:18</span><span class="feed-type">ipv4</span><span class="feed-val">203.0.***.***</span><span class="sc-h">81</span></div>
-    <div class="feed-row"><span class="feed-time">04:20:11</span><span class="feed-type">domain</span><span class="feed-val">rel.*********</span><span class="sc-l">44</span></div>
-    <div class="feed-row"><span class="feed-time">04:20:04</span><span class="feed-type">ipv4</span><span class="feed-val">198.51.***.***</span><span class="sc-m">57</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:57</span><span class="feed-type">url</span><span class="feed-val">hxxp://*******</span><span class="sc-h">78</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:50</span><span class="feed-type">sha1</span><span class="feed-val">da39a3ee***</span><span class="sc-h">91</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:43</span><span class="feed-type">ipv4</span><span class="feed-val">192.0.***.***</span><span class="sc-m">62</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:36</span><span class="feed-type">domain</span><span class="feed-val">c2.***.*****</span><span class="sc-h">86</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:29</span><span class="feed-type">ipv4</span><span class="feed-val">198.51.***.***</span><span class="sc-h">92</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:22</span><span class="feed-type">domain</span><span class="feed-val">api.*******</span><span class="sc-m">73</span></div>
-    <div class="feed-row"><span class="feed-time">04:19:15</span><span class="feed-type">ipv4</span><span class="feed-val">192.0.***.***</span><span class="sc-l">35</span></div>
+    <div id="feed-body"><div style="padding:16px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b">loading…</div></div>
   </div>
 </div>
 
@@ -412,7 +391,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
       <div class="sec-label" style="margin-bottom:4px">Coverage</div>
       <h2>Technique heatmap</h2>
     </div>
-    <span class="hm-note">call number = frameworks using the technique (sample)</span>
+    <span class="hm-note">call number = frameworks using the technique</span>
   </div>
   <div class="heatmap-grid">
     <!-- ATT&CK: Reconnaissance -->
@@ -687,6 +666,98 @@ function switchTab(btn, id) {
   btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
   document.getElementById(id).classList.add('active');
 }
+
+(function () {
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function scoreClass(c) { if (c == null) return 'sc-l'; if (c >= 75) return 'sc-h'; if (c >= 50) return 'sc-m'; return 'sc-l'; }
+  function timeAgo(iso) {
+    if (!iso) return '';
+    var d = Date.now() - new Date(iso).getTime(), m = Math.floor(d / 60000);
+    if (m < 2) return 'just now';
+    if (m < 60) return m + 'm ago';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + 'h ago';
+    return Math.floor(h / 24) + 'd ago';
+  }
+
+  function renderStats(data) {
+    var s = data.stats;
+    var total = s.indicators.total || 0;
+
+    document.getElementById('stat-frameworks').textContent = s.frameworks;
+    var agg = data.coverage.filter(function(f){ return f.family==='agentic_offense'; }).length;
+    var ai  = data.coverage.filter(function(f){ return f.family==='ai_system_attack'; }).length;
+    document.getElementById('stat-fw-sub').textContent = agg + ' agentic offense · ' + ai + ' AI system attack';
+    var pct = (agg + ai) > 0 ? Math.round(agg / (agg + ai) * 100) : 50;
+    document.getElementById('stat-bar-fw').innerHTML =
+      '<div class="sh" style="width:' + pct + '%"></div><div style="width:' + (100-pct) + '%;background:#b09bee"></div>';
+
+    document.getElementById('stat-indicators').textContent = total;
+    var h = s.indicators.high, m = s.indicators.med, l = s.indicators.low;
+    document.getElementById('stat-ind-sub').textContent = 'high ' + h + ' · medium ' + m + ' · low ' + l;
+    var hp = total > 0 ? Math.round(h/total*100) : 0;
+    var mp = total > 0 ? Math.round(m/total*100) : 0;
+    var lp = 100 - hp - mp;
+    document.getElementById('stat-bar-ind').innerHTML =
+      '<div class="sh" style="width:' + hp + '%"></div><div class="sm" style="width:' + mp + '%"></div><div class="sl" style="width:' + lp + '%"></div>';
+
+    document.getElementById('stat-docs').textContent = s.source_docs;
+  }
+
+  function renderCoverage(data) {
+    var list = data.coverage;
+    var el = document.getElementById('cov-body');
+    if (!list.length) {
+      el.innerHTML = '<div style="padding:20px;font-family:IBM Plex Mono,monospace;font-size:11px;color:#78818b">No published indicators yet.</div>';
+      return;
+    }
+    var maxT = list[0].total;
+    el.innerHTML = list.map(function(fw) {
+      var pct = maxT > 0 ? Math.max(Math.round(fw.total / maxT * 100), 8) : 8;
+      var hp = fw.total > 0 ? Math.round(fw.high / fw.total * 100) : 33;
+      var mp = fw.total > 0 ? Math.round(fw.med  / fw.total * 100) : 33;
+      var lp = 100 - hp - mp;
+      return '<div class="cov-row">' +
+        '<span class="cov-fw">' + esc(fw.name) + '</span>' +
+        '<div class="cov-bar" style="max-width:' + pct + '%">' +
+          '<div class="ch" style="width:' + hp + '%"></div>' +
+          '<div class="cm" style="width:' + mp + '%"></div>' +
+          '<div class="cl" style="width:' + lp + '%"></div>' +
+        '</div>' +
+        '<span class="cov-n">' + fw.total + '</span>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderFeed(data) {
+    var list = data.feed.slice(0, 20);
+    var el = document.getElementById('feed-body');
+    if (!list.length) {
+      el.innerHTML = '<div style="padding:16px 14px;font-family:IBM Plex Mono,monospace;font-size:11px;color:#78818b">No indicators published yet.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function(item) {
+      var ts = item.ts ? new Date(item.ts).toLocaleTimeString('en-GB', {hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '--:--:--';
+      return '<div class="feed-row">' +
+        '<span class="feed-time">' + ts + '</span>' +
+        '<span class="feed-type">' + esc(item.type) + '</span>' +
+        '<span class="feed-val">' + esc(item.value_masked) + '</span>' +
+        '<span class="' + scoreClass(item.confidence) + '">' + (item.confidence != null ? item.confidence : '?') + '</span>' +
+        '</div>';
+    }).join('');
+  }
+
+  fetch('data/stats.json?_=' + Date.now())
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(data) {
+      renderStats(data);
+      renderCoverage(data);
+      renderFeed(data);
+      var el = document.getElementById('last-updated');
+      if (el) el.textContent = timeAgo(data.generated_at);
+    })
+    .catch(function() { /* fail silently — don't leak error details publicly */ });
+})();
 </script>
 </body>
 </html>
