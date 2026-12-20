@@ -92,6 +92,11 @@ header{position:sticky;top:0;z-index:100;background:#070c11cc;backdrop-filter:bl
 .feed-pause{font-size:10px;padding:2px 7px;border:1px solid #262f38;border-radius:3px;color:#78818b}
 .feed-row{display:flex;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid #182029;font-family:'IBM Plex Mono',monospace;font-size:11px}
 .feed-row:last-child{border-bottom:0}
+#feed-body{max-height:360px;overflow-y:auto}
+#feed-body::-webkit-scrollbar{width:4px}
+#feed-body::-webkit-scrollbar-track{background:transparent}
+#feed-body::-webkit-scrollbar-thumb{background:#262f38;border-radius:2px}
+#feed-body::-webkit-scrollbar-thumb:hover{background:#48bff540}
 .feed-time{color:#78818b;min-width:48px}
 .feed-type{color:#aab2ba;min-width:46px}
 .feed-val{flex:1;color:#c8ced5}
@@ -716,7 +721,7 @@ function switchTab(btn, id) {
   }
 
   function renderFeed(data) {
-    var list = data.feed.slice(0, 20);
+    var list = data.feed.slice(0, 50);
     var el = document.getElementById('feed-body');
     if (!list.length) {
       el.innerHTML = '<div style="padding:16px 14px;font-family:IBM Plex Mono,monospace;font-size:11px;color:#78818b">No indicators published yet.</div>';
