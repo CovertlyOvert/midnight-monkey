@@ -703,5 +703,112 @@ def _push_to_github(json_body: str, indicator_count: int, framework_count: int) 
         raise click.ClickException(f"GitHub API PUT failed: {exc.code} — {body[:300]}") from exc
 
 
+# ── list-iocs ─────────────────────────────────────────────────────────────────
+
+@cli.command("list-iocs")
+@click.option("--limit", default=50, show_default=True, help="Max rows to return")
+@click.option("--type", "ioc_type", default=None,
+              help="Filter by type: domain, ipv4, url, sha256, sha1, md5, cve, docker, package")
+@click.option("--min-confidence", type=int, default=0, show_default=True,
+              help="Minimum confidence score (0–100)")
+@click.option("--framework", default=None,
+              help="Filter by framework slug or name (partial, case-insensitive)")
+@click.option("--status", default="published", show_default=True,
+              help="Indicator status: published | review | pending | suppressed")
+@click.option("--format", "fmt", type=click.Choice(["table", "csv", "json"]),
+              default="table", show_default=True, help="Output format")
+def list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
+              framework: str | None, status: str, fmt: str):
+    """List collected indicators of compromise.
+
+    Examples:
+
+    \b
+      mm list-iocs
+      mm list-iocs --type domain --min-confidence 75
+      mm list-iocs --framework pentagi --limit 100
+      mm list-iocs --format csv > iocs.csv
+      mm list-iocs --format json | jq '.[].value'
+    """
+    asyncio.run(_list_iocs(limit, ioc_type, min_confidence, framework, status, fmt))
+
+
+async def _list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
+                     framework: str | None, status: str, fmt: str):
+    import json as _json
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.models.db import Framework, Indicator
+    from sqlalchemy import select
+
+    async with AsyncSessionLocal() as db:
+        q = (
+            select(Indicator, Framework.name.label("fw_name"), Framework.slug.label("fw_slug"))
+            .outerjoin(Framework, Indicator.framework_id == Framework.id)
+            .where(Indicator.status == status)
+            .where(Indicator.confidence >= min_confidence)
+        )
+        if ioc_type:
+            q = q.where(Indicator.type == ioc_type)
+        if framework:
+            fw_lower = framework.lower()
+            q = q.where(
+                (Framework.slug.ilike(f"%{fw_lower}%")) |
+                (Framework.name.ilike(f"%{fw_lower}%"))
+            )
+        q = q.order_by(Indicator.last_seen.desc().nullslast()).limit(limit)
+        rows = (await db.execute(q)).all()
+
+    if not rows:
+        click.echo("No indicators found.")
+        return
+
+    records = []
+    for ind, fw_name, fw_slug in rows:
+        ts = ind.last_seen or ind.first_seen
+        records.append({
+            "type":       ind.type,
+            "value":      ind.value,
+            "confidence": ind.confidence,
+            "status":     ind.status,
+            "framework":  fw_name or "",
+            "last_seen":  ts.strftime("%Y-%m-%d %H:%M") if ts else "",
+        })
+
+    if fmt == "json":
+        click.echo(_json.dumps(records, indent=2))
+        return
+
+    if fmt == "csv":
+        import csv, io
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=["type","value","confidence","status","framework","last_seen"])
+        w.writeheader()
+        w.writerows(records)
+        click.echo(buf.getvalue(), nl=False)
+        return
+
+    # table
+    COL = {"type": 10, "value": 46, "confidence": 4, "framework": 22, "last_seen": 16}
+    header = (
+        f"{'TYPE':<{COL['type']}}  {'VALUE':<{COL['value']}}  "
+        f"{'CONF':>{COL['confidence']}}  {'FRAMEWORK':<{COL['framework']}}  {'LAST SEEN':<{COL['last_seen']}}"
+    )
+    sep = "  ".join("-" * w for w in COL.values())
+    click.echo(header)
+    click.echo(sep)
+    for r in records:
+        val = r["value"]
+        if len(val) > COL["value"]:
+            val = val[:COL["value"] - 1] + "…"
+        fw  = r["framework"]
+        if len(fw) > COL["framework"]:
+            fw = fw[:COL["framework"] - 1] + "…"
+        click.echo(
+            f"{r['type']:<{COL['type']}}  {val:<{COL['value']}}  "
+            f"{r['confidence']:>{COL['confidence']}}  {fw:<{COL['framework']}}  {r['last_seen']:<{COL['last_seen']}}"
+        )
+    click.echo(f"\n{len(records)} row(s)  [status={status}, min_confidence={min_confidence}]")
+
+
 if __name__ == "__main__":
     cli()
