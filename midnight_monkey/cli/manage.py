@@ -531,6 +531,40 @@ async def _export_public(out: str | None, push_github: bool = False):
             .limit(50)
         )).all()
 
+        # IOC type breakdown
+        type_rows = (await db.execute(
+            select(Indicator.type, func.count().label("cnt"))
+            .where(Indicator.status == "published")
+            .group_by(Indicator.type)
+            .order_by(func.count().desc())
+        )).all()
+
+        # Recent activity counts
+        from sqlalchemy import text as sa_text
+        recent_24h = (await db.execute(
+            sa_text("SELECT count(*) FROM indicators WHERE status='published' AND last_seen >= NOW() - INTERVAL '24 hours'")
+        )).scalar()
+        recent_7d = (await db.execute(
+            sa_text("SELECT count(*) FROM indicators WHERE status='published' AND last_seen >= NOW() - INTERVAL '7 days'")
+        )).scalar()
+
+        # Latest CVEs (public identifiers — not masked)
+        cve_rows = (await db.execute(
+            select(Indicator.value, Indicator.confidence, Indicator.last_seen, Framework.name.label("fw_name"))
+            .outerjoin(Framework, Indicator.framework_id == Framework.id)
+            .where(Indicator.status == "published", Indicator.type == "cve")
+            .order_by(Indicator.last_seen.desc().nullslast())
+            .limit(10)
+        )).all()
+
+        # Last seen per framework (for coverage freshness)
+        fw_last_seen_rows = (await db.execute(
+            select(Framework.slug, func.max(Indicator.last_seen).label("last_seen"))
+            .join(Indicator, (Indicator.framework_id == Framework.id) & (Indicator.status == "published"))
+            .group_by(Framework.slug)
+        )).all()
+        fw_last_seen = {r.slug: r.last_seen.isoformat() if r.last_seen else None for r in fw_last_seen_rows}
+
     coverage = [
         {
             "slug": r.slug,
@@ -540,6 +574,7 @@ async def _export_public(out: str | None, push_github: bool = False):
             "high": int(r.high or 0),
             "med": int(r.med or 0),
             "low": int(r.low or 0),
+            "last_seen": fw_last_seen.get(r.slug),
         }
         for r in fw_rows
     ]
@@ -567,6 +602,20 @@ async def _export_public(out: str | None, push_github: bool = False):
             },
             "source_docs": doc_count,
         },
+        "by_type": {r.type: r.cnt for r in type_rows},
+        "recent": {
+            "h24": int(recent_24h or 0),
+            "d7": int(recent_7d or 0),
+        },
+        "latest_cves": [
+            {
+                "value": r.value,
+                "confidence": r.confidence,
+                "framework": r.fw_name,
+                "ts": r.last_seen.isoformat() if r.last_seen else None,
+            }
+            for r in cve_rows
+        ],
         "coverage": coverage,
         "feed": feed,
     }

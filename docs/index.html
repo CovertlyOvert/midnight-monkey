@@ -97,17 +97,24 @@ header{position:sticky;top:0;z-index:100;background:#070c11cc;backdrop-filter:bl
 .sc-m{color:#f2b54a;font-weight:600}
 .sc-l{color:#78818b;font-weight:600}
 
-/* ── HEATMAP ───────────────────────────────────────────────── */
-.heatmap-wrap{max-width:1100px;margin:0 auto;padding:0 24px 56px}
-.heatmap-hdr{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
-.heatmap-hdr h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
-.heatmap-hdr .hm-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b}
-.heatmap-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-.hm-col h4{font-size:11px;font-weight:600;color:#aab2ba;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hm-cell{border-radius:5px;padding:7px 8px;margin-bottom:4px}
-.hm-cell:last-child{margin-bottom:0}
-.hm-cell-id{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9.5px;margin-bottom:2px;opacity:.85}
-.hm-cell-name{font-size:10.5px;line-height:1.3;color:#ebeff4}
+/* ── INTEL BREAKDOWN ───────────────────────────────────────── */
+.intel-wrap{max-width:1100px;margin:0 auto;padding:0 24px 56px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.type-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.type-row:last-child{margin-bottom:0}
+.type-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#aab2ba;width:56px;flex-shrink:0}
+.type-track{flex:1;height:5px;background:#182029;border-radius:3px;overflow:hidden}
+.type-fill{height:5px;background:#48bff5;border-radius:3px}
+.type-cnt{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#c8ced5;width:38px;text-align:right;flex-shrink:0}
+.type-use{font-size:10px;color:#78818b;width:72px;flex-shrink:0;text-align:right}
+.pulse-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #182029}
+.pulse-cell{text-align:center}
+.pulse-num{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;color:#48bff5;line-height:1}
+.pulse-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#78818b;margin-top:4px}
+.cve-row{display:flex;align-items:baseline;gap:8px;padding:7px 16px;border-bottom:1px solid #182029;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.cve-row:last-child{border-bottom:0}
+.cve-id{color:#f2874c;min-width:150px;flex-shrink:0}
+.cve-fw{flex:1;color:#78818b;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cve-ts{color:#78818b;font-size:10px;flex-shrink:0}
 
 /* ── API QUICK START ───────────────────────────────────────── */
 .code-section{max-width:1100px;margin:0 auto;padding:0 24px 56px}
@@ -163,7 +170,7 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
   .stats-wrap{grid-template-columns:1fr}
   .feat-grid{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
-  .heatmap-grid{grid-template-columns:repeat(2,1fr)}
+  .intel-wrap{grid-template-columns:1fr}
   .hiw-steps{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -385,125 +392,47 @@ footer{border-top:1px solid #262f38;padding:18px 24px}
   </div>
 </div>
 
-<!-- ── TECHNIQUE HEATMAP ─────────────────────────────────────────── -->
-<div class="heatmap-wrap">
-  <div class="heatmap-hdr">
-    <div>
-      <div class="sec-label" style="margin-bottom:4px">Coverage</div>
-      <h2>Technique heatmap</h2>
+<!-- ── INTEL BREAKDOWN ───────────────────────────────────────────── -->
+<div class="intel-wrap">
+
+  <!-- IOC type mix + activity strip -->
+  <div class="panel">
+    <div class="panel-hdr">
+      IOC type mix
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#78818b">operationalize by type</span>
     </div>
-    <span class="hm-note">call number = frameworks using the technique</span>
-  </div>
-  <div class="heatmap-grid">
-    <!-- ATT&CK: Reconnaissance -->
-    <div class="hm-col">
-      <h4>Reconnaissance</h4>
-      <div class="hm-cell" style="background:#f2874c66;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1595</span><span>6</span></div>
-        <div class="hm-cell-name">Active Scanning</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c3d;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1592</span><span>4</span></div>
-        <div class="hm-cell-name">Gather Victim Host Info</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c2b;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1589</span><span>3</span></div>
-        <div class="hm-cell-name">Gather Victim Identity Info</div>
-      </div>
+    <div id="type-body" style="padding:16px 18px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b">loading…</div>
     </div>
-    <!-- ATT&CK: Resource Dev -->
-    <div class="hm-col">
-      <h4>Resource Dev</h4>
-      <div class="hm-cell" style="background:#f2874c52;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1588</span><span>5</span></div>
-        <div class="hm-cell-name">Obtain Capabilities</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c2b;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1587</span><span>3</span></div>
-        <div class="hm-cell-name">Develop Capabilities</div>
-      </div>
-    </div>
-    <!-- ATT&CK: Initial Access -->
-    <div class="hm-col">
-      <h4>Initial Access</h4>
-      <div class="hm-cell" style="background:#f2874c66;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1190</span><span>6</span></div>
-        <div class="hm-cell-name">Exploit Public-Facing App</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c2b;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1078</span><span>3</span></div>
-        <div class="hm-cell-name">Valid Accounts</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c14;border:1px solid #f2874c33">
-        <div class="hm-cell-id"><span>T1566</span><span>1</span></div>
-        <div class="hm-cell-name">Phishing</div>
-      </div>
-    </div>
-    <!-- ATT&CK: Execution -->
-    <div class="hm-col">
-      <h4>Execution</h4>
-      <div class="hm-cell" style="background:#f2874c52;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1059</span><span>5</span></div>
-        <div class="hm-cell-name">Command and Scripting</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c1f;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1203</span><span>2</span></div>
-        <div class="hm-cell-name">Exploitation for Client Exec</div>
-      </div>
-    </div>
-    <!-- ATT&CK: Credential Access -->
-    <div class="hm-col">
-      <h4>Credential Access</h4>
-      <div class="hm-cell" style="background:#f2874c3d;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1110</span><span>4</span></div>
-        <div class="hm-cell-name">Brute Force</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c2b;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1552</span><span>3</span></div>
-        <div class="hm-cell-name">Unsecured Credentials</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c1f;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1003</span><span>2</span></div>
-        <div class="hm-cell-name">OS Credential Dumping</div>
-      </div>
-    </div>
-    <!-- ATT&CK: Discovery -->
-    <div class="hm-col">
-      <h4>Discovery</h4>
-      <div class="hm-cell" style="background:#f2874c3d;border:1px solid #f2874c66">
-        <div class="hm-cell-id"><span>T1046</span><span>4</span></div>
-        <div class="hm-cell-name">Network Service Discovery</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c2b;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1083</span><span>3</span></div>
-        <div class="hm-cell-name">File and Directory Discovery</div>
-      </div>
-      <div class="hm-cell" style="background:#f2874c1f;border:1px solid #f2874c44">
-        <div class="hm-cell-id"><span>T1018</span><span>2</span></div>
-        <div class="hm-cell-name">Remote System Discovery</div>
-      </div>
-    </div>
-    <!-- ATLAS·LLM -->
-    <div class="hm-col">
-      <h4 style="color:#b09bee">ATLAS · LLM</h4>
-      <div class="hm-cell" style="background:#b09bee66;border:1px solid #b09bee66">
-        <div class="hm-cell-id" style="color:#b09bee"><span>AML.T0051</span><span>6</span></div>
-        <div class="hm-cell-name">LLM Prompt Injection</div>
-      </div>
-      <div class="hm-cell" style="background:#b09bee66;border:1px solid #b09bee66">
-        <div class="hm-cell-id" style="color:#b09bee"><span>AML.T0054</span><span>6</span></div>
-        <div class="hm-cell-name">LLM Jailbreak</div>
-      </div>
-      <div class="hm-cell" style="background:#b09bee3d;border:1px solid #b09bee66">
-        <div class="hm-cell-id" style="color:#b09bee"><span>AML.T0057</span><span>4</span></div>
-        <div class="hm-cell-name">LLM Data Leakage</div>
-      </div>
-      <div class="hm-cell" style="background:#b09bee2b;border:1px solid #b09bee44">
-        <div class="hm-cell-id" style="color:#b09bee"><span>AML.T0056</span><span>3</span></div>
-        <div class="hm-cell-name">Extract System Prompt</div>
+    <div style="padding:0 18px 16px">
+      <div class="pulse-strip">
+        <div class="pulse-cell">
+          <div class="pulse-num" id="pulse-24h">—</div>
+          <div class="pulse-lbl">last 24h</div>
+        </div>
+        <div class="pulse-cell">
+          <div class="pulse-num" id="pulse-7d">—</div>
+          <div class="pulse-lbl">last 7d</div>
+        </div>
+        <div class="pulse-cell">
+          <div class="pulse-num" id="pulse-docs">—</div>
+          <div class="pulse-lbl">source docs</div>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- latest CVEs from feed -->
+  <div class="panel">
+    <div class="panel-hdr">
+      Latest CVEs in feed
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#78818b">from tracked frameworks</span>
+    </div>
+    <div id="cve-body">
+      <div style="padding:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#78818b">loading…</div>
+    </div>
+  </div>
+
 </div>
 
 <!-- ── API QUICK START ───────────────────────────────────────────── -->
@@ -725,6 +654,7 @@ function switchTab(btn, id) {
       var hp = fw.total > 0 ? Math.round(fw.high / fw.total * 100) : 33;
       var mp = fw.total > 0 ? Math.round(fw.med  / fw.total * 100) : 33;
       var lp = 100 - hp - mp;
+      var ago = fw.last_seen ? ' <span style="font-family:IBM Plex Mono,monospace;font-size:9px;color:#78818b">' + timeAgo(fw.last_seen) + '</span>' : '';
       return '<div class="cov-row">' +
         '<span class="cov-fw">' + esc(fw.name) + '</span>' +
         '<div class="cov-bar" style="max-width:' + pct + '%">' +
@@ -732,8 +662,54 @@ function switchTab(btn, id) {
           '<div class="cm" style="width:' + mp + '%"></div>' +
           '<div class="cl" style="width:' + lp + '%"></div>' +
         '</div>' +
-        '<span class="cov-n">' + fw.total + '</span>' +
+        '<span class="cov-n">' + fw.total + ago + '</span>' +
         '</div>';
+    }).join('');
+  }
+
+  var typeHints = {domain:'DNS filter',ipv4:'IP blocklist',url:'Web proxy',sha256:'EDR / YARA',md5:'EDR / AV',sha1:'EDR',cve:'Vuln mgmt',docker:'Container sec'};
+
+  function renderIntel(data) {
+    var byType = data.by_type || {};
+    var types = Object.keys(byType).sort(function(a,b){return byType[b]-byType[a];});
+    var maxCnt = types.length ? byType[types[0]] : 1;
+    var tb = document.getElementById('type-body');
+    if (tb) {
+      tb.innerHTML = types.length ? types.map(function(t) {
+        var cnt = byType[t];
+        var pct = Math.max(Math.round(cnt / maxCnt * 100), 3);
+        return '<div class="type-row">' +
+          '<span class="type-lbl">' + esc(t) + '</span>' +
+          '<div class="type-track"><div class="type-fill" style="width:' + pct + '%"></div></div>' +
+          '<span class="type-cnt">' + cnt + '</span>' +
+          '<span class="type-use">' + esc(typeHints[t] || '') + '</span>' +
+        '</div>';
+      }).join('') : '<div style="font-family:IBM Plex Mono,monospace;font-size:11px;color:#78818b">No data yet.</div>';
+    }
+    var rec = data.recent || {};
+    var pd = document.getElementById('pulse-24h'); if (pd) pd.textContent = rec.h24 != null ? rec.h24 : '—';
+    var p7 = document.getElementById('pulse-7d');  if (p7) p7.textContent = rec.d7  != null ? rec.d7  : '—';
+    var ps = document.getElementById('pulse-docs'); if (ps) ps.textContent = data.stats ? data.stats.source_docs : '—';
+  }
+
+  function renderCVEs(data) {
+    var list = data.latest_cves || [];
+    var el = document.getElementById('cve-body');
+    if (!el) return;
+    if (!list.length) {
+      el.innerHTML = '<div style="padding:16px;font-family:IBM Plex Mono,monospace;font-size:11px;color:#78818b">No CVE indicators yet.</div>';
+      return;
+    }
+    el.innerHTML = list.map(function(item) {
+      var ago = item.ts ? timeAgo(item.ts) : '';
+      var fw = item.framework ? esc(item.framework) : '<span style="color:#78818b">unlinked</span>';
+      var conf = item.confidence != null ? item.confidence : '?';
+      return '<div class="cve-row">' +
+        '<span class="cve-id">' + esc(item.value) + '</span>' +
+        '<span class="cve-fw">' + fw + '</span>' +
+        '<span class="' + scoreClass(conf) + '" style="font-size:10px;min-width:22px;text-align:right">' + conf + '</span>' +
+        '<span class="cve-ts">' + ago + '</span>' +
+      '</div>';
     }).join('');
   }
 
@@ -761,6 +737,8 @@ function switchTab(btn, id) {
       renderStats(data);
       renderCoverage(data);
       renderFeed(data);
+      renderIntel(data);
+      renderCVEs(data);
       var lu = document.getElementById('last-updated');
       if (lu) lu.textContent = timeAgo(data.generated_at);
       var fd = document.getElementById('feed-date');
