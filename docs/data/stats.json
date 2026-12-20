@@ -1,22 +1,40 @@
 {
-  "generated_at": "2026-12-20T05:35:27.589430+00:00",
+  "generated_at": "2026-12-20T06:05:39.299156+00:00",
   "stats": {
-    "frameworks": 13,
+    "frameworks": 12,
     "indicators": {
-      "total": 92,
-      "high": 92,
+      "total": 1029,
+      "high": 1029,
       "med": 0,
       "low": 0
     },
-    "source_docs": 222
+    "source_docs": 176
   },
   "coverage": [
     {
-      "slug": "artex",
-      "name": "ARTEX",
+      "slug": "promptfoo",
+      "name": "promptfoo",
+      "family": "ai_system_attack",
+      "total": 740,
+      "high": 740,
+      "med": 0,
+      "low": 0
+    },
+    {
+      "slug": "autogpt",
+      "name": "AutoGPT",
       "family": "agentic_offense",
-      "total": 6,
-      "high": 6,
+      "total": 99,
+      "high": 99,
+      "med": 0,
+      "low": 0
+    },
+    {
+      "slug": "agentic-security",
+      "name": "Agentic Security",
+      "family": "agentic_offense",
+      "total": 57,
+      "high": 57,
       "med": 0,
       "low": 0
     },
@@ -24,362 +42,389 @@
       "slug": "pentagi",
       "name": "PentAGI",
       "family": "agentic_offense",
-      "total": 1,
-      "high": 1,
+      "total": 33,
+      "high": 33,
+      "med": 0,
+      "low": 0
+    },
+    {
+      "slug": "garak",
+      "name": "garak",
+      "family": "ai_system_attack",
+      "total": 24,
+      "high": 24,
+      "med": 0,
+      "low": 0
+    },
+    {
+      "slug": "vigil-llm",
+      "name": "Vigil LLM",
+      "family": "ai_system_attack",
+      "total": 24,
+      "high": 24,
+      "med": 0,
+      "low": 0
+    },
+    {
+      "slug": "purple-llama",
+      "name": "PurpleLlama",
+      "family": "ai_system_attack",
+      "total": 21,
+      "high": 21,
       "med": 0,
       "low": 0
     }
   ],
   "feed": [
     {
-      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "ts": "2026-12-20T04:59:08.076722+00:00",
+      "type": "md5",
+      "value_masked": "ff000000****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "url",
+      "value_masked": "https://wln.ink/***",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
       "type": "domain",
-      "value_masked": "***.bd",
+      "value_masked": "***.doghodl.com",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
       "type": "domain",
-      "value_masked": "***.bb",
+      "value_masked": "***.macbookboost.pro",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:35.422646+00:00",
-      "type": "cve",
-      "value_masked": "CVE-2026-105519",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "sha256",
+      "value_masked": "64cf02d9****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "url",
+      "value_masked": "https://wln.ink/***",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:35.422646+00:00",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
       "type": "domain",
-      "value_masked": "***.bt",
+      "value_masked": "***.macosboost.pro",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:35.422646+00:00",
-      "type": "cve",
-      "value_masked": "CVE-2026-142748",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "url",
+      "value_masked": "https://wln.ink/***",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
       "type": "sha256",
-      "value_masked": "e1d16fb6****",
+      "value_masked": "ba8ca9e5****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "domain",
+      "value_masked": "***.pro",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "domain",
+      "value_masked": "***.ink",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
       "type": "sha256",
-      "value_masked": "dfd5cb91****",
-      "confidence": 82,
+      "value_masked": "138386e8****",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
       "type": "sha256",
-      "value_masked": "2af7b513****",
+      "value_masked": "0d0ec67e****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "url",
+      "value_masked": "ws://wln.ink:8791/***",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "url",
+      "value_masked": "https://wln.ink/***",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:28.474543+00:00",
+      "type": "sha256",
+      "value_masked": "4066a01d****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "url",
       "value_masked": "http://ai104xrppc.smartrelease.jp/***",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "sha256",
-      "value_masked": "c215f5a8****",
-      "confidence": 82,
+      "value_masked": "5e83b384****",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "docker",
       "value_masked": "ai104x****",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "sha256",
-      "value_masked": "5e83b384****",
-      "confidence": 82,
+      "value_masked": "2af7b513****",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "sha256",
-      "value_masked": "45bb8d1a****",
-      "confidence": 82,
+      "value_masked": "c215f5a8****",
+      "confidence": 92,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "type": "sha256",
+      "value_masked": "dfd5cb91****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "type": "sha256",
+      "value_masked": "e1d16fb6****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "domain",
       "value_masked": "***.smartrelease.jp",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:27.248075+00:00",
+      "ts": "2026-12-20T04:58:06.898696+00:00",
+      "type": "sha256",
+      "value_masked": "45bb8d1a****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T04:58:06.898696+00:00",
       "type": "domain",
       "value_masked": "***.ba",
       "confidence": 82,
       "framework": null
     },
     {
-      "ts": "2026-12-12T16:24:25.433042+00:00",
-      "type": "cve",
-      "value_masked": "CVE-2026-145705",
-      "confidence": 82,
-      "framework": null
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "sha256",
+      "value_masked": "31ded54b****",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:27.399156+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "docker",
+      "value_masked": "x.trus****",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "sha256",
+      "value_masked": "9a58148e****",
+      "confidence": 92,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "domain",
-      "value_masked": "***.app",
+      "value_masked": "***.vietnam852.com",
       "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:27.399156+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "domain",
       "value_masked": "***.site",
       "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:23.542529+00:00",
-      "type": "sha256",
-      "value_masked": "9c70b61a****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "domain",
-      "value_masked": "***.xyz",
+      "value_masked": "***.jiancai008.com",
       "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "ipv4",
-      "value_masked": "2.26.80.*",
-      "confidence": 82,
-      "framework": null
+      "value_masked": "177.104.169.*",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:23.542529+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "ipv4",
-      "value_masked": "78.47.123.*",
-      "confidence": 82,
-      "framework": null
+      "value_masked": "103.169.206.*",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "domain",
+      "value_masked": "***.bd",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "domain",
+      "value_masked": "***.bt",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "domain",
+      "value_masked": "***.jiancai008.com",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "domain",
+      "value_masked": "***.zhzy999.net",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "domain",
+      "value_masked": "***.trustx.cc",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "cve",
+      "value_masked": "CVE-2026-105519",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "cve",
+      "value_masked": "CVE-2026-142748",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "sha256",
-      "value_masked": "7524fcf3****",
-      "confidence": 82,
-      "framework": null
+      "value_masked": "02c28d2d****",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "ts": "2026-12-20T04:57:52.546930+00:00",
+      "type": "domain",
+      "value_masked": "***.bb",
+      "confidence": 82,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-20T04:57:52.546930+00:00",
       "type": "sha256",
-      "value_masked": "b45ba4a1****",
-      "confidence": 82,
-      "framework": null
+      "value_masked": "3915ffe2****",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "ts": "2026-12-20T04:57:25.084598+00:00",
       "type": "sha256",
-      "value_masked": "ee782d99****",
-      "confidence": 82,
-      "framework": null
+      "value_masked": "228a45ba****",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "c12651f2****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "f96cab94****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "8c172c42****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "5b43284e****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "bdbbe28c****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "393d2f9f****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "ff4ec1cc****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "1e94b4d5****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "b64997b5****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "ca512d73****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "2035d4fd****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "2d382bd5****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "288ec3ce****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "be30ca3f****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "7b4d5c4a****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "sha256",
-      "value_masked": "efff67d3****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "ts": "2026-12-20T04:57:25.084598+00:00",
       "type": "docker",
-      "value_masked": "mail.c****",
+      "value_masked": "deutz-****",
       "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "docker",
-      "value_masked": "mail.c****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
+      "ts": "2026-12-20T04:57:25.084598+00:00",
       "type": "sha256",
-      "value_masked": "4b2097d8****",
-      "confidence": 82,
-      "framework": null
+      "value_masked": "ada106ec****",
+      "confidence": 92,
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "ipv4",
-      "value_masked": "8.210.69.*",
+      "ts": "2026-12-20T04:57:25.084598+00:00",
+      "type": "docker",
+      "value_masked": "serdia****",
       "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "ipv4",
-      "value_masked": "8.210.203.*",
+      "ts": "2026-12-20T04:57:25.084598+00:00",
+      "type": "url",
+      "value_masked": "https://deutz-diagnose.de/***",
       "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     },
     {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "ipv4",
-      "value_masked": "47.239.64.*",
+      "ts": "2026-12-20T04:57:25.084598+00:00",
+      "type": "docker",
+      "value_masked": "deutz-****",
       "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "ipv4",
-      "value_masked": "8.210.20.*",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "ipv4",
-      "value_masked": "47.238.130.*",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-12T16:23:21.764664+00:00",
-      "type": "ipv4",
-      "value_masked": "47.238.75.*",
-      "confidence": 82,
-      "framework": null
+      "framework": "Agentic Security"
     }
   ]
 }
