@@ -3,9 +3,7 @@
 from datetime import UTC, datetime
 from types import SimpleNamespace
 
-import pytest
-
-from midnight_monkey.stix_builder.builder import build_bundle, indicator_to_stix, _det_id
+from midnight_monkey.stix_builder.builder import _det_id, build_bundle, indicator_to_stix
 
 
 def _make_indicator(**kwargs) -> SimpleNamespace:

@@ -1,10 +1,9 @@
 """Tests for deterministic IOC extraction."""
 
-import pytest
 from midnight_monkey.extraction.deterministic import (
     extract_indicators,
-    is_private_ip,
     is_benign_domain,
+    is_private_ip,
     normalize_value,
     refang,
 )

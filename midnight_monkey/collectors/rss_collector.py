@@ -9,7 +9,7 @@ import feedparser
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
 
-from midnight_monkey.collectors.base import BaseCollector, now_utc
+from midnight_monkey.collectors.base import BaseCollector
 
 logger = logging.getLogger(__name__)
 

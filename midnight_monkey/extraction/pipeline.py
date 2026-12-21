@@ -2,6 +2,7 @@
 
 import logging
 from datetime import UTC, datetime
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,8 +10,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from midnight_monkey.collectors.mitre_loader import get_mitre_loader
 from midnight_monkey.extraction.deterministic import ExtractedIndicator, extract_indicators
 from midnight_monkey.extraction.llm_extractor import extract_with_llm, quality_filter_with_llm
-from midnight_monkey.models.db import CandidateFramework, Evidence, Framework, Indicator, RawDocument, ReviewQueue, TTPMapping
-from midnight_monkey.scoring.scorer import Scorer, IndicatorForScoring
+from midnight_monkey.models.db import (
+    CandidateFramework,
+    Evidence,
+    Framework,
+    Indicator,
+    RawDocument,
+    ReviewQueue,
+    TTPMapping,
+)
+from midnight_monkey.scoring.scorer import IndicatorForScoring, Scorer
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +39,7 @@ class ExtractionPipeline:
         framework: Framework | None = None,
     ) -> dict:
         """Full pipeline for one document. Returns stats."""
-        stats = {
+        stats: dict[str, Any] = {
             "document_id": document_id,
             "extracted": 0,
             "grounded": 0,

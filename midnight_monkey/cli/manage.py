@@ -14,6 +14,7 @@ import logging
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import click
 import yaml
@@ -75,7 +76,7 @@ async def _issue_key(name: str, scopes_str: str, is_admin: bool, expires_days: i
 
     click.echo("\n" + "=" * 60)
     click.echo(f"  API Key created for: {name}")
-    click.echo(f"  Prefix:  aif_{prefix_8}_...")
+    click.echo(f"  Prefix:  mm_{prefix_8}_...")
     click.echo(f"  Scopes:  {', '.join(scope_list)}")
     click.echo(f"  Expires: {expires_at or 'never'}")
     click.echo("=" * 60)
@@ -93,10 +94,11 @@ def load_seed(force: bool):
 
 
 async def _load_seed(force: bool):
+    from sqlalchemy import select
+
     from midnight_monkey.config import get_settings
     from midnight_monkey.database import AsyncSessionLocal
     from midnight_monkey.models.db import Framework
-    from sqlalchemy import select
 
     settings = get_settings()
     seed_path = settings.config_dir / "seed_frameworks.yaml"
@@ -148,10 +150,11 @@ def load_sources():
 
 
 async def _load_sources():
+    from sqlalchemy import select
+
     from midnight_monkey.config import get_settings
     from midnight_monkey.database import AsyncSessionLocal
     from midnight_monkey.models.db import Source
-    from sqlalchemy import select
 
     settings = get_settings()
     with (settings.config_dir / "sources.yaml").open() as f:
@@ -210,16 +213,13 @@ def run_collectors(only: str | None):
 
 
 async def _run_collectors(only: str | None):
+    from sqlalchemy import select
+
     from midnight_monkey.collectors.github_collector import GitHubCollector
     from midnight_monkey.collectors.mitre_loader import get_mitre_loader
     from midnight_monkey.collectors.rss_collector import RSSCollector
-    from midnight_monkey.config import get_settings
     from midnight_monkey.database import AsyncSessionLocal
-    from midnight_monkey.extraction.pipeline import ExtractionPipeline
-    from midnight_monkey.models.db import Framework, RawDocument, Source
-    from sqlalchemy import select
-
-    settings = get_settings()
+    from midnight_monkey.models.db import Framework, Source
 
     # Ensure MITRE is loaded
     mitre = get_mitre_loader()
@@ -273,9 +273,10 @@ async def _run_collectors(only: str | None):
 
 
 async def _store_and_process_docs(db, docs: list[dict], tier: str | None) -> int:
+    from sqlalchemy import select
+
     from midnight_monkey.extraction.pipeline import ExtractionPipeline
     from midnight_monkey.models.db import Framework, RawDocument
-    from sqlalchemy import select
 
     new_count = 0
     pipeline = ExtractionPipeline(db)
@@ -435,9 +436,10 @@ def stats():
 
 
 async def _stats():
+    from sqlalchemy import func, select
+
     from midnight_monkey.database import AsyncSessionLocal
     from midnight_monkey.models.db import Framework, Indicator, RawDocument, ReviewQueue
-    from sqlalchemy import func, select
 
     async with AsyncSessionLocal() as db:
         fw_count = (await db.execute(select(func.count()).select_from(Framework))).scalar()
@@ -450,7 +452,7 @@ async def _stats():
             select(func.count()).where(ReviewQueue.decision.is_(None))
         )).scalar()
 
-    click.echo(f"\naif pipeline stats")
+    click.echo("\nmm pipeline stats")
     click.echo(f"  Frameworks tracked:    {fw_count}")
     click.echo(f"  Documents collected:   {doc_count}")
     click.echo(f"  Indicators (total):    {total_ind}")
@@ -473,10 +475,12 @@ def export_public(out: str | None, push_github: bool):
 
 async def _export_public(out: str | None, push_github: bool = False):
     import json
+
+    from sqlalchemy import case, func, select
+
     from midnight_monkey.api.masking import mask_value
     from midnight_monkey.database import AsyncSessionLocal
     from midnight_monkey.models.db import Framework, Indicator, RawDocument
-    from sqlalchemy import case, func, select
 
     HIGH = 75
     MED = 50
@@ -620,20 +624,12 @@ async def _export_public(out: str | None, push_github: bool = False):
         "feed": feed,
     }
 
-    if out is None:
-        out_path = Path("docs/data/stats.json")
-    else:
-        out_path = Path(out)
-
     json_body = json.dumps(payload, indent=2, default=str)
 
     if push_github:
         _push_to_github(json_body, total_pub, len(coverage))
     else:
-        if out is None:
-            out_path = Path("docs/data/stats.json")
-        else:
-            out_path = Path(out)
+        out_path = Path("docs/data/stats.json" if out is None else out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json_body)
         click.secho(
@@ -736,9 +732,11 @@ def list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
 async def _list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
                      framework: str | None, status: str, fmt: str):
     import json as _json
+
+    from sqlalchemy import select
+
     from midnight_monkey.database import AsyncSessionLocal
     from midnight_monkey.models.db import Framework, Indicator
-    from sqlalchemy import select
 
     async with AsyncSessionLocal() as db:
         q = (
@@ -762,8 +760,8 @@ async def _list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
         click.echo("No indicators found.")
         return
 
-    records = []
-    for ind, fw_name, fw_slug in rows:
+    records: list[dict[str, Any]] = []
+    for ind, fw_name, _ in rows:
         ts = ind.last_seen or ind.first_seen
         records.append({
             "type":       ind.type,
@@ -779,7 +777,8 @@ async def _list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
         return
 
     if fmt == "csv":
-        import csv, io
+        import csv
+        import io
         buf = io.StringIO()
         w = csv.DictWriter(buf, fieldnames=["type","value","confidence","status","framework","last_seen"])
         w.writeheader()

@@ -15,7 +15,6 @@ Type coverage:
 """
 
 import asyncio
-import base64
 import logging
 import os
 from datetime import UTC, datetime, timedelta
@@ -102,8 +101,7 @@ class OTXEnricher:
         if only_published:
             q = q.where(Indicator.status == "published")
         if not force:
-            # Skip indicators checked recently — compare ISO string from JSONB to ISO cutoff string
-            cutoff_str = cutoff.isoformat()
+            # Skip indicators checked recently — cast the JSONB string to a timestamp
             q = q.where(
                 (Indicator.meta["otx_last_checked"].as_string().cast(DateTime(timezone=True)) < cutoff)
                 | (Indicator.meta.is_(None))

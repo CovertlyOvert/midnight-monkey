@@ -4,7 +4,7 @@ import hashlib
 import hmac
 import secrets
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from threading import Lock
 
 from fastapi import HTTPException, Request, status
@@ -135,7 +135,7 @@ async def require_api_key(request: Request, db: AsyncSession) -> ApiKey:
         _, after = raw_key.split("_", 1)
         prefix_8 = after[:8]
     except (ValueError, IndexError):
-        raise _deny
+        raise _deny from None
 
     result = await db.execute(select(ApiKey).where(ApiKey.prefix == prefix_8))
     api_key = result.scalar_one_or_none()

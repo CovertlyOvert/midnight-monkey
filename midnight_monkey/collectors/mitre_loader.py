@@ -6,7 +6,6 @@ so the extraction pipeline can validate TTP mappings against the real enum.
 
 import json
 import logging
-from pathlib import Path
 
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential

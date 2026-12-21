@@ -24,7 +24,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from midnight_monkey.api.auth import (
     DEFAULT_SCOPE,
     KEY_REQUEST_TTL_MINUTES,
-    SCOPES,
     check_ip_key_request_limit,
     generate_api_key,
     generate_verification_token,
