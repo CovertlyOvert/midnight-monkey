@@ -16,10 +16,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Public pages return 200
+        env:
+          SITE_URL: https://mm.toormai.com
         run: |
           failed=0
           for path in / /frameworks.html /data/stats.json; do
-            code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 15 --retry 2 "https://mm.toormai.com$path" || true)
+            code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 15 --retry 2 "$SITE_URL$path" || true)
             echo "$code $path"
             [ "$code" = "200" ] || failed=1
           done
