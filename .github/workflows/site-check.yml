@@ -1,0 +1,26 @@
+name: Site check
+
+on:
+  schedule:
+    - cron: "30 2 * * *"  # 08:00 IST
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/site-check.yml"]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Public site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Public pages return 200
+        run: |
+          failed=0
+          for path in / /frameworks.html /data/stats.json; do
+            code=$(curl -sSL -o /dev/null -w '%{http_code}' --max-time 15 --retry 2 "https://mm.toormai.com$path" || true)
+            echo "$code $path"
+            [ "$code" = "200" ] || failed=1
+          done
+          exit $failed
