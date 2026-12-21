@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main, develop]
+    paths-ignore: ["docs/**"]
   pull_request:
     branches: [main]
 
@@ -19,8 +20,8 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: mm
-          POSTGRES_PASSWORD: aif_test
-          POSTGRES_DB: aif_test
+          POSTGRES_PASSWORD: mm_test
+          POSTGRES_DB: mm_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready
@@ -43,10 +44,12 @@ jobs:
           version: "latest"
 
       - name: Set up Python
-        run: uv python install ${{ matrix.python-version }}
+        run: |
+          uv venv --python ${{ matrix.python-version }}
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
-        run: uv pip install --system -e ".[dev]" aiosqlite
+        run: uv pip install -e ".[dev]" aiosqlite
 
       - name: Run Alembic migrations
         run: alembic upgrade head
@@ -66,5 +69,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
-      - run: uv pip install --system -e ".[dev]"
+      - run: |
+          uv venv --python 3.12
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - run: uv pip install -e ".[dev]"
       - run: mypy midnight_monkey/ --ignore-missing-imports --no-strict-optional

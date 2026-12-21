@@ -2,7 +2,7 @@
 
 import logging
 import re
-from datetime import UTC, datetime
+from datetime import datetime
 
 import httpx
 from tenacity import retry, stop_after_attempt, wait_exponential
@@ -218,7 +218,7 @@ class GitHubCollector(BaseCollector):
                 f"Summary: {summary}\n"
                 f"Description:\n{description}\n"
                 f"Vulnerabilities:\n" + "\n".join(vuln_lines) + "\n"
-                f"References:\n" + "\n".join(ref_lines) + "\n"
+                "References:\n" + "\n".join(ref_lines) + "\n"
             )
 
             adv_url = adv.get("html_url") or f"https://github.com/{owner_repo}/security/advisories/{ghsa_id}"
@@ -270,7 +270,7 @@ class GitHubCollector(BaseCollector):
                 text = (
                     f"Issue #{issue.get('number')}: {title}\n"
                     f"State: {issue.get('state')}\n"
-                    f"Labels: {', '.join(l['name'] for l in issue.get('labels', []))}\n"
+                    f"Labels: {', '.join(label['name'] for label in issue.get('labels', []))}\n"
                     f"Body:\n{body}\n"
                 )
                 docs.append(self._make_doc(

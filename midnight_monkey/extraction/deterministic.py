@@ -7,11 +7,11 @@ Rules:
 - Never infer; only return values present verbatim in the source text
 """
 
-import hashlib
 import ipaddress
-import re
 import logging
+import re
 from dataclasses import dataclass, field
+from typing import Any
 from urllib.parse import urlparse
 
 try:
@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 # --- Defang patterns ----------------------------------------------------------
 
-DEFANG_PATTERNS = [
+DEFANG_PATTERNS: list[tuple[re.Pattern[str], Any]] = [
     (re.compile(r"hxxps?", re.IGNORECASE), lambda m: m.group(0).replace("x", "t").replace("X", "T")),
     (re.compile(r"\[dot\]", re.IGNORECASE), "."),
     (re.compile(r"\[:\]"), ":"),
@@ -65,8 +65,7 @@ BENIGN_DOMAINS = {
     "anthropic.com", "api.anthropic.com",
     "mistral.ai", "api.mistral.ai",
     "x.ai", "api.x.ai",
-    "openrouter.ai", "openrouter.ai",
-    "together.ai", "api.together.xyz",
+    "openrouter.ai", "together.ai", "api.together.xyz",
     "groq.com", "api.groq.com",
     "deepseek.com", "api.deepseek.com",
     "moonshot.ai", "platform.moonshot.ai",
@@ -78,7 +77,7 @@ BENIGN_DOMAINS = {
     "replicate.com",
     # Model hosting platforms — widely abused as payload stores but too broad to
     # track as a domain IOC; track the specific artefact (sha256/url) instead
-    "huggingface.co", "huggingface.co",
+    "huggingface.co",
     # Common AI-adjacent SaaS that appear in framework docs
     "discord.com", "discord.gg",
     "slack.com",
@@ -129,10 +128,7 @@ def refang(text: str) -> str:
     """Reverse common defanging patterns."""
     result = text
     for pattern, replacement in DEFANG_PATTERNS:
-        if callable(replacement):
-            result = pattern.sub(replacement, result)
-        else:
-            result = pattern.sub(replacement, result)
+        result = pattern.sub(replacement, result)
     return result
 
 
@@ -168,10 +164,7 @@ def is_benign_domain(domain: str) -> bool:
     domain_lower = domain.lower().rstrip(".")
     if domain_lower in BENIGN_DOMAINS:
         return True
-    for benign in BENIGN_DOMAINS:
-        if domain_lower.endswith("." + benign):
-            return True
-    return False
+    return any(domain_lower.endswith("." + benign) for benign in BENIGN_DOMAINS)
 
 
 def validate_indicator(ind: ExtractedIndicator) -> ExtractedIndicator:

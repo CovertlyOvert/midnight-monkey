@@ -13,7 +13,6 @@ Masking rules:
   default              → first 6 chars + ****
 """
 
-import re
 from urllib.parse import urlparse
 
 
@@ -36,7 +35,7 @@ def mask_value(value: str, ioc_type: str) -> str:
         if len(labels) >= 3:
             return "***." + ".".join(labels[-2:])
         if len(labels) == 2:
-            return f"***." + labels[-1]
+            return "***." + labels[-1]
         return "***"
 
     if t == "url":

@@ -1,12 +1,13 @@
 """Tests for API key auth: generation, validation, rate limiting."""
 
 import pytest
-from midnight_monkey.api.auth import generate_api_key, _hash_key, _verify_key
+
+from midnight_monkey.api.auth import _verify_key, generate_api_key
 
 
 def test_generate_api_key_format():
     full_key, prefix_8, key_hash = generate_api_key()
-    assert full_key.startswith("aif_")
+    assert full_key.startswith("mm_")
     assert len(prefix_8) == 8
     assert len(key_hash) == 64  # sha256 hex
     # Key hash should not be the plaintext key

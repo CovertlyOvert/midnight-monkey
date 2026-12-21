@@ -1,6 +1,7 @@
 """Public website routes — no raw indicator values exposed to anonymous users."""
 
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -10,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from midnight_monkey.api.deps import get_db
 from midnight_monkey.api.masking import mask_value
-from midnight_monkey.models.db import RawDocument, Framework, Indicator, TTPMapping
+from midnight_monkey.models.db import Framework, Indicator, RawDocument, TTPMapping
 
 router = APIRouter(tags=["site"])
 templates = Jinja2Templates(directory="site/templates")
@@ -134,7 +135,7 @@ async def frameworks_list(request: Request, db: AsyncSession = Depends(get_db)):
     )
     frameworks = result.scalars().all()
 
-    fw_data = []
+    fw_data: list[dict[str, Any]] = []
     for fw in frameworks:
         pub_q = await db.execute(
             select(func.count()).where(Indicator.framework_id == fw.id, Indicator.status == "published")

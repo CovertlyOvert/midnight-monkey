@@ -7,8 +7,8 @@ Design:
 - Revoked objects: revoked=True in STIX
 """
 
-import uuid
 import logging
+import uuid
 from datetime import UTC, datetime, timedelta
 
 import stix2

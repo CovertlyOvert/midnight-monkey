@@ -1,16 +1,17 @@
 """Shared pytest fixtures."""
 
 import asyncio
+
 import pytest
 import pytest_asyncio
-from httpx import AsyncClient, ASGITransport
-from sqlalchemy import JSON, Text, event
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import JSON, Text
 from sqlalchemy.dialects.postgresql import INET, JSONB
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from midnight_monkey.database import Base
-from midnight_monkey.api.main import create_app
 from midnight_monkey.api.deps import get_db
+from midnight_monkey.api.main import create_app
+from midnight_monkey.database import Base
 
 # In-memory SQLite for tests (async)
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"

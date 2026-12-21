@@ -115,7 +115,7 @@ class TestGoldSetExtraction:
         """Print extraction summary (always passes; for visibility)."""
         total_labeled = sum(1 for i in self.labels["indicators"] if i["should_extract"])
         total_extracted = len(self.extraction["passed"])
-        print(f"\n--- Gold Set Summary ---")
+        print("\n--- Gold Set Summary ---")
         print(f"Labeled as extract: {total_labeled}")
         print(f"Extracted & valid:  {total_extracted}")
         print(f"Types found: {list(self.extraction['by_type'].keys())}")
