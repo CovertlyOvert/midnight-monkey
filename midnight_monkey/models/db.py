@@ -96,6 +96,14 @@ class CandidateFramework(Base):
     approved_as_id: Mapped[int | None] = mapped_column(
         ForeignKey("frameworks.id", ondelete="SET NULL"), nullable=True
     )
+    # Discovery metadata (migration 005)
+    repo_url: Mapped[str | None] = mapped_column(Text, nullable=True)  # https://github.com/owner/repo
+    best_source_tier: Mapped[str | None] = mapped_column(Text, nullable=True)  # best of A|B|C|D seen
+    discovered_via: Mapped[str] = mapped_column(
+        Text, nullable=False, default="llm_mention"
+    )  # llm_mention|report_link|gold_set
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     __table_args__ = (
         Index("ix_candidate_frameworks_status", "status"),

@@ -1,0 +1,39 @@
+# Gold set: offensive AI harnesses with in-the-wild reporting.
+#
+# Used only to MEASURE discovery recall (`mm coverage`) and to seed the review queue
+# (`mm candidates queue-gold`). It is a benchmark, not ground truth: "named in primary
+# reporting" does not mean the harness worked, and absence here means nothing.
+#
+# source: offsecharnesses.ai evidence index, snapshot reviewed 2026-11-17, as listed in
+#   J.-F. Maes, "Unplug the Model" (SANS Offensive Operations, Dec 2026), Part 2.
+# evidence: the index's tier. confirmed = shown in a real operation by a vendor, IR firm,
+#   CERT, agency or AI lab. observed = aimed at real targets or on attacker infrastructure,
+#   no breach stated.
+# note: scope questions for the reviewer. Family choice is left to the human.
+
+source: "offsecharnesses.ai index snapshot 2026-11-17 via Maes, Unplug the Model (SANS, Dec 2026)"
+reviewed: "2026-12-22"
+
+frameworks:
+  - { name: ARTEX,             repo: BaaRai/ARTEX,               evidence: confirmed }
+  - { name: HexStrike AI,      repo: 0x4m4/hexstrike-ai,         evidence: observed }
+  - { name: Strix,             repo: usestrix/strix,             evidence: confirmed }
+  - { name: Cairn,             repo: oritera/Cairn,              evidence: confirmed }
+  - { name: PentestGPT,        repo: GreyDGL/PentestGPT,         evidence: confirmed }
+  - { name: PentAGI,           repo: vxcontrol/pentagi,          evidence: confirmed }
+  - name: CyberStrikeAI
+    repo: AIPentest/CyberStrikeAI
+    evidence: confirmed
+    note: "Open-source code withdrawn from GitHub by its maintainer on 2026-11-26; archived copies exist."
+  - name: Hermes Agent
+    repo: NousResearch/hermes-agent
+    evidence: confirmed
+    note: "General agent runtime used as an operator console. Decide whether dual-use runtimes are in scope."
+  - name: OpenClaw
+    repo: openclaw/openclaw
+    evidence: confirmed
+    note: "General agent runtime. Decide whether dual-use runtimes are in scope."
+  - name: oh-my-claudecode
+    repo: Yeachan-Heo/oh-my-claudecode
+    evidence: confirmed
+    note: "Coding-agent add-on reported in a DevOps role. Decide whether dual-use runtimes are in scope."

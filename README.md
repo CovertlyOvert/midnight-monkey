@@ -149,7 +149,7 @@ mm stats
 | Phase | Status | Highlights |
 |---|---|---|
 | Phase 1 — MVP | ✅ This release | Schema, collectors, extraction, scoring, STIX/CSV feeds, API key auth, public site |
-| Phase 2 | Planned | Discovery jobs, two-model agreement, fork integrity, webhooks, Slack, email, TAXII 2.1 |
+| Phase 2 | In progress (framework discovery slice 1 shipped) | Discovery jobs, two-model agreement, fork integrity, webhooks, Slack, email, TAXII 2.1. See [ROADMAP.md](ROADMAP.md) |
 | Phase 3 | Planned | GCP infra, queue-based collectors, Prometheus metrics, LLM cost controls |
 
 ## Contributing
