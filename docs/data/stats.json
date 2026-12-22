@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-21T19:15:16.470168+00:00",
+  "generated_at": "2026-12-22T01:15:28.633867+00:00",
   "stats": {
     "frameworks": 12,
     "indicators": {
-      "total": 1076,
-      "high": 1076,
+      "total": 1075,
+      "high": 1075,
       "med": 0,
       "low": 0
     },
-    "source_docs": 226
+    "source_docs": 253
   },
   "by_type": {
     "sha1": 754,
@@ -18,12 +18,11 @@
     "domain": 36,
     "cve": 26,
     "ipv4": 12,
-    "package": 3,
-    "md5": 1
+    "package": 3
   },
   "recent": {
     "h24": 0,
-    "d7": 1076
+    "d7": 1075
   },
   "latest_cves": [
     {
