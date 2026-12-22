@@ -7,6 +7,8 @@ Commands:
   load-mitre     Download and cache MITRE ATT&CK + ATLAS bundles
   migrate        Run Alembic migrations
   stats          Print pipeline statistics
+  candidates     Review discovered framework candidates (list|approve|reject|scan|queue-gold)
+  coverage       Measure framework discovery recall against the gold set
 """
 
 import asyncio
@@ -807,6 +809,175 @@ async def _list_iocs(limit: int, ioc_type: str | None, min_confidence: int,
             f"{r['confidence']:>{COL['confidence']}}  {fw:<{COL['framework']}}  {r['last_seen']:<{COL['last_seen']}}"
         )
     click.echo(f"\n{len(records)} row(s)  [status={status}, min_confidence={min_confidence}]")
+
+
+# ── candidates / coverage (framework discovery) ──────────────────────────────
+
+@cli.group("candidates")
+def candidates():
+    """Review frameworks discovered automatically from collected documents."""
+
+
+@candidates.command("list")
+@click.option("--status", default="pending", show_default=True,
+              type=click.Choice(["pending", "approved", "rejected"]))
+@click.option("--limit", default=30, show_default=True)
+@click.option("--format", "fmt", type=click.Choice(["table", "json"]), default="table", show_default=True)
+def candidates_list(status: str, limit: int, fmt: str):
+    """List candidates, best source tier and most-mentioned first."""
+    asyncio.run(_candidates_list(status, limit, fmt))
+
+
+async def _candidates_list(status: str, limit: int, fmt: str):
+    import json
+
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.discovery.service import list_candidates
+
+    async with AsyncSessionLocal() as db:
+        rows = await list_candidates(db, status=status, limit=limit)
+        records: list[dict[str, Any]] = [
+            {
+                "id": c.id,
+                "name": c.name,
+                "repo": (c.repo_url or "").removeprefix("https://github.com/"),
+                "tier": c.best_source_tier or "-",
+                "mentions": c.mention_count,
+                "via": c.discovered_via,
+                "last_seen": c.last_seen.strftime("%Y-%m-%d") if c.last_seen else "",
+            }
+            for c in rows
+        ]
+    if fmt == "json":
+        click.echo(json.dumps(records, indent=2))
+        return
+    click.echo(f"{'ID':>4}  {'NAME':<24} {'REPO':<34} {'TIER':<4} {'MENTIONS':>8}  {'VIA':<12} LAST SEEN")
+    for r in records:
+        click.echo(
+            f"{r['id']:>4}  {r['name'][:24]:<24} {r['repo'][:34]:<34} {r['tier']:<4} "
+            f"{r['mentions']:>8}  {r['via']:<12} {r['last_seen']}"
+        )
+    click.echo(f"\n{len(records)} {status} candidate(s)")
+
+
+@candidates.command("approve")
+@click.argument("candidate_id", type=int)
+@click.option("--family", required=True, type=click.Choice(["agentic_offense", "ai_system_attack"]))
+@click.option("--name", default=None, help="Display name (default: candidate name)")
+@click.option("--slug", default=None, help="URL slug (default: derived from name)")
+@click.option("--repo", default=None, help="GitHub repo URL (default: the candidate's)")
+def candidates_approve(candidate_id: int, family: str, name: str | None, slug: str | None, repo: str | None):
+    """Promote a candidate to a tracked, active framework (collected and published)."""
+    asyncio.run(_candidates_approve(candidate_id, family, name, slug, repo))
+
+
+async def _candidates_approve(candidate_id: int, family: str, name: str | None,
+                              slug: str | None, repo: str | None):
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.discovery.service import approve_candidate
+
+    async with AsyncSessionLocal() as db:
+        try:
+            fw = await approve_candidate(
+                db, candidate_id, family=family, name=name, slug=slug, repo_url=repo
+            )
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from exc
+        await db.commit()
+    click.echo(f"Approved candidate {candidate_id} as framework '{fw.slug}' ({fw.family}, {fw.status}).")
+    if not fw.upstream_repo:
+        click.echo("Note: no repo set, so the GitHub collector will skip it. Re-run with --repo.")
+
+
+@candidates.command("reject")
+@click.argument("candidate_id", type=int)
+@click.option("--reason", default=None, help="Why (kept for audit)")
+def candidates_reject(candidate_id: int, reason: str | None):
+    """Reject a candidate so it stops appearing in the queue."""
+    asyncio.run(_candidates_reject(candidate_id, reason))
+
+
+async def _candidates_reject(candidate_id: int, reason: str | None):
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.discovery.service import reject_candidate
+
+    async with AsyncSessionLocal() as db:
+        try:
+            await reject_candidate(db, candidate_id, reason)
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from exc
+        await db.commit()
+    click.echo(f"Rejected candidate {candidate_id}.")
+
+
+@candidates.command("scan")
+@click.option("--limit", type=int, default=None, help="Only scan the first N stored documents")
+def candidates_scan(limit: int | None):
+    """Backfill: find repo links in already-collected documents (no LLM, no network)."""
+    asyncio.run(_candidates_scan(limit))
+
+
+async def _candidates_scan(limit: int | None):
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.discovery.service import scan_documents
+
+    async with AsyncSessionLocal() as db:
+        stats = await scan_documents(db, limit)
+        await db.commit()
+    click.echo(
+        f"Scanned {stats['documents']} document(s): {stats['links']} qualifying repo link(s), "
+        f"{stats['new_candidates']} new candidate(s)."
+    )
+
+
+@candidates.command("queue-gold")
+def candidates_queue_gold():
+    """Queue gold-set frameworks that are not tracked yet, for review."""
+    asyncio.run(_candidates_queue_gold())
+
+
+async def _candidates_queue_gold():
+    from midnight_monkey.config import get_settings
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.discovery.service import load_gold, queue_gold
+
+    _, gold = load_gold(get_settings().config_dir / "gold_frameworks.yaml")
+    async with AsyncSessionLocal() as db:
+        added = await queue_gold(db, gold)
+        await db.commit()
+    click.echo(f"Queued {added} gold-set framework(s) for review.")
+
+
+@cli.command("coverage")
+@click.option("--json", "as_json", is_flag=True, help="Machine-readable output")
+def coverage(as_json: bool):
+    """Framework discovery recall against config/gold_frameworks.yaml."""
+    asyncio.run(_coverage(as_json))
+
+
+async def _coverage(as_json: bool):
+    import json
+
+    from midnight_monkey.config import get_settings
+    from midnight_monkey.database import AsyncSessionLocal
+    from midnight_monkey.discovery.service import gold_coverage, load_gold
+
+    meta, gold = load_gold(get_settings().config_dir / "gold_frameworks.yaml")
+    async with AsyncSessionLocal() as db:
+        result = await gold_coverage(db, gold)
+    if as_json:
+        click.echo(json.dumps({**result, "gold_source": meta["source"]}, indent=2))
+        return
+    click.echo("\nmm discovery coverage (gold set: in-the-wild offensive AI frameworks)")
+    click.echo(f"  Source: {meta['source']}")
+    for r in result["rows"]:
+        click.echo(f"  {r['state']:<9} {r['name']:<18} {r['repo']:<34} [{r['evidence']}]")
+    click.echo(
+        f"\n  Tracked:    {result['tracked']}/{result['total']}  ({result['recall_tracked']:.0%})"
+        f"\n  Discovered: {result['tracked'] + result['queued']}/{result['total']}"
+        f"  ({result['recall_discovered']:.0%}, includes queued for review)\n"
+    )
+
 
 
 if __name__ == "__main__":

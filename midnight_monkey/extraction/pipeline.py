@@ -8,10 +8,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from midnight_monkey.collectors.mitre_loader import get_mitre_loader
+from midnight_monkey.discovery.service import (
+    discover_from_text,
+    match_repo_for_name,
+    upsert_candidate,
+)
 from midnight_monkey.extraction.deterministic import ExtractedIndicator, extract_indicators
 from midnight_monkey.extraction.llm_extractor import extract_with_llm, quality_filter_with_llm
 from midnight_monkey.models.db import (
-    CandidateFramework,
     Evidence,
     Framework,
     Indicator,
@@ -50,8 +54,21 @@ class ExtractionPipeline:
             "hallucination_rejects": 0,
             "ttps_found": 0,
             "new_candidates": 0,
+            "repo_links": 0,
             "sectors": [],
         }
+
+        # Step 0: Deterministic framework discovery from repo links. Runs before the
+        # early returns below so documents with no indicators still feed discovery.
+        repo_refs, new_links = await discover_from_text(
+            self.db,
+            text=source_text,
+            source_url=source_url,
+            tier=source_tier,
+            document_id=document_id,
+        )
+        stats["repo_links"] = len(repo_refs)
+        stats["new_candidates"] += new_links
 
         # Step 1: Deterministic extraction
         raw_indicators = extract_indicators(source_text)
@@ -98,16 +115,21 @@ class ExtractionPipeline:
                 known_framework_names=known_names,
             )
 
-        # Step 2.5: Record unknown tool mentions as candidate frameworks
+        # Step 2.5: Record unknown tool mentions as candidate frameworks, attaching a
+        # repo when a link in the same document matches the tool's name.
         if llm_result and llm_result.tool_mentions:
             for mention in llm_result.tool_mentions:
-                added = await self._upsert_candidate_framework(
+                ref = match_repo_for_name(mention.name, repo_refs)
+                outcome = await upsert_candidate(
+                    self.db,
                     name=mention.name,
                     context=mention.context,
                     source_url=source_url,
                     document_id=document_id,
+                    tier=source_tier,
+                    repo_url=ref.url if ref else None,
                 )
-                if added:
+                if outcome == "new":
                     stats["new_candidates"] += 1
                     logger.info("New candidate framework detected: %s", mention.name)
 
@@ -298,40 +320,6 @@ class ExtractionPipeline:
             model=model,
         )
         self.db.add(ev)
-
-    async def _upsert_candidate_framework(
-        self,
-        name: str,
-        context: str,
-        source_url: str,
-        document_id: int,
-    ) -> bool:
-        """Insert or increment mention_count for a candidate framework. Returns True on first insert."""
-        from sqlalchemy import func as sqlfunc
-        result = await self.db.execute(
-            select(CandidateFramework).where(
-                sqlfunc.lower(CandidateFramework.name) == name.lower()
-            )
-        )
-        existing = result.scalar_one_or_none()
-        now = datetime.now(UTC)
-        if existing:
-            existing.mention_count += 1
-            existing.last_seen = now
-            if not existing.context and context:
-                existing.context = context
-            return False
-        self.db.add(CandidateFramework(
-            name=name,
-            context=context,
-            source_url=source_url,
-            source_document_id=document_id,
-            mention_count=1,
-            first_seen=now,
-            last_seen=now,
-            status="pending",
-        ))
-        return True
 
     async def _enqueue_review(self, subject_table: str, subject_id: int, reason: str) -> None:
         # Only enqueue if not already queued
