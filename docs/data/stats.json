@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:15:17.726972+00:00",
+  "generated_at": "2026-12-27T19:15:26.345718+00:00",
   "stats": {
     "frameworks": 12,
     "indicators": {
@@ -8,7 +8,7 @@
       "med": 0,
       "low": 0
     },
-    "source_docs": 424
+    "source_docs": 431
   },
   "by_type": {
     "sha1": 755,
@@ -246,14 +246,14 @@
     {
       "ts": "2026-12-23T06:32:55.155697+00:00",
       "type": "ipv4",
-      "value_masked": "43.132.192.*",
+      "value_masked": "43.154.207.*",
       "confidence": 92,
       "framework": "Agentic Security"
     },
     {
       "ts": "2026-12-23T06:32:55.155697+00:00",
       "type": "ipv4",
-      "value_masked": "43.162.132.*",
+      "value_masked": "43.132.192.*",
       "confidence": 92,
       "framework": "Agentic Security"
     },
@@ -344,13 +344,6 @@
     {
       "ts": "2026-12-23T06:32:55.155697+00:00",
       "type": "ipv4",
-      "value_masked": "129.226.67.*",
-      "confidence": 92,
-      "framework": "Agentic Security"
-    },
-    {
-      "ts": "2026-12-23T06:32:55.155697+00:00",
-      "type": "ipv4",
       "value_masked": "43.129.162.*",
       "confidence": 92,
       "framework": "Agentic Security"
@@ -365,7 +358,14 @@
     {
       "ts": "2026-12-23T06:32:55.155697+00:00",
       "type": "ipv4",
-      "value_masked": "43.154.207.*",
+      "value_masked": "129.226.67.*",
+      "confidence": 92,
+      "framework": "Agentic Security"
+    },
+    {
+      "ts": "2026-12-23T06:32:55.155697+00:00",
+      "type": "ipv4",
+      "value_masked": "43.162.132.*",
       "confidence": 92,
       "framework": "Agentic Security"
     },
@@ -434,8 +434,8 @@
     },
     {
       "ts": "2026-12-20T12:33:34.936759+00:00",
-      "type": "domain",
-      "value_masked": "***.xyz",
+      "type": "sha256",
+      "value_masked": "9c70b61a****",
       "confidence": 92,
       "framework": null
     },
@@ -448,22 +448,50 @@
     },
     {
       "ts": "2026-12-20T12:33:34.936759+00:00",
-      "type": "sha256",
-      "value_masked": "9c70b61a****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T12:33:34.936759+00:00",
       "type": "ipv4",
       "value_masked": "2.26.80.*",
       "confidence": 92,
       "framework": null
     },
     {
+      "ts": "2026-12-20T12:33:34.936759+00:00",
+      "type": "domain",
+      "value_masked": "***.xyz",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "docker",
+      "value_masked": "mail.c****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "docker",
+      "value_masked": "mail.c****",
+      "confidence": 82,
+      "framework": null
+    },
+    {
       "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "sha256",
-      "value_masked": "4b2097d8****",
+      "value_masked": "288ec3ce****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "efff67d3****",
+      "confidence": 92,
+      "framework": null
+    },
+    {
+      "ts": "2026-12-20T12:33:23.047020+00:00",
+      "type": "sha256",
+      "value_masked": "be30ca3f****",
       "confidence": 92,
       "framework": null
     },
@@ -476,36 +504,8 @@
     },
     {
       "ts": "2026-12-20T12:33:23.047020+00:00",
-      "type": "docker",
-      "value_masked": "mail.c****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T12:33:23.047020+00:00",
-      "type": "docker",
-      "value_masked": "mail.c****",
-      "confidence": 82,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T12:33:23.047020+00:00",
-      "type": "sha256",
-      "value_masked": "be30ca3f****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T12:33:23.047020+00:00",
       "type": "sha256",
       "value_masked": "2035d4fd****",
-      "confidence": 92,
-      "framework": null
-    },
-    {
-      "ts": "2026-12-20T12:33:23.047020+00:00",
-      "type": "sha256",
-      "value_masked": "2d382bd5****",
       "confidence": 92,
       "framework": null
     }
