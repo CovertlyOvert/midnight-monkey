@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:15:19.045983+00:00",
+  "generated_at": "2026-12-31T19:15:11.303057+00:00",
   "stats": {
     "frameworks": 12,
     "indicators": {
@@ -8,7 +8,7 @@
       "med": 0,
       "low": 0
     },
-    "source_docs": 521
+    "source_docs": 530
   },
   "by_type": {
     "sha1": 755,
@@ -21,7 +21,7 @@
     "package": 4
   },
   "recent": {
-    "h24": 19,
+    "h24": 1,
     "d7": 19
   },
   "latest_cves": [
